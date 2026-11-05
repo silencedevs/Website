@@ -1405,3 +1405,12 @@ html { scrollbar-color: var(--accent-deep, #8a0000) rgba(255,0,0,.08); scrollbar
     -webkit-backdrop-filter: none;
   }
 }
+
+/* Lite rendering: applied only after the background had to lower its resolution or freeze on a
+   slow device. The blur over a live canvas is re-rendered every frame, so it is replaced by a
+   slightly denser flat panel. */
+html:is([data-background-quality='1'], [data-background-quality='2'], [data-background='static']) { --glass-neutral: rgba(9,9,11,.74); }
+html:is([data-background-quality='1'], [data-background-quality='2'], [data-background='static']) *,
+html:is([data-background-quality='1'], [data-background-quality='2'], [data-background='static']) *::before,
+html:is([data-background-quality='1'], [data-background-quality='2'], [data-background='static']) *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html:is([data-background-quality='1'], [data-background-quality='2'], [data-background='static'])[data-scrolled='true'] .studio-header { background: rgba(10,10,12,.82); }

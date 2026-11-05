@@ -27,8 +27,12 @@ for (const url of ['https://silencedevs.github.io/Website/', 'https://silencedev
       await walk(out);
       assert.equal(files.length, games.length + projects.length + 3 + (projects.length ? 1 : 0));
       const home = await readFile(resolve(out, 'index.html'), 'utf8');
-      assert.ok(home.includes(`<meta name="description" content="${site.description}">`));
       assert.ok(home.includes(`<p>${site.description}</p>`));
+      assert.match(home, /<title>Silence Script \| /);
+      assert.match(home, /<meta name="description" content="Silence Script is a free, open-source Roblox script hub for [^"]*Muscle Legends/);
+      const homeKeywords = home.match(/<meta name="keywords" content="([^"]+)"/)[1].split(', ');
+      for (const phrase of ['silence script', 'silence scripts', 'silence scrip', 'silence skript', 'silense script', 'silence script muscle legends', 'muscle legend script', 'tap simulator reborn script', 'steal an egg script']) assert.ok(homeKeywords.includes(phrase), `Missing search phrase: ${phrase}`);
+      assert.ok(home.includes('"alternateName":["Silence Script"'));
       assert.doesNotMatch(home, /privately maintained hobby project|private hobby project/);
       const favicon = await readFile(resolve(out, 'assets/favicon.png'));
       assert.equal(favicon.readUInt32BE(16), 96);
@@ -134,18 +138,22 @@ test('project content produces cards, detail endpoints and sitemap entries witho
   } finally { await rm(output, { recursive: true, force: true }); }
 });
 
-test('VincentHosting shader preserves the reference geometry and only maps green output to red', async () => {
-  const shader = (await readFile(new URL('../src/scripts/background-shader.js', import.meta.url), 'utf8')).split('export const fragmentShader = `')[1].split('`;')[0];
-  const restored = shader
-    .replace('  float edgeAccent = 0.0;\n', '')
-    .replace('    edgeAccent = smoothstep(0.55, 0.95, edge);\n', '')
-    .replace('outColor = vec4(t < MAX_DIST ? max((138.0 / 255.0) * clamp(0.65 + 0.35 * color.g, 0.0, 1.0), edgeAccent) : 0.0, 0.0, 0.0, 1.0);', 'outColor = vec4(color, 1.0);');
-  const reference = await readFile(new URL('../docs/shader-reference.md', import.meta.url), 'utf8');
-  assert.equal(createHash('sha256').update(restored).digest('hex'), reference.match(/SHA256: `([a-f0-9]+)`/)[1]);
+test('optimized shader keeps the scene constants and precomputes the same rotations and orbits', async () => {
+  const { fragmentShader, sceneUniforms } = await import('../src/scripts/background-shader.js');
+  for (const constant of ['#define MAX_STEPS 80', '#define MAX_DIST 50.0', '#define SURF_DIST 0.001', 'sdOctahedron(p1, 1.6)', 'vec2(1.4, 2.0)', 'smax(core, -prism, 0.2)', 'refract(rd, normal, 1.0 / ior)', '138.0 / 255.0']) assert.ok(fragmentShader.includes(constant), `Missing ${constant}`);
+  const t = 12.5, scene = sceneUniforms(t);
+  assert.equal(scene.rot.length, 16);
+  assert.equal(scene.sat.length, 12);
+  assert.equal(scene.satRot.length, 16);
+  const angle = 2 * 6.28318530718 / 4 + t * 0.13, radius = 3 + 0.3 * Math.sin(t * 0.18 + 2);
+  assert.ok(Math.abs(scene.sat[6] - Math.cos(angle) * radius) < 1e-5);
+  assert.ok(Math.abs(scene.sat[8] - Math.sin(angle) * radius) < 1e-5);
+  assert.ok(Math.abs(scene.rot[0] - Math.cos(t * 0.05)) < 1e-6 && Math.abs(scene.rot[1] + Math.sin(t * 0.05)) < 1e-6);
+  assert.ok(Math.abs(scene.blend - (0.2 + 0.15 * (0.5 + 0.5 * Math.sin(t * 0.7)))) < 1e-6);
 });
 
 test('touch backgrounds animate at the original density without pointer or gesture input', async () => {
-  const source = (await readFile(new URL('../src/scripts/background.js', import.meta.url), 'utf8')).replace("import { fragmentShader } from './background-shader.js';", "const fragmentShader = ''; ");
+  const source = (await readFile(new URL('../src/scripts/background.js', import.meta.url), 'utf8')).replace("import { fragmentShader, sceneUniforms } from './background-shader.js';", "const fragmentShader = ''; const sceneUniforms = () => ({ rot: [], sat: [], satRot: [], blend: 0 }); ");
   for (const maxTouchPoints of [0, 5]) {
     const events = new Map(), uniforms = new Map();
     let frame, observer, drawCount = 0;
@@ -200,4 +208,39 @@ test('touch backgrounds animate at the original density without pointer or gestu
     control.onclick();
     assert.equal(document.documentElement.dataset.background, 'running');
   }
+});
+
+test('slow devices lower the render resolution step by step, then freeze on a still frame', async () => {
+  const source = (await readFile(new URL('../src/scripts/background.js', import.meta.url), 'utf8')).replace("import { fragmentShader, sceneUniforms } from './background-shader.js';", "const fragmentShader = ''; const sceneUniforms = () => ({ rot: [], sat: [], satRot: [], blend: 0 }); ");
+  const run = (frameMs, stored) => {
+    let frame, draws = 0, now = 0;
+    const store = new Map(stored ? [['silence-background-quality', JSON.stringify(stored)]] : []);
+    const gl = new Proxy({ getShaderParameter: () => true, getProgramParameter: () => true, drawArrays: () => draws++ }, { get: (target, name) => target[name] || (() => ({})) });
+    const canvas = { width: 300, height: 150, clientWidth: 1000, clientHeight: 1000, cloneNode() { return this; }, replaceWith() {}, getContext: () => gl, getBoundingClientRect: () => ({ left: 0, top: 0, width: 1000, height: 1000 }), addEventListener() {}, removeEventListener() {} };
+    const control = { setAttribute() {} }, status = {}, documentElement = { dataset: {} };
+    const document = { documentElement, hidden: false, querySelector: selector => selector === '.background-motion-control' ? control : selector === '#background-status' ? status : canvas, addEventListener() {}, removeEventListener() {} };
+    runInNewContext(source, {
+      document, navigator: { maxTouchPoints: 0 }, devicePixelRatio: 2, sessionStorage: { getItem: key => store.get(key) ?? null, setItem: (key, value) => store.set(key, value) },
+      matchMedia: query => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+      ResizeObserver: class { observe() {} disconnect() {} }, window: { addEventListener() {}, removeEventListener() {} },
+      addEventListener() {}, requestAnimationFrame: callback => { frame = callback; return 1; }, cancelAnimationFrame() { frame = undefined; },
+    });
+    const widths = [canvas.width];
+    for (let i = 0; i < 400 && frame; i++) { now += frameMs; frame(now); if (canvas.width !== widths.at(-1)) widths.push(canvas.width); }
+    return { widths, documentElement, control, store, draws, running: Boolean(frame) };
+  };
+  const smooth = run(16.7);
+  assert.deepEqual(smooth.widths, [2000], 'a fast device keeps the full 2x resolution');
+  assert.equal(smooth.documentElement.dataset.background, 'running');
+  const slow = run(60);
+  assert.deepEqual(slow.widths, [2000, 1400, 1000], 'resolution steps down 1 -> 0.7 -> 0.5');
+  assert.equal(slow.documentElement.dataset.background, 'static');
+  assert.equal(slow.running, false, 'no animation loop remains once frozen');
+  assert.equal(slow.control.textContent, 'Play background');
+  assert.deepEqual(JSON.parse(slow.store.get('silence-background-quality')), { level: 2, frozen: true });
+  const remembered = run(16.7, { level: 2, frozen: true });
+  assert.equal(remembered.documentElement.dataset.background, 'static', 'the decision is remembered within the session');
+  assert.equal(remembered.running, false);
+  remembered.control.onclick();
+  assert.equal(remembered.documentElement.dataset.background, 'running', 'the visitor can start the animation anyway');
 });

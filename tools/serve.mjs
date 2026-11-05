@@ -22,4 +22,4 @@ createServer(async (req, res) => {
     res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(await readFile(resolve(out, '404.html')));
   }
-}).listen(port, '127.0.0.1', () => console.log(`Preview http://127.0.0.1:${port}${base}\nRebuild or restart after changing source.`));
+}).listen(port, process.env.HOST || '127.0.0.1', () => console.log(`Preview http://${process.env.HOST && process.env.HOST !== '0.0.0.0' ? process.env.HOST : '127.0.0.1'}:${port}${base}\nRebuild or restart after changing source.`));
