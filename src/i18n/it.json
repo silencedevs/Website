@@ -6,6 +6,10 @@
   "skip": "Vai al contenuto",
   "menu": "Menu principale",
   "language": "Lingua",
+  "languageHint": {
+    "text": "Questa pagina è disponibile anche in <1>italiano</1>",
+    "close": "Chiudi"
+  },
   "theme": "Passa dalla modalità chiara a quella scura e viceversa",
   "getScript": "Prendi lo script",
   "projects": "Progetti",
@@ -22,6 +26,13 @@
     "key": "Prendi la key sul nostro {link}",
     "copy": "Copia",
     "copied": "Copiato"
+  },
+  "invite": {
+    "join": "Entra",
+    "online": "{count} online",
+    "members": "{count} membri",
+    "founded": "Fondato a {date}",
+    "about": "Key, novità e aiuto per i nostri script"
   },
   "work": {
     "scripts": "Script per {count} giochi Roblox, tutti in un solo loader",
@@ -62,7 +73,12 @@
     "intro": "I programmi che eseguono i nostri script, divisi per dispositivo",
     "warning": "Usali a tuo rischio e pericolo",
     "risk": "Li abbiamo usati tutti di persona, ma li creano altri e non possiamo garantire che siano sicuri. Molti vengono segnalati dagli antivirus e Roblox può bannarti se ne usi uno. Gioca con un account secondario e scaricali solo dalle pagine linkate qui",
-    "open": "Visita il sito"
+    "open": "Visita il sito",
+    "kinds": {
+      "question": "Interno o esterno?",
+      "internal": "Entra direttamente nel gioco in esecuzione. Può fare di più, quindi la maggior parte degli script funziona del tutto, ma Roblox lo rileva più facilmente",
+      "external": "Resta fuori dal gioco e lo controlla da lì. Di solito è più difficile da rilevare, ma supporta molte meno funzioni, quindi alcuni script funzionano solo in parte o per niente"
+    }
   },
   "library": {
     "page": "I nostri progetti",

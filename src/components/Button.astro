@@ -35,8 +35,10 @@ const attributes = href ? linkProps(href) : { type: 'button' };
     transition: background 0.2s, scale 0.35s var(--bounce);
   }
 
-  .button:hover {
-    background: var(--button-hover);
+  @media (hover: hover) {
+    .button:hover {
+      background: var(--button-hover);
+    }
   }
 
   .button:active {
@@ -49,8 +51,10 @@ const attributes = href ? linkProps(href) : { type: 'button' };
     color: #fff;
   }
 
-  .primary:hover {
-    background: var(--red-hover);
+  @media (hover: hover) {
+    .primary:hover {
+      background: var(--red-hover);
+    }
   }
 
   .compact {

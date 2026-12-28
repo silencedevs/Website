@@ -7,6 +7,7 @@ import Screenshot from '../Screenshot.astro';
 import { getTexts } from '../../i18n';
 import { getWords } from '../../i18n/words';
 import { pageAddress, pagePath } from '../../lib/links';
+import { preview } from '../../lib/previews';
 import { projects } from '../../lib/projects';
 import { breadcrumbs, itemList } from '../../lib/seo';
 
@@ -21,6 +22,7 @@ const page = {
   path: 'projects/',
   title: texts.library.page,
   description: texts.library.pageAbout.replace('{projects}', projects.map((project) => project.name).join(', ')),
+  picture: preview('projects', texts.library.page),
   schema: [
     breadcrumbs(Astro.site!, language, { name: texts.projects, path: pageAddress(language, 'projects/') }),
     itemList(Astro.site!, 'Silence projects', projects.map((project) => ({ name: project.name, path: pageAddress(language, project.page) }))),
@@ -35,11 +37,13 @@ const page = {
       {
         projects.map((project) => (
           <PictureCard name={project.name} text={word(project.summary)} href={pagePath(language, project.page)}>
-            {project.slug === 'silenceui' ? (
-              <div class="menu"><Screenshot name="window" language={language} alt="" widths={[640, 960]} sizes="(max-width: 720px) 84vw, 480px" /></div>
-            ) : (
-              <Image src={project.picture} alt="" widths={[400, 768]} sizes="(max-width: 720px) 100vw, 586px" />
-            )}
+            <div class="window">
+              {project.slug === 'silenceui' ? (
+                <Screenshot name="window" language={language} alt="" widths={[640, 960]} sizes="(max-width: 720px) 84vw, 480px" />
+              ) : (
+                <Image src={project.picture} alt="" widths={[400, 717]} sizes="(max-width: 720px) 88vw, 530px" />
+              )}
+            </div>
           </PictureCard>
         ))
       }
@@ -59,15 +63,17 @@ const page = {
     margin-top: 52px;
   }
 
-  .menu {
+  .window {
     display: grid;
     place-items: center;
     height: 100%;
   }
 
-  .menu :global(img) {
+  .window :global(img) {
     width: auto;
-    height: 90%;
+    max-width: 92%;
+    height: auto;
+    max-height: 90%;
     filter: drop-shadow(0 12px 22px var(--shadow));
   }
 

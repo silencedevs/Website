@@ -1,8 +1,8 @@
 ---
 import Executors from '../../../components/executors/Executors.astro';
-import { translatedPaths } from '../../../i18n';
+import { languagePaths } from '../../../i18n';
 
-export const getStaticPaths = translatedPaths;
+export const getStaticPaths = languagePaths;
 ---
 
 <Executors language={Astro.params.lang} />

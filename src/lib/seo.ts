@@ -1,6 +1,6 @@
 import { BRAND_NAMES, SITE_NAME, brandKeywords, gameKeywords, keywordContent } from './seo-words.mjs';
 import { games } from './games';
-import { links, pageAddress } from './links';
+import { HOME, links, pageAddress } from './links';
 
 export const keywords: string = keywordContent([
   ...brandKeywords(),
@@ -12,7 +12,7 @@ export function breadcrumbs(site: URL, language: string, ...pages: { name: strin
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [{ name: SITE_NAME, path: pageAddress(language, '') }, ...pages].map(({ name, path }, index) => ({
+    itemListElement: [{ name: SITE_NAME, path: pageAddress(language, HOME) }, ...pages].map(({ name, path }, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name,
@@ -32,6 +32,21 @@ export function itemList(site: URL, name: string, items: { name: string; path: s
 
 export function gameKeywordContent(name: string, features: string[]): string {
   return keywordContent([`Silence ${name} script`, ...gameKeywords(name, features), ...brandKeywords().slice(0, 40), ...features]);
+}
+
+/** Describes one page and names the picture that search engines should show next to it. */
+export function webPage(site: URL, language: string, page: { address: string; title: string; description: string; picture: { path: string; width: number; height: number; alt: string } }) {
+  const { path, width, height, alt } = page.picture;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: page.title,
+    description: page.description,
+    url: page.address,
+    inLanguage: language,
+    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: site.href },
+    primaryImageOfPage: { '@type': 'ImageObject', url: new URL(path, site).href, width, height, caption: alt },
+  };
 }
 
 export function structuredData(site: URL, language: string, description: string) {

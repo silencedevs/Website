@@ -6,6 +6,10 @@
   "skip": "Skip to content",
   "menu": "Main menu",
   "language": "Language",
+  "languageHint": {
+    "text": "This page is also available in <1>English</1>",
+    "close": "Close"
+  },
   "theme": "Switch between light and dark mode",
   "getScript": "Get the script",
   "projects": "Projects",
@@ -22,6 +26,13 @@
     "key": "Grab the key from our {link}",
     "copy": "Copy",
     "copied": "Copied"
+  },
+  "invite": {
+    "join": "Join",
+    "online": "{count} online",
+    "members": "{count} members",
+    "founded": "Established {date}",
+    "about": "Keys, updates and help with our scripts"
   },
   "work": {
     "scripts": "Scripts for {count} Roblox games, all in one loader",
@@ -62,7 +73,12 @@
     "intro": "The programs that run our scripts, sorted by device",
     "warning": "Use at your own risk",
     "risk": "We have used all of these ourselves, but others make them and we can't promise they are safe. Antivirus programs flag many of them, and Roblox can ban you for using one. Play on a second account and only download from the pages linked here",
-    "open": "Visit website"
+    "open": "Visit website",
+    "kinds": {
+      "question": "Internal or external?",
+      "internal": "Goes right into the running game. It can do more, so most scripts work fully, but Roblox can detect it more easily",
+      "external": "Stays outside the game and controls it from there. It is usually harder to detect, but supports far fewer functions, so some scripts only work partly or not at all"
+    }
   },
   "library": {
     "page": "Our Projects",

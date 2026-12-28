@@ -8,9 +8,12 @@ const speculation = JSON.stringify({ prefetch: [{ where: { href_matches: '/*' },
 <script is:inline>
   {
     const root = document.documentElement;
+    // The order of the tabs in the header. A single game or project comes right after its tab.
+    const tabs = ['home', 'games', 'projects', 'executors'];
     const place = () => {
-      const [section, ...rest] = location.pathname.split('/').filter(Boolean);
-      return ['games', 'projects'].indexOf(section) + 1 + (rest.length ? 0.5 : 0);
+      const folders = location.pathname.split('/').filter(Boolean);
+      const tab = folders.find((folder) => tabs.includes(folder));
+      return tab ? tabs.indexOf(tab) + (folders.at(-1) === tab ? 0 : 0.5) : 0;
     };
 
     // The page is only a layer of its own while it moves, otherwise its glass could not blur the background.

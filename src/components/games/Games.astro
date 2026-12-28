@@ -7,6 +7,7 @@ import { getTexts } from '../../i18n';
 import { getWords } from '../../i18n/words';
 import { games } from '../../lib/games';
 import { pageAddress, pagePath } from '../../lib/links';
+import { preview } from '../../lib/previews';
 import { breadcrumbs, itemList } from '../../lib/seo';
 
 interface Props {
@@ -20,6 +21,7 @@ const page = {
   path: 'games/',
   title: texts.games.page,
   description: texts.games.pageAbout.replace('{games}', games.map((game) => game.name).join(', ')),
+  picture: preview('games', texts.games.page),
   schema: [
     breadcrumbs(Astro.site!, language, { name: texts.games.title, path: pageAddress(language, 'games/') }),
     itemList(Astro.site!, 'Silence Scripts games', games.map((game) => ({ name: game.name, path: pageAddress(language, game.page) }))),

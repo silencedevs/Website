@@ -6,6 +6,10 @@
   "skip": "Aller au contenu",
   "menu": "Menu principal",
   "language": "Langue",
+  "languageHint": {
+    "text": "Cette page existe aussi en <1>français</1>",
+    "close": "Fermer"
+  },
   "theme": "Basculer entre mode clair et mode sombre",
   "getScript": "Obtenir le script",
   "projects": "Projets",
@@ -22,6 +26,13 @@
     "key": "Récupère la clé sur notre {link}",
     "copy": "Copier",
     "copied": "Copié"
+  },
+  "invite": {
+    "join": "Rejoindre",
+    "online": "{count} en ligne",
+    "members": "{count} membres",
+    "founded": "Création : {date}",
+    "about": "Clés, nouveautés et aide pour nos scripts"
   },
   "work": {
     "scripts": "Des scripts pour {count} jeux Roblox, tous dans un seul loader",
@@ -62,7 +73,12 @@
     "intro": "Les programmes qui exécutent nos scripts, classés par appareil",
     "warning": "À utiliser à tes risques et périls",
     "risk": "On les a tous utilisés nous-mêmes, mais ce sont d’autres personnes qui les créent et on ne peut pas garantir qu’ils sont sûrs. Beaucoup sont signalés par les antivirus, et Roblox peut te bannir si tu en utilises un. Joue sur un compte secondaire et télécharge-les uniquement depuis les pages indiquées ici",
-    "open": "Visiter le site"
+    "open": "Visiter le site",
+    "kinds": {
+      "question": "Interne ou externe ?",
+      "internal": "Se glisse directement dans le jeu en cours. Il peut en faire plus, donc la plupart des scripts marchent entièrement, mais Roblox le détecte plus facilement",
+      "external": "Reste en dehors du jeu et le contrôle de là. Il est en général plus difficile à détecter, mais prend en charge beaucoup moins de fonctions, donc certains scripts ne marchent qu’en partie ou pas du tout"
+    }
   },
   "library": {
     "page": "Nos projets",

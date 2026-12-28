@@ -6,6 +6,10 @@
   "skip": "Ugrás a tartalomra",
   "menu": "Főmenü",
   "language": "Nyelv",
+  "languageHint": {
+    "text": "Ez az oldal <1>magyarul</1> is elérhető",
+    "close": "Bezárás"
+  },
   "theme": "Váltás világos és sötét mód között",
   "getScript": "Kérem a scriptet",
   "projects": "Projektek",
@@ -22,6 +26,13 @@
     "key": "A kulcsot a {link}-szerverünkön találod",
     "copy": "Másolás",
     "copied": "Kimásolva"
+  },
+  "invite": {
+    "join": "Csatlakozás",
+    "online": "{count} online",
+    "members": "{count} tag",
+    "founded": "Alapítva: {date}",
+    "about": "Kulcsok, újdonságok és segítség a scriptjeinkhez"
   },
   "work": {
     "scripts": "Scriptek {count} Roblox játékhoz, mind egyetlen loaderben",
@@ -62,7 +73,12 @@
     "intro": "A programok, amelyek futtatják a scriptjeinket, eszköz szerint csoportosítva",
     "warning": "Csak saját felelősségre",
     "risk": "Mindegyiket használtuk mi is, de mások készítik őket, és nem tudjuk megígérni, hogy biztonságosak. A vírusirtók sokat veszélyesnek jelölnek közülük, és a Roblox kitilthat, ha használod valamelyiket. Játssz egy második fiókon, és csak az itt linkelt oldalakról tölts le",
-    "open": "Weboldal megnyitása"
+    "open": "Weboldal megnyitása",
+    "kinds": {
+      "question": "Internal vagy external?",
+      "internal": "Közvetlenül belép a futó játékba. Többre képes, így a legtöbb script teljesen működik, de a Roblox könnyebben észreveszi",
+      "external": "A játékon kívül marad, és onnan irányítja. Általában nehezebb észrevenni, de sokkal kevesebb funkciót támogat, így egyes scriptek csak részben vagy egyáltalán nem működnek"
+    }
   },
   "library": {
     "page": "Projektjeink",

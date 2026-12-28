@@ -6,6 +6,10 @@
   "skip": "Hoppa till innehållet",
   "menu": "Huvudmeny",
   "language": "Språk",
+  "languageHint": {
+    "text": "Den här sidan finns också på <1>svenska</1>",
+    "close": "Stäng"
+  },
   "theme": "Växla mellan ljust och mörkt läge",
   "getScript": "Hämta scriptet",
   "projects": "Projekt",
@@ -22,6 +26,13 @@
     "key": "Hämta nyckeln på vår {link}",
     "copy": "Kopiera",
     "copied": "Kopierat"
+  },
+  "invite": {
+    "join": "Gå med",
+    "online": "{count} online",
+    "members": "{count} medlemmar",
+    "founded": "Grundad i {date}",
+    "about": "Nycklar, nyheter och hjälp med våra script"
   },
   "work": {
     "scripts": "Script till {count} Roblox-spel, alla i samma loader",
@@ -62,7 +73,12 @@
     "intro": "Programmen som kör våra script, sorterade efter enhet",
     "warning": "Använd på egen risk",
     "risk": "Vi har använt alla själva, men det är andra som gör dem och vi kan inte lova att de är säkra. Antivirusprogram flaggar många av dem, och Roblox kan banna dig för att du använder en. Spela på ett extrakonto och ladda bara ner från sidorna vi länkar till här",
-    "open": "Besök webbplatsen"
+    "open": "Besök webbplatsen",
+    "kinds": {
+      "question": "Intern eller extern?",
+      "internal": "Går rakt in i det spel som körs. Den kan göra mer, så de flesta script fungerar fullt ut, men Roblox kan lättare upptäcka den",
+      "external": "Stannar utanför spelet och styr det därifrån. Den är oftast svårare att upptäcka men stöder betydligt färre funktioner, så vissa script fungerar bara delvis eller inte alls"
+    }
   },
   "library": {
     "page": "Våra projekt",

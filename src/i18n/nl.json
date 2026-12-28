@@ -6,6 +6,10 @@
   "skip": "Naar de inhoud",
   "menu": "Hoofdmenu",
   "language": "Taal",
+  "languageHint": {
+    "text": "Deze pagina is er ook in het <1>Nederlands</1>",
+    "close": "Sluiten"
+  },
   "theme": "Wisselen tussen lichte en donkere modus",
   "getScript": "Pak het script",
   "projects": "Projecten",
@@ -22,6 +26,13 @@
     "key": "Haal de key op in onze {link}",
     "copy": "Kopiëren",
     "copied": "Gekopieerd"
+  },
+  "invite": {
+    "join": "Lid worden",
+    "online": "{count} online",
+    "members": "{count} leden",
+    "founded": "Opgericht in {date}",
+    "about": "Keys, updates en hulp bij onze scripts"
   },
   "work": {
     "scripts": "Scripts voor {count} Roblox-games, allemaal in één loader",
@@ -62,7 +73,12 @@
     "intro": "De programma's waarmee onze scripts werken, gesorteerd per apparaat",
     "warning": "Gebruik op eigen risico",
     "risk": "We hebben ze allemaal zelf gebruikt, maar ze zijn door anderen gemaakt en we kunnen niet beloven dat ze veilig zijn. Antivirusprogramma's slaan bij veel ervan alarm en Roblox kan je bannen als je er een gebruikt. Speel op een tweede account en download ze alleen van de pagina's waar we hier naar linken",
-    "open": "Naar de website"
+    "open": "Naar de website",
+    "kinds": {
+      "question": "Intern of extern?",
+      "internal": "Gaat rechtstreeks het draaiende spel in. Hij kan meer, dus de meeste scripts werken volledig, maar Roblox kan hem makkelijker detecteren",
+      "external": "Blijft buiten het spel en bestuurt het van daaruit. Hij is meestal moeilijker te detecteren, maar ondersteunt veel minder functies, dus sommige scripts werken maar deels of helemaal niet"
+    }
   },
   "library": {
     "page": "Onze projecten",

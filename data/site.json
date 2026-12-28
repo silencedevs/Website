@@ -3,6 +3,8 @@
   "description": "We make open-source Roblox scripts. The loader detects your game and runs the right one",
   "url": "https://silencescripts.net/",
   "discord": "https://discord.gg/9eFf93Kg8D",
+  "online": 552,
+  "members": 13988,
   "tickets": "https://discord.com/channels/1377326109271527607/1445838224525103186",
   "repository": "https://github.com/silencedevs/SilenceScripts",
   "loader": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/silencedevs/SilenceScripts/main/Loader/Loader.luau\"))()",

@@ -6,6 +6,10 @@
   "skip": "Preskoči na sadržaj",
   "menu": "Glavni meni",
   "language": "Jezik",
+  "languageHint": {
+    "text": "Ova stranica postoji i na <1>bosanskom</1>",
+    "close": "Zatvori"
+  },
   "theme": "Prebaci između svijetlog i tamnog načina",
   "getScript": "Uzmi skriptu",
   "projects": "Projekti",
@@ -22,6 +26,13 @@
     "key": "Ključ uzmi na našem {link} serveru",
     "copy": "Kopiraj",
     "copied": "Kopirano"
+  },
+  "invite": {
+    "join": "Pridruži se",
+    "online": "Na mreži: {count}",
+    "members": "Članovi: {count}",
+    "founded": "Osnovano: {date}",
+    "about": "Ključevi, novosti i pomoć za naše skripte"
   },
   "work": {
     "scripts": "Skripte za {count} Roblox igre, sve u jednom loaderu",
@@ -62,7 +73,12 @@
     "intro": "Programi koji pokreću naše skripte, razvrstani po uređaju",
     "warning": "Koristi na vlastitu odgovornost",
     "risk": "Sve smo ih sami koristili, ali ih prave drugi i ne možemo garantovati da su sigurni. Antivirusni programi mnoge od njih označavaju kao prijetnju, a Roblox ti može dati ban ako ih koristiš. Igraj na drugom računu i preuzimaj samo sa stranica čiji su linkovi ovdje",
-    "open": "Posjeti stranicu"
+    "open": "Posjeti stranicu",
+    "kinds": {
+      "question": "Interni ili eksterni?",
+      "internal": "Ulazi direktno u pokrenutu igru. Može više, pa većina skripti radi u potpunosti, ali ga Roblox lakše otkrije",
+      "external": "Ostaje izvan igre i upravlja njom odatle. Obično ga je teže otkriti, ali podržava mnogo manje funkcija, pa neke skripte rade samo djelimično ili nikako"
+    }
   },
   "library": {
     "page": "Naši projekti",

@@ -3,10 +3,12 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
 import PageTitle from '../PageTitle.astro';
 import Executor from './Executor.astro';
+import Kinds from './Kinds.astro';
 import { getTexts } from '../../i18n';
 import { getWords } from '../../i18n/words';
 import { systems } from '../../lib/executors';
 import { pageAddress } from '../../lib/links';
+import { preview } from '../../lib/previews';
 import { breadcrumbs } from '../../lib/seo';
 
 interface Props {
@@ -21,6 +23,7 @@ const page = {
   path: 'executors/',
   title: texts.title,
   description: texts.pageAbout.replace('{systems}', systems.map(({ name }) => name).join(', ')).replace('{executors}', names.join(', ')),
+  picture: preview('executors', texts.title),
   schema: [breadcrumbs(Astro.site!, language, { name: texts.title, path: pageAddress(language, 'executors/') })],
 };
 ---
@@ -38,7 +41,10 @@ const page = {
     {
       systems.map(({ name, icon, executors }) => (
         <section>
-          <h2><Icon name={icon} />{name}</h2>
+          <div class="heading">
+            <h2><Icon name={icon} />{name}</h2>
+            {executors.some(({ tags }) => tags.includes('External')) && <Kinds language={language} />}
+          </div>
           <ul>{executors.map((executor) => <Executor executor={{ ...executor, tags: executor.tags.map(word) }} open={texts.open} />)}</ul>
         </section>
       ))
@@ -80,6 +86,15 @@ const page = {
 
   section {
     margin-top: 56px;
+  }
+
+  .heading {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
   }
 
   h2 {

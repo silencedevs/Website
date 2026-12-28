@@ -6,6 +6,10 @@
   "skip": "Chuyển đến nội dung",
   "menu": "Menu chính",
   "language": "Ngôn ngữ",
+  "languageHint": {
+    "text": "Trang này cũng có bản <1>tiếng Việt</1>",
+    "close": "Đóng"
+  },
   "theme": "Chuyển giữa chế độ sáng và tối",
   "getScript": "Lấy script",
   "projects": "Dự án",
@@ -22,6 +26,13 @@
     "key": "Lấy key trên {link} của tụi mình",
     "copy": "Sao chép",
     "copied": "Đã sao chép"
+  },
+  "invite": {
+    "join": "Tham gia",
+    "online": "{count} trực tuyến",
+    "members": "{count} thành viên",
+    "founded": "Thành lập {date}",
+    "about": "Key, tin mới và hỗ trợ cho các script của chúng tôi"
   },
   "work": {
     "scripts": "Script cho {count} game Roblox, gói gọn trong một loader",
@@ -62,7 +73,12 @@
     "intro": "Các chương trình chạy được script của tụi mình, chia theo thiết bị",
     "warning": "Tự chịu rủi ro khi sử dụng",
     "risk": "Tụi mình đã tự dùng hết các executor này, nhưng chúng do người khác làm nên tụi mình không thể hứa là an toàn. Nhiều cái bị phần mềm diệt virus cảnh báo, và bạn có thể bị Roblox ban vì dùng chúng. Hãy chơi bằng acc phụ và chỉ tải từ các trang được dẫn link ở đây",
-    "open": "Mở trang web"
+    "open": "Mở trang web",
+    "kinds": {
+      "question": "Internal hay external?",
+      "internal": "Vào thẳng bên trong game đang chạy. Nó làm được nhiều hơn nên đa số script chạy đầy đủ, nhưng Roblox cũng dễ phát hiện hơn",
+      "external": "Ở bên ngoài game và điều khiển game từ đó. Thường khó bị phát hiện hơn, nhưng hỗ trợ ít chức năng hơn nhiều nên một số script chỉ chạy được một phần hoặc không chạy được"
+    }
   },
   "library": {
     "page": "Dự án của tụi mình",

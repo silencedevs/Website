@@ -32,6 +32,7 @@ const page = {
   path: game.page,
   title,
   description: texts.games.about.replace('{game}', game.name).replace('{summary}', summary).replace('{features}', game.features.map(word).join(', ')),
+  summary,
   keywords: gameKeywordContent(game.name, game.features),
   picture: { path: cover, width: 768, height: 432, alt: game.name },
   schema: [

@@ -9,6 +9,7 @@ import Tilt from '../Tilt.astro';
 import { getTexts } from '../../i18n';
 import { getWords } from '../../i18n/words';
 import { pageAddress, pagePath } from '../../lib/links';
+import { preview } from '../../lib/previews';
 import type { Project } from '../../lib/projects';
 import { breadcrumbs } from '../../lib/seo';
 
@@ -28,7 +29,7 @@ const page = {
   path: project.page,
   title: project.name,
   description,
-  picture: { path: project.image, width: 768, height: 432, alt: project.name },
+  picture: preview(project.slug, project.name),
   schema: [breadcrumbs(Astro.site!, language, { name: texts.projects, path: pageAddress(language, 'projects/') }, { name: project.name, path: pageAddress(language, project.page) })],
 };
 ---
@@ -82,8 +83,7 @@ const page = {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 32px;
-    box-shadow: 0 34px 90px var(--shadow);
+    filter: drop-shadow(0 24px 45px var(--shadow));
   }
 
   .text {
@@ -101,10 +101,6 @@ const page = {
   @media (max-width: 640px) {
     .actions > :global(*) {
       flex: 1;
-    }
-
-    .top :global(.cover) {
-      border-radius: 24px;
     }
   }
 </style>

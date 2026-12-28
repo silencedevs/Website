@@ -1,4 +1,3 @@
-import { DEFAULT_LANGUAGE } from '../i18n';
 import site from '../../data/site.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -16,18 +15,20 @@ export function path(target = '') {
   return base + target;
 }
 
-/** The address of a page below the start page, which only has a folder in the other languages. */
+/** The address of the start page without its language. */
+export const HOME = 'home/';
+
 export function pagePath(language: string, target: string) {
   return path(pageAddress(language, target));
 }
 
 /** The same address without the folder that the whole website is in. */
 export function pageAddress(language: string, target: string) {
-  return language === DEFAULT_LANGUAGE ? target : `${language}/${target}`;
+  return `${language}/${target}`;
 }
 
 export function homePath(language: string) {
-  return path(`${language}/`);
+  return pagePath(language, HOME);
 }
 
 export function linkProps(href: string) {

@@ -6,6 +6,10 @@
   "skip": "Siirry sisältöön",
   "menu": "Päävalikko",
   "language": "Kieli",
+  "languageHint": {
+    "text": "Tämä sivu on saatavilla myös <1>suomeksi</1>",
+    "close": "Sulje"
+  },
   "theme": "Vaihda vaalean ja tumman tilan välillä",
   "getScript": "Hae scripti",
   "projects": "Projektit",
@@ -22,6 +26,13 @@
     "key": "Nappaa avain meidän {link}ista",
     "copy": "Kopioi",
     "copied": "Kopioitu"
+  },
+  "invite": {
+    "join": "Liity",
+    "online": "{count} paikalla",
+    "members": "{count} jäsentä",
+    "founded": "Perustettu: {date}",
+    "about": "Avaimet, päivitykset ja apu skripteihimme"
   },
   "work": {
     "scripts": "Scriptit {count} Roblox-peliin, kaikki samassa loaderissa",
@@ -62,7 +73,12 @@
     "intro": "Ohjelmat, joilla scriptimme toimivat, laitteen mukaan lajiteltuina",
     "warning": "Käytä omalla vastuullasi",
     "risk": "Olemme itse käyttäneet näitä kaikkia, mutta niitä tekevät muut emmekä voi luvata, että ne ovat turvallisia. Virustorjuntaohjelmat liputtavat monet niistä, ja Roblox voi bannata sinut niiden käytöstä. Pelaa toisella tilillä ja lataa vain täällä linkitetyiltä sivuilta",
-    "open": "Avaa sivusto"
+    "open": "Avaa sivusto",
+    "kinds": {
+      "question": "Sisäinen vai ulkoinen?",
+      "internal": "Menee suoraan käynnissä olevan pelin sisään. Se pystyy enempään, joten useimmat scriptit toimivat täysin, mutta Roblox havaitsee sen helpommin",
+      "external": "Pysyy pelin ulkopuolella ja ohjaa sitä sieltä. Sitä on yleensä vaikeampi havaita, mutta se tukee paljon vähemmän toimintoja, joten osa scripteistä toimii vain osittain tai ei lainkaan"
+    }
   },
   "library": {
     "page": "Projektimme",

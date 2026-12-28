@@ -6,6 +6,10 @@
   "skip": "Preskočiť na obsah",
   "menu": "Hlavné menu",
   "language": "Jazyk",
+  "languageHint": {
+    "text": "Táto stránka je aj <1>v slovenčine</1>",
+    "close": "Zavrieť"
+  },
   "theme": "Prepnúť medzi svetlým a tmavým režimom",
   "getScript": "Získať skript",
   "projects": "Projekty",
@@ -22,6 +26,13 @@
     "key": "Kľúč získaš na našom serveri {link}",
     "copy": "Kopírovať",
     "copied": "Skopírované"
+  },
+  "invite": {
+    "join": "Pripojiť sa",
+    "online": "Online: {count}",
+    "members": "Členovia: {count}",
+    "founded": "Založené: {date}",
+    "about": "Kľúče, novinky a pomoc s našimi skriptmi"
   },
   "work": {
     "scripts": "Skripty pre {count} hry v Robloxe, všetky v jednom loaderi",
@@ -62,7 +73,12 @@
     "intro": "Programy, ktoré spúšťajú naše skripty, rozdelené podľa zariadení",
     "warning": "Použitie na vlastné riziko",
     "risk": "Všetky sme sami používali, ale robia ich iní ľudia a nemôžeme sľúbiť, že sú bezpečné. Antivírusy mnohé z nich označujú ako hrozbu a Roblox ťa za ich používanie môže zabanovať. Hraj na druhom účte a sťahuj len zo stránok, na ktoré tu odkazujeme",
-    "open": "Navštíviť web"
+    "open": "Navštíviť web",
+    "kinds": {
+      "question": "Internal alebo external?",
+      "internal": "Napojí sa priamo do bežiacej hry. Dokáže viac, takže väčšina skriptov funguje naplno, ale Roblox ho ľahšie odhalí",
+      "external": "Zostáva mimo hry a ovláda ju odtiaľ. Zvyčajne sa ťažšie odhaľuje, ale podporuje oveľa menej funkcií, takže niektoré skripty fungujú len čiastočne alebo vôbec nefungujú"
+    }
   },
   "library": {
     "page": "Naše projekty",

@@ -6,6 +6,10 @@
   "skip": "Lumaktaw sa content",
   "menu": "Pangunahing menu",
   "language": "Wika",
+  "languageHint": {
+    "text": "Mayroon ding <1>Filipino</1> na bersyon ang page na ito",
+    "close": "Isara"
+  },
   "theme": "Magpalit sa pagitan ng light at dark mode",
   "getScript": "Kunin ang script",
   "projects": "Projects",
@@ -22,6 +26,13 @@
     "key": "Kunin ang key sa {link} namin",
     "copy": "Kopyahin",
     "copied": "Nakopya"
+  },
+  "invite": {
+    "join": "Sumali",
+    "online": "{count} online",
+    "members": "{count} miyembro",
+    "founded": "Itinatag noong {date}",
+    "about": "Mga key, update, at tulong sa mga script namin"
   },
   "work": {
     "scripts": "Scripts para sa {count} na Roblox game, lahat nasa iisang loader",
@@ -62,7 +73,12 @@
     "intro": "Mga program na nagpapatakbo ng scripts namin, nakaayos ayon sa device",
     "warning": "Sariling risk mo ang paggamit nito",
     "risk": "Nagamit na namin ang lahat ng ito, pero iba ang gumawa at hindi namin maipapangakong safe ang mga ito. Marami ang fina-flag ng mga antivirus, at puwede kang i-ban ng Roblox dahil sa paggamit nito. Maglaro gamit ang pangalawang account at mag-download lang mula sa mga page na naka-link dito",
-    "open": "Pumunta sa website"
+    "open": "Pumunta sa website",
+    "kinds": {
+      "question": "Internal o external?",
+      "internal": "Direktang pumapasok sa tumatakbong laro. Mas marami itong kaya, kaya gumagana nang buo ang karamihan ng script, pero mas madali itong ma-detect ng Roblox",
+      "external": "Nananatili sa labas ng laro at mula roon ito kinokontrol. Kadalasan ay mas mahirap itong ma-detect, pero di-hamak na mas kaunti ang suportado nitong function, kaya may mga script na bahagya lang gumagana o hindi talaga"
+    }
   },
   "library": {
     "page": "Mga project namin",

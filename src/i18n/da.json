@@ -6,6 +6,10 @@
   "skip": "Gå til indhold",
   "menu": "Hovedmenu",
   "language": "Sprog",
+  "languageHint": {
+    "text": "Denne side findes også på <1>dansk</1>",
+    "close": "Luk"
+  },
   "theme": "Skift mellem lys og mørk tilstand",
   "getScript": "Hent scriptet",
   "projects": "Projekter",
@@ -22,6 +26,13 @@
     "key": "Hent nøglen på vores {link}",
     "copy": "Kopiér",
     "copied": "Kopieret"
+  },
+  "invite": {
+    "join": "Deltag",
+    "online": "{count} online",
+    "members": "{count} medlemmer",
+    "founded": "Oprettet i {date}",
+    "about": "Nøgler, nyheder og hjælp til vores scripts"
   },
   "work": {
     "scripts": "Scripts til {count} Roblox-spil, alle sammen i én loader",
@@ -62,7 +73,12 @@
     "intro": "Programmerne, der kører vores scripts, sorteret efter enhed",
     "warning": "Brug på eget ansvar",
     "risk": "Vi har selv brugt dem alle, men det er andre, der laver dem, og vi kan ikke love, at de er sikre. Antivirusprogrammer slår alarm ved mange af dem, og Roblox kan banne dig for at bruge en. Spil på en ekstra konto, og download kun fra de sider, vi linker til her",
-    "open": "Besøg hjemmesiden"
+    "open": "Besøg hjemmesiden",
+    "kinds": {
+      "question": "Intern eller ekstern?",
+      "internal": "Går direkte ind i det kørende spil. Den kan mere, så de fleste scripts virker fuldt ud, men Roblox kan lettere opdage den",
+      "external": "Bliver uden for spillet og styrer det derfra. Den er som regel sværere at opdage, men understøtter langt færre funktioner, så nogle scripts virker kun delvist eller slet ikke"
+    }
   },
   "library": {
     "page": "Vores projekter",

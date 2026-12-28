@@ -1,5 +1,6 @@
 ---
 // The menu of the script as a working picture: the sidebar slides, and the window buttons close, minimise and maximise.
+// On touch devices it is only a picture, because its buttons would be too small for fingers.
 // All lengths are the menu's own points. A window is 860 x 580 of them, and --u is the size of one on the page.
 import close from '../assets/icons/window-close.png';
 import expand from '../assets/icons/window-expand.png';
@@ -16,9 +17,12 @@ import { links } from '../lib/links';
 interface Props {
   language: string;
   alt: string;
+  /** Does not lean towards the mouse, for when something lies in front of the menu. */
+  still?: boolean;
 }
 
-const { language, alt } = Astro.props;
+const { language, alt, still = false } = Astro.props;
+const Frame = still ? 'div' : Tilt;
 const size = { widths: [640, 960, 1774], sizes: '(max-width: 940px) 100vw, 675px', eager: true };
 const titles = ['beside-sidebar', 'beside-button'];
 const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
@@ -26,7 +30,7 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
 
 <menu-window dir="ltr">
   <div class="frame">
-    <Tilt>
+    <Frame>
       <div class="window">
         <div class="surface"></div>
         {/* The page was photographed without the sidebar. Cut into parts, it can make room for it. */}
@@ -57,7 +61,7 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
         <Secret area={[93.5, 1.8, 4.6, 6.8]} href={links.repository} />
         <span class="icon" data-menu="restore" aria-hidden="true"><Image src={logo} alt="" width={176} height={176} loading="eager" /></span>
       </div>
-    </Tilt>
+    </Frame>
   </div>
 </menu-window>
 
@@ -110,6 +114,14 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
       }, RETURN_AFTER);
     }
 
+    // All lengths follow the width of the frame. Without this, every part would glide to its new place on its own.
+    layOut(frame: HTMLElement, width: string) {
+      this.classList.add('instant');
+      frame.style.width = width;
+      frame.getBoundingClientRect();
+      this.classList.remove('instant');
+    }
+
     // Fills the space below the header. The large menu is laid out in its real size, so that everything stays sharp.
     maximise(maximised: boolean) {
       if (maximised === this.classList.contains('maximised')) return;
@@ -129,18 +141,18 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
 
       this.classList.toggle('maximised', maximised);
       const drawn = Math.max(from.width, to.width);
-      frame.style.width = `${drawn}px`;
+      this.layOut(frame, `${drawn}px`);
       frame.getAnimations().forEach((animation) => animation.cancel());
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const animation = frame.animate(
         [from, to].map(({ translate, width: size }) => ({ translate, scale: String(size / drawn) })),
         { duration: reduced ? 0 : 600, easing: getComputedStyle(this).getPropertyValue('--settle') },
       );
-      frame.style.translate = to.translate;
+      frame.style.translate = maximised ? to.translate : '';
       this.classList.add('resizing');
       animation.onfinish = () => {
         this.classList.remove('resizing');
-        if (!maximised) return frame.removeAttribute('style');
+        if (!maximised) return this.layOut(frame, '');
         // Loading the large pictures any earlier would make the animation stutter.
         this.querySelectorAll<HTMLImageElement | HTMLSourceElement>('.page, .sidebar, picture:has(.page, .sidebar) source').forEach((image) => {
           image.sizes = `${Math.round(to.width * (image.closest('.stage') ? 0.33 : 1))}px`;
@@ -154,7 +166,6 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
 
 <style>
   menu-window {
-    --bubble: 1;
     display: block;
     position: relative;
     aspect-ratio: 860 / 580;
@@ -179,6 +190,10 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
     container-type: inline-size;
     width: 100%;
     transform-origin: 0 0;
+  }
+
+  .instant :global(*) {
+    transition: none !important;
   }
 
   .maximised :global(.card) {
@@ -388,25 +403,25 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
 
   .expanded .bubble {
     left: calc(14 * var(--u));
-    width: calc(92 * var(--bubble) * var(--u));
-    height: calc(36 * var(--bubble) * var(--u));
+    width: calc(92 * var(--u));
+    height: calc(36 * var(--u));
   }
 
   /* Always laid out in full size and only scaled: tiny boxes would snap to whole pixels and lose their round shape. */
   .dot {
-    --size: calc(20 * var(--bubble) * var(--u));
+    --size: calc(20 * var(--u));
     position: absolute;
     inset: calc(50% - var(--size) / 2) auto auto calc(50% - var(--size) / 2);
     width: var(--size);
     height: var(--size);
     border-radius: 50%;
     translate: calc(var(--place) * 10 * var(--u));
-    scale: calc(0.3 / var(--bubble));
+    scale: 0.3;
     transition: translate 0.4s var(--bounce), scale 0.4s var(--bounce), box-shadow 0.3s;
   }
 
   .expanded .dot {
-    translate: calc(var(--place) * 28 * var(--bubble) * var(--u));
+    translate: calc(var(--place) * 28 * var(--u));
     scale: 1;
     box-shadow: 0 calc(5 * var(--u)) calc(12 * var(--u)) color-mix(in srgb, var(--colour) 30%, transparent);
   }
@@ -519,23 +534,9 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
     transition: scale 0.28s cubic-bezier(0.3, 0, 0.1, 1), visibility 0s 0.28s;
   }
 
-  @media (max-width: 640px) {
-    /* Phones draw the window buttons larger to stay easy to hit. */
+  @media (hover: none), (max-width: 640px) {
     menu-window {
-      --bubble: 2.5;
-    }
-
-    .expanded .bubble {
-      top: calc(52 * var(--u));
-    }
-
-    .expanded :is(.name, .round) {
-      opacity: 0;
-    }
-
-    .minimised .window {
-      --icon: 0.22;
-      translate: 0 -38%;
+      pointer-events: none;
     }
   }
 

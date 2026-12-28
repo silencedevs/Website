@@ -6,6 +6,10 @@
   "skip": "Pāriet uz saturu",
   "menu": "Galvenā izvēlne",
   "language": "Valoda",
+  "languageHint": {
+    "text": "Šī lapa ir pieejama arī <1>latviešu valodā</1>",
+    "close": "Aizvērt"
+  },
   "theme": "Pārslēgt gaišo un tumšo režīmu",
   "getScript": "Dabūt skriptu",
   "projects": "Projekti",
@@ -22,6 +26,13 @@
     "key": "Paņem atslēgu mūsu {link} serverī",
     "copy": "Kopēt",
     "copied": "Nokopēts"
+  },
+  "invite": {
+    "join": "Pievienoties",
+    "online": "Tiešsaistē: {count}",
+    "members": "Dalībnieki: {count}",
+    "founded": "Dibināts: {date}",
+    "about": "Atslēgas, jaunumi un palīdzība ar mūsu skriptiem"
   },
   "work": {
     "scripts": "Skripti {count} Roblox spēlēm, visi vienā loaderī",
@@ -62,7 +73,12 @@
     "intro": "Programmas, kurās darbojas mūsu skripti, sakārtotas pēc ierīces",
     "warning": "Lieto uz savu atbildību",
     "risk": "Mēs paši tos visus esam lietojuši, bet tos veido citi, un mēs nevaram apsolīt, ka tie ir droši. Antivīrusu programmas daudzus no tiem atzīmē kā bīstamus, un Roblox tevi par to lietošanu var nobanot. Spēlē ar otru kontu un lejupielādē tikai no šeit norādītajām lapām",
-    "open": "Atvērt vietni"
+    "open": "Atvērt vietni",
+    "kinds": {
+      "question": "Iekšējais vai ārējais?",
+      "internal": "Ieiet tieši palaistajā spēlē. Tas spēj vairāk, tāpēc lielākā daļa skriptu darbojas pilnībā, bet Roblox to vieglāk atklāj",
+      "external": "Paliek ārpus spēles un vada to no turienes. To parasti ir grūtāk atklāt, bet tas atbalsta daudz mazāk funkciju, tāpēc daži skripti darbojas tikai daļēji vai nemaz"
+    }
   },
   "library": {
     "page": "Mūsu projekti",

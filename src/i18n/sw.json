@@ -6,6 +6,10 @@
   "skip": "Ruka hadi maudhui",
   "menu": "Menyu kuu",
   "language": "Lugha",
+  "languageHint": {
+    "text": "Ukurasa huu unapatikana pia kwa <1>Kiswahili</1>",
+    "close": "Funga"
+  },
   "theme": "Badili kati ya mwonekano mwangavu na mweusi",
   "getScript": "Pata script",
   "projects": "Miradi",
@@ -22,6 +26,13 @@
     "key": "Chukua key kwenye {link} yetu",
     "copy": "Nakili",
     "copied": "Imenakiliwa"
+  },
+  "invite": {
+    "join": "Jiunge",
+    "online": "Online {count}",
+    "members": "Wanachama {count}",
+    "founded": "Ilianzishwa {date}",
+    "about": "Funguo, habari mpya na msaada wa script zetu"
   },
   "work": {
     "scripts": "Script za game {count} za Roblox, zote kwenye loader moja",
@@ -62,7 +73,12 @@
     "intro": "Programu zinazo-run script zetu, zimepangwa kulingana na kifaa",
     "warning": "Tumia kwa hatari yako mwenyewe",
     "risk": "Tumezitumia zote sisi wenyewe, lakini zinatengenezwa na watu wengine na hatuwezi kuahidi kwamba ni salama. Programu za antivirus huonya kwamba nyingi kati yake ni hatari, na Roblox inaweza kukupiga ban kwa kuzitumia. Cheza kwa akaunti ya pili na upakue tu kutoka kwenye kurasa tulizoweka link hapa",
-    "open": "Tembelea tovuti"
+    "open": "Tembelea tovuti",
+    "kinds": {
+      "question": "Internal au external?",
+      "internal": "Inaingia moja kwa moja ndani ya mchezo unaoendelea. Inaweza kufanya mengi zaidi, kwa hiyo script nyingi hufanya kazi kikamilifu, lakini Roblox inaweza kuigundua kwa urahisi zaidi",
+      "external": "Inabaki nje ya mchezo na kuudhibiti kutoka huko. Kwa kawaida ni vigumu zaidi kuigundua, lakini ina functions chache zaidi sana, kwa hiyo baadhi ya script hufanya kazi kwa sehemu tu au hazifanyi kazi kabisa"
+    }
   },
   "library": {
     "page": "Miradi yetu",

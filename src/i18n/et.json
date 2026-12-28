@@ -6,6 +6,10 @@
   "skip": "Liigu sisu juurde",
   "menu": "Peamenüü",
   "language": "Keel",
+  "languageHint": {
+    "text": "See leht on olemas ka <1>eesti keeles</1>",
+    "close": "Sulge"
+  },
   "theme": "Vaheta heleda ja tumeda režiimi vahel",
   "getScript": "Hangi skript",
   "projects": "Projektid",
@@ -22,6 +26,13 @@
     "key": "Võtme saad meie {link}ist",
     "copy": "Kopeeri",
     "copied": "Kopeeritud"
+  },
+  "invite": {
+    "join": "Liitu",
+    "online": "{count} võrgus",
+    "members": "{count} liiget",
+    "founded": "Loodud: {date}",
+    "about": "Võtmed, uudised ja abi meie skriptidega"
   },
   "work": {
     "scripts": "Skriptid {count} Robloxi mängule, kõik ühes loaderis",
@@ -62,7 +73,12 @@
     "intro": "Programmid, millega meie skriptid töötavad, seadme järgi järjestatud",
     "warning": "Kasuta omal vastutusel",
     "risk": "Oleme neid kõiki ise kasutanud, aga neid teevad teised ja me ei saa lubada, et need on turvalised. Viirusetõrjed märgivad paljud neist ohtlikuks ja Roblox võib sind nende kasutamise eest bännida. Mängi teise kontoga ja laadi alla ainult siin lingitud lehtedelt",
-    "open": "Külasta veebilehte"
+    "open": "Külasta veebilehte",
+    "kinds": {
+      "question": "Sisemine või väline?",
+      "internal": "Läheb otse töötava mängu sisse. See suudab rohkem, nii et enamik skripte töötab täielikult, kuid Roblox avastab selle kergemini",
+      "external": "Jääb mängust välja ja juhib seda sealt. Seda on tavaliselt raskem avastada, kuid see toetab palju vähem funktsioone, nii et mõni skript töötab ainult osaliselt või üldse mitte"
+    }
   },
   "library": {
     "page": "Meie projektid",

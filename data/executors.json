@@ -5,7 +5,7 @@
     "executors": [
       { "name": "Madium", "logo": "madium", "tags": ["Internal", "Freemium (keys)"], "url": "https://app.getmadium.xyz/" },
       { "name": "Volt", "logo": "volt", "tags": ["Internal", "Paid"], "url": "https://volt.rs/" },
-      { "name": "Real", "logo": "real", "tags": ["Internal", "Paid"], "url": "https://projectreal.gg/en/download/" },
+      { "name": "Real", "logo": "real", "tags": ["Internal", "Freemium (keys)"], "url": "https://projectreal.gg/en/download/" },
       { "name": "Solara", "logo": "solara", "tags": ["External", "Keyless"], "url": "https://getsolara.dev/download/" }
     ]
   },

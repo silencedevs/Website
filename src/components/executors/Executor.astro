@@ -17,7 +17,7 @@ const { executor, open } = Astro.props;
     <h3>{executor.name}</h3>
     <p>{executor.tags.join(', ')}</p>
   </div>
-  <Button href={executor.url} icon="external" compact>{open}</Button>
+  <Button href={executor.url} icon="external" primary compact>{open}</Button>
 </li>
 
 <style>

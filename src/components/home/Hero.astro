@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../../assets/logo.png';
 import Button from '../Button.astro';
+import DiscordInvite from '../DiscordInvite.astro';
 import GameList from '../GameList.astro';
 import Menu from '../Menu.astro';
 import { getTexts } from '../../i18n';
@@ -26,7 +27,8 @@ const texts = getTexts(language);
     <GameList language={language} />
   </div>
   <div class="picture">
-    <Menu language={language} alt={texts.hero.picture} />
+    <Menu language={language} alt={texts.hero.picture} still />
+    <div class="invite"><DiscordInvite language={language} /></div>
   </div>
 </div>
 
@@ -36,7 +38,7 @@ const texts = getTexts(language);
     grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
     align-items: center;
     gap: 56px;
-    padding: 92px 0 104px;
+    padding: 92px 0 124px;
   }
 
   h1 {
@@ -63,6 +65,27 @@ const texts = getTexts(language);
     line-height: 1.5;
   }
 
+  .picture {
+    position: relative;
+    z-index: 1;
+    container-type: inline-size;
+  }
+
+  /* Lies in front of the corner of the menu and keeps its size next to it. */
+  .invite {
+    position: absolute;
+    bottom: -11cqw;
+    left: -7.5cqw;
+    z-index: 1;
+    width: 39cqw;
+    font-size: 1.85cqw;
+  }
+
+  /* Here the menu is at the edge of the page. */
+  .invite:dir(rtl) {
+    left: -1.5cqw;
+  }
+
   .actions {
     display: flex;
     flex-wrap: wrap;
@@ -73,11 +96,23 @@ const texts = getTexts(language);
     .hero {
       grid-template-columns: minmax(0, 1fr);
       gap: 52px;
-      padding: 60px 0 76px;
+      padding: 60px 0 116px;
+    }
+
+    .invite {
+      left: -1.5cqw;
     }
   }
 
   @media (max-width: 640px) {
+    .invite {
+      position: relative;
+      inset: auto;
+      width: 72cqw;
+      margin: -20cqw 0 0 -2cqw;
+      font-size: 3.4cqw;
+    }
+
     p {
       font-size: 19px;
     }

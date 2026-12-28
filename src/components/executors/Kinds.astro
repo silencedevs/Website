@@ -1,0 +1,113 @@
+---
+// Explains the two kinds of executors to people who do not know the words.
+import Icon from '../Icon.astro';
+import { getTexts } from '../../i18n';
+import { getWords } from '../../i18n/words';
+
+interface Props {
+  language: string;
+}
+
+const { language } = Astro.props;
+const { question, internal, external } = getTexts(language).executors.kinds;
+const word = getWords(language);
+---
+
+<details class="kinds">
+  <summary>{question}<Icon name="question" /></summary>
+  <dl>
+    <dt>{word('Internal')}</dt>
+    <dd>{internal}</dd>
+    <dt>{word('External')}</dt>
+    <dd>{external}</dd>
+  </dl>
+</details>
+
+<script>
+  const close = (except?: Element | null) => document.querySelectorAll<HTMLDetailsElement>('.kinds[open]').forEach((kinds) => (kinds.open = kinds === except));
+
+  document.addEventListener('click', ({ target }) => close((target as Element).closest('.kinds')));
+  document.addEventListener('keydown', ({ key }) => {
+    const summary = document.querySelector<HTMLElement>('.kinds[open] summary');
+    if (key !== 'Escape' || !summary) return;
+    close();
+    summary.focus();
+  });
+</script>
+
+<style>
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 6px 16px;
+    border-radius: 14px;
+    background: var(--button);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    list-style: none;
+    cursor: pointer;
+    transition: background 0.2s, scale 0.35s var(--bounce);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    summary:hover {
+      background: var(--button-hover);
+    }
+  }
+
+  summary:active {
+    scale: 1.04;
+  }
+
+  /* Is placed below the heading, so that it always has the whole width of the page. */
+  dl {
+    position: absolute;
+    inset-inline-end: 0;
+    top: calc(100% + 10px);
+    z-index: 2;
+    width: min(440px, 100%);
+    padding: 20px 24px 22px;
+    border-radius: 24px;
+    background: var(--panel);
+    box-shadow: 0 0 0 1px var(--edge), 0 24px 60px var(--shadow);
+    line-height: 1.5;
+    transform-origin: top;
+  }
+
+  dt {
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  dd {
+    margin-top: 3px;
+    color: var(--soft);
+    font-size: 16px;
+  }
+
+  dd + dt {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--edge);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [open] dl {
+      animation: open 0.5s var(--spring);
+    }
+  }
+
+  @keyframes open {
+    from {
+      opacity: 0;
+      scale: 0.92;
+    }
+  }
+</style>

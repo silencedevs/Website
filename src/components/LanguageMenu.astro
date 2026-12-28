@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { getTexts, languages } from '../i18n';
-import { homePath, pagePath } from '../lib/links';
+import { HOME, pagePath } from '../lib/links';
 
 interface Props {
   language: string;
@@ -18,7 +18,7 @@ const { language: label, name } = getTexts(language);
     {
       languages.map((code) => (
         <li>
-          <a href={page === undefined ? homePath(code) : pagePath(code, page)} hreflang={code} lang={code} aria-current={code === language ? 'page' : undefined}>
+          <a href={pagePath(code, page || HOME)} hreflang={code} lang={code} aria-current={code === language ? 'page' : undefined}>
             {getTexts(code).name}
           </a>
         </li>
@@ -54,9 +54,14 @@ const { language: label, name } = getTexts(language);
     display: none;
   }
 
-  summary:hover,
   [open] summary {
     color: var(--ink);
+  }
+
+  @media (hover: hover) {
+    summary:hover {
+      color: var(--ink);
+    }
   }
 
   summary:active {
@@ -94,8 +99,10 @@ const { language: label, name } = getTexts(language);
     font-size: 16px;
   }
 
-  li a:hover {
-    background: var(--button-hover);
+  @media (hover: hover) {
+    li a:hover {
+      background: var(--button-hover);
+    }
   }
 
   [aria-current] {
@@ -103,12 +110,16 @@ const { language: label, name } = getTexts(language);
     font-weight: 600;
   }
 
+  /* Hangs below the header instead of the button. */
   @media (max-width: 940px) {
+    .languages {
+      position: static;
+    }
+
     ul {
-      position: fixed;
-      inset-inline-end: 18px;
-      top: calc(var(--header-height) + 8px);
-      width: min(560px, 100vw - 36px);
+      inset-inline-end: var(--side);
+      top: calc(100% + 8px);
+      width: min(560px, 100vw - 2 * var(--side));
     }
   }
 

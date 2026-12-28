@@ -6,6 +6,10 @@
   "skip": "Kalo te përmbajtja",
   "menu": "Menyja kryesore",
   "language": "Gjuha",
+  "languageHint": {
+    "text": "Kjo faqe është edhe në <1>shqip</1>",
+    "close": "Mbyll"
+  },
   "theme": "Ndrysho mes modalitetit të çelët dhe të errët",
   "getScript": "Merr skriptin",
   "projects": "Projektet",
@@ -22,6 +26,13 @@
     "key": "Merr çelësin nga serveri ynë në {link}",
     "copy": "Kopjo",
     "copied": "U kopjua"
+  },
+  "invite": {
+    "join": "Bashkohu",
+    "online": "{count} në linjë",
+    "members": "{count} anëtarë",
+    "founded": "Themeluar në {date}",
+    "about": "Çelësa, të reja dhe ndihmë për skriptet tona"
   },
   "work": {
     "scripts": "Skripte për {count} lojëra Roblox, të gjitha në një loader",
@@ -62,7 +73,12 @@
     "intro": "Programet që ekzekutojnë skriptet tona, të ndara sipas pajisjes",
     "warning": "Përdori nën përgjegjësinë tënde",
     "risk": "I kemi përdorur vetë të gjithë këta, por i bëjnë të tjerë dhe nuk mund të premtojmë se janë të sigurt. Programet antivirus i shënojnë shumë prej tyre si kërcënim dhe Roblox mund të të japë ban nëse i përdor. Luaj me një llogari të dytë dhe shkarko vetëm nga faqet që kanë link këtu",
-    "open": "Vizito faqen"
+    "open": "Vizito faqen",
+    "kinds": {
+      "question": "I brendshëm apo i jashtëm?",
+      "internal": "Hyn drejtpërdrejt në lojën që po punon. Mund të bëjë më shumë, ndaj shumica e skripteve punojnë plotësisht, por Roblox e zbulon më lehtë",
+      "external": "Qëndron jashtë lojës dhe e kontrollon që andej. Zakonisht zbulohet më vështirë, por mbështet shumë më pak funksione, ndaj disa skripte punojnë vetëm pjesërisht ose aspak"
+    }
   },
   "library": {
     "page": "Projektet tona",

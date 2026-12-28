@@ -58,8 +58,10 @@ const { projects, work } = getTexts(language);
     transition: scale 0.6s var(--spring);
   }
 
-  .card:hover {
-    scale: 1.012;
+  @media (hover: hover) {
+    .card:hover {
+      scale: 1.012;
+    }
   }
 
   .picture {

@@ -6,6 +6,10 @@
   "skip": "Przejdź do treści",
   "menu": "Menu główne",
   "language": "Język",
+  "languageHint": {
+    "text": "Ta strona jest też dostępna <1>po polsku</1>",
+    "close": "Zamknij"
+  },
   "theme": "Przełącz między trybem jasnym i ciemnym",
   "getScript": "Zgarnij skrypt",
   "projects": "Projekty",
@@ -22,6 +26,13 @@
     "key": "Klucz zgarniesz na naszym serwerze {link}",
     "copy": "Kopiuj",
     "copied": "Skopiowano"
+  },
+  "invite": {
+    "join": "Dołącz",
+    "online": "Online: {count}",
+    "members": "Członkowie: {count}",
+    "founded": "Założono: {date}",
+    "about": "Klucze, nowości i pomoc z naszymi skryptami"
   },
   "work": {
     "scripts": "Skrypty do {count} gier na Robloxie, wszystkie w jednym loaderze",
@@ -62,7 +73,12 @@
     "intro": "Programy, które odpalają nasze skrypty, podzielone według urządzeń",
     "warning": "Używasz na własne ryzyko",
     "risk": "Sami używaliśmy ich wszystkich, ale tworzą je inni i nie możemy obiecać, że są bezpieczne. Antywirusy flagują wiele z nich, a Roblox może cię zbanować za ich używanie. Graj na drugim koncie i pobieraj tylko ze stron podlinkowanych tutaj",
-    "open": "Wejdź na stronę"
+    "open": "Wejdź na stronę",
+    "kinds": {
+      "question": "Internal czy external?",
+      "internal": "Wchodzi bezpośrednio do uruchomionej gry. Potrafi więcej, więc większość skryptów działa w pełni, ale Roblox łatwiej go wykrywa",
+      "external": "Zostaje poza grą i steruje nią stamtąd. Zwykle trudniej go wykryć, ale obsługuje znacznie mniej funkcji, więc niektóre skrypty działają tylko częściowo albo wcale nie działają"
+    }
   },
   "library": {
     "page": "Nasze projekty",

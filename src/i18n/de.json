@@ -6,6 +6,10 @@
   "skip": "Zum Inhalt springen",
   "menu": "Hauptmenü",
   "language": "Sprache",
+  "languageHint": {
+    "text": "Diese Seite gibt es auch auf <1>Deutsch</1>",
+    "close": "Schließen"
+  },
   "theme": "Zwischen hellem und dunklem Modus wechseln",
   "getScript": "Script holen",
   "projects": "Projekte",
@@ -22,6 +26,13 @@
     "key": "Hol dir den Key auf unserem {link}",
     "copy": "Kopieren",
     "copied": "Kopiert"
+  },
+  "invite": {
+    "join": "Beitreten",
+    "online": "{count} online",
+    "members": "{count} Mitglieder",
+    "founded": "Gegründet im {date}",
+    "about": "Keys, Updates und Hilfe zu unseren Scripts"
   },
   "work": {
     "scripts": "Scripts für {count} Roblox-Spiele, alle in einem Loader",
@@ -62,7 +73,12 @@
     "intro": "Die Programme, mit denen unsere Scripts laufen, nach Gerät sortiert",
     "warning": "Nutzung auf eigene Gefahr",
     "risk": "Wir haben sie alle selbst benutzt, aber sie stammen von anderen und wir können nicht versprechen, dass sie sicher sind. Antivirenprogramme schlagen bei vielen davon an und Roblox kann dich bannen, wenn du einen benutzt. Spiel auf einem Zweitaccount und lade sie nur von den hier verlinkten Seiten herunter",
-    "open": "Website besuchen"
+    "open": "Website besuchen",
+    "kinds": {
+      "question": "Intern oder extern?",
+      "internal": "Klinkt sich direkt ins laufende Spiel ein. Er kann dadurch mehr, sodass die meisten Scripts komplett funktionieren, aber Roblox kann ihn leichter erkennen",
+      "external": "Bleibt außerhalb des Spiels und steuert es von dort. Er ist meist schwerer zu erkennen, unterstützt aber viel weniger Funktionen, sodass manche Scripts nur teilweise oder gar nicht laufen"
+    }
   },
   "library": {
     "page": "Unsere Projekte",

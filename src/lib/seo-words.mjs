@@ -1,7 +1,7 @@
 // Search metadata only: the variants people actually type, including common misspellings,
 // singular/plural forms and other word orders. Nothing here is rendered as visible page text.
 
-const BRANDS = ['silence', 'silent', 'silense', 'silance', 'silens', 'sillence', 'silenc', 'sielnce', 'silece', 'silnce'];
+const BRANDS = ['silence', 'silent', 'silense', 'silance', 'silens', 'sillence', 'silenc', 'sielnce', 'silece', 'silnce', 'slience', 'scilence', 'silcence'];
 const SCRIPTS = ['script', 'scripts', 'scrip', 'skript', 'skripts', 'scirpt', 'srcipt', 'scrpt', 'scripe', 'scripte'];
 const BRAND_TYPOS = BRANDS.slice(0, 5);
 const SCRIPT_TYPOS = SCRIPTS.slice(0, 5);

@@ -36,7 +36,7 @@ const [beforeLink, afterLink] = about.license.split('{link}');
           <span>{about.bug} <a class="text-link" {...linkProps(links.tickets)}>{about.ticket}</a></span>
         </p>
       </div>
-      <Button href={links.repository} icon="github">{about.view}</Button>
+      <Button href={links.repository} icon="github" primary>{about.view}</Button>
     </div>
     <div class="more">
       <h3>{about.more}</h3>
@@ -68,9 +68,14 @@ const [beforeLink, afterLink] = about.license.split('{link}');
     box-shadow: 0 0 0 2px var(--edge);
   }
 
-  li:hover img,
   li :global(.open) img {
     box-shadow: 0 0 0 3px var(--red);
+  }
+
+  @media (hover: hover) {
+    li:hover img {
+      box-shadow: 0 0 0 3px var(--red);
+    }
   }
 
   .bug {
@@ -99,10 +104,5 @@ const [beforeLink, afterLink] = about.license.split('{link}');
     font-size: 22px;
     line-height: 1.15;
     letter-spacing: -0.035em;
-  }
-
-  .people .text-link,
-  .more .text-link {
-    color: var(--ink);
   }
 </style>

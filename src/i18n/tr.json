@@ -6,6 +6,10 @@
   "skip": "İçeriğe geç",
   "menu": "Ana menü",
   "language": "Dil",
+  "languageHint": {
+    "text": "Bu sayfanın <1>Türkçesi</1> de var",
+    "close": "Kapat"
+  },
   "theme": "Açık ve koyu mod arasında geçiş yap",
   "getScript": "Scripti al",
   "projects": "Projeler",
@@ -22,6 +26,13 @@
     "key": "Anahtarı {link} sunucumuzdan al",
     "copy": "Kopyala",
     "copied": "Kopyalandı"
+  },
+  "invite": {
+    "join": "Katıl",
+    "online": "{count} çevrim içi",
+    "members": "{count} üye",
+    "founded": "Kuruluş: {date}",
+    "about": "Anahtarlar, yenilikler ve scriptlerimiz için yardım"
   },
   "work": {
     "scripts": "{count} Roblox oyunu için scriptler, hepsi tek loader'da",
@@ -62,7 +73,12 @@
     "intro": "Scriptlerimizi çalıştıran programlar, cihaza göre sıralı",
     "warning": "Kullanım riski sana ait",
     "risk": "Bunların hepsini kendimiz kullandık ama onları başkaları yapıyor ve güvenli olduklarının garantisini veremeyiz. Antivirüs programları birçoğunu tehlikeli olarak işaretliyor ve Roblox bunları kullandığın için seni banlayabilir. İkinci bir hesapta oyna ve yalnızca burada bağlantısı verilen sayfalardan indir",
-    "open": "Siteye git"
+    "open": "Siteye git",
+    "kinds": {
+      "question": "Dahili mi, harici mi?",
+      "internal": "Doğrudan çalışan oyunun içine girer. Daha fazlasını yapabilir, bu yüzden çoğu script eksiksiz çalışır ama Roblox onu daha kolay tespit eder",
+      "external": "Oyunun dışında kalır ve onu oradan kontrol eder. Genelde tespit edilmesi daha zordur ama çok daha az fonksiyon destekler, bu yüzden bazı scriptler yalnızca kısmen çalışır ya da hiç çalışmaz"
+    }
   },
   "library": {
     "page": "Projelerimiz",

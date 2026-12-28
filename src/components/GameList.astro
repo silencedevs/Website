@@ -64,7 +64,9 @@ const hidden = games.length - shown.length;
     transition: background 0.2s;
   }
 
-  .more:hover {
-    background: var(--button-hover);
+  @media (hover: hover) {
+    .more:hover {
+      background: var(--button-hover);
+    }
   }
 </style>

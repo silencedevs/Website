@@ -2,11 +2,13 @@
 import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import LanguageHint from '../components/LanguageHint.astro';
 import PageTurn from '../components/PageTurn.astro';
 import Theme from '../components/Theme.astro';
 import { DEFAULT_LANGUAGE, getTexts, languages } from '../i18n';
-import { pageAddress, path } from '../lib/links';
-import { keywords, structuredData } from '../lib/seo';
+import { HOME, pageAddress, path } from '../lib/links';
+import { preview } from '../lib/previews';
+import { keywords, structuredData, webPage } from '../lib/seo';
 import { SITE_NAME } from '../lib/seo-words.mjs';
 
 interface Props {
@@ -16,6 +18,8 @@ interface Props {
     path: string;
     title: string;
     description: string;
+    /** A shorter description for Discord and other apps that show a preview of the link. */
+    summary?: string;
     keywords?: string;
     picture?: { path: string; width: number; height: number; alt: string };
     schema?: object[];
@@ -33,22 +37,28 @@ const title = page ? `${page.title} · ${SITE_NAME}` : texts.title;
 const description = page?.description ?? texts.description;
 
 const home = new URL(path(), Astro.site);
-// The default language also lives at the root, which search engines already know.
-const address = (code: string) => new URL(pageAddress(code, page?.path ?? ''), home).href;
+const address = (code: string) => new URL(pageAddress(code, page?.path ?? HOME), home).href;
 const canonical = address(language);
-const picture = page?.picture ?? { path: 'assets/social-preview.png', width: 1200, height: 630, alt: SITE_NAME };
-const schema = JSON.stringify(page ? page.schema ?? [] : structuredData(home, language, description)).replace(/</g, '\\u003c');
+const picture = page?.picture ?? preview('home', SITE_NAME);
+const schema = JSON.stringify([
+  ...(page ? page.schema ?? [] : structuredData(home, language, description)),
+  ...(page?.hidden ? [] : [webPage(home, language, { address: canonical, title: page?.title ?? texts.title, description, picture })]),
+]).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
 <html lang={language} dir={RIGHT_TO_LEFT.includes(language) ? 'rtl' : 'ltr'}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={page?.keywords ?? keywords} />
     <meta name="robots" content={page?.hidden ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <meta name="format-detection" content="telephone=no" />
+    {/* Discord takes the red for the edge of its preview, browsers get black for their bars. */}
+    <meta name="theme-color" content="#e5242a" />
+    <script is:inline>document.querySelector('meta[name="theme-color"]').content = '#000000';</script>
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="dark" />
     <Theme />
@@ -60,9 +70,9 @@ const schema = JSON.stringify(page ? page.schema ?? [] : structuredData(home, la
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content={texts.locale} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={page?.title ?? title} />
+    <meta property="og:description" content={page?.summary ?? description} />
+    {!page?.hidden && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={new URL(picture.path, home).href} />
     <meta property="og:image:width" content={String(picture.width)} />
     <meta property="og:image:height" content={String(picture.height)} />
@@ -76,11 +86,17 @@ const schema = JSON.stringify(page ? page.schema ?? [] : structuredData(home, la
   </head>
   <body>
     <a class="skip" href="#main">{texts.skip}</a>
+    {!page?.hidden && <LanguageHint language={language} page={page?.path} />}
     <Header language={language} page={page && (page.hidden ? '' : page.path)} hasLoader={hasLoader} />
     <main id="main"><slot /></main>
     <Footer language={language} />
   </body>
 </html>
+
+<script>
+  // Safari on iPhones only shows the pressed state of buttons on pages that listen for touches.
+  document.addEventListener('touchstart', () => {}, { passive: true });
+</script>
 
 <style>
   .skip {

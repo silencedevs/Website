@@ -6,6 +6,10 @@
   "skip": "Langkau ke kandungan",
   "menu": "Menu utama",
   "language": "Bahasa",
+  "languageHint": {
+    "text": "Halaman ini juga tersedia dalam <1>bahasa Melayu</1>",
+    "close": "Tutup"
+  },
   "theme": "Tukar antara mod cerah dan gelap",
   "getScript": "Dapatkan skrip",
   "projects": "Projek",
@@ -22,6 +26,13 @@
     "key": "Dapatkan kunci di {link} kami",
     "copy": "Salin",
     "copied": "Disalin"
+  },
+  "invite": {
+    "join": "Sertai",
+    "online": "{count} dalam talian",
+    "members": "{count} ahli",
+    "founded": "Ditubuhkan pada {date}",
+    "about": "Key, berita terkini dan bantuan untuk skrip kami"
   },
   "work": {
     "scripts": "Skrip untuk {count} game Roblox, semuanya dalam satu loader",
@@ -62,7 +73,12 @@
     "intro": "Program yang jalankan skrip kami, disusun ikut peranti",
     "warning": "Guna atas risiko sendiri",
     "risk": "Kami sendiri pernah guna semua ini, tetapi orang lain yang membuatnya dan kami tidak boleh jamin ia selamat. Banyak antaranya ditandai berbahaya oleh antivirus, dan anda boleh diban oleh Roblox kerana menggunakannya. Main guna akaun kedua dan muat turun hanya dari halaman yang dipautkan di sini",
-    "open": "Lawati laman web"
+    "open": "Lawati laman web",
+    "kinds": {
+      "question": "Internal atau external?",
+      "internal": "Masuk terus ke dalam permainan yang sedang berjalan. Ia boleh buat lebih banyak, jadi kebanyakan skrip berfungsi sepenuhnya, tetapi Roblox lebih mudah mengesannya",
+      "external": "Kekal di luar permainan dan mengawalnya dari situ. Biasanya ia lebih susah dikesan, tetapi menyokong jauh lebih sedikit fungsi, jadi sesetengah skrip hanya berfungsi sebahagian atau langsung tidak berfungsi"
+    }
   },
   "library": {
     "page": "Projek kami",

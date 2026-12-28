@@ -6,6 +6,10 @@
   "skip": "Langsung ke konten",
   "menu": "Menu utama",
   "language": "Bahasa",
+  "languageHint": {
+    "text": "Halaman ini juga tersedia dalam <1>bahasa Indonesia</1>",
+    "close": "Tutup"
+  },
   "theme": "Ganti antara mode terang dan gelap",
   "getScript": "Ambil script",
   "projects": "Proyek",
@@ -22,6 +26,13 @@
     "key": "Ambil key-nya di {link} kami",
     "copy": "Salin",
     "copied": "Tersalin"
+  },
+  "invite": {
+    "join": "Gabung",
+    "online": "{count} online",
+    "members": "{count} anggota",
+    "founded": "Dibuat pada {date}",
+    "about": "Key, kabar terbaru, dan bantuan untuk script kami"
   },
   "work": {
     "scripts": "Script untuk {count} game Roblox, semuanya dalam satu loader",
@@ -62,7 +73,12 @@
     "intro": "Program untuk menjalankan script kami, diurutkan per perangkat",
     "warning": "Risiko ditanggung sendiri",
     "risk": "Kami sendiri sudah pernah memakai semuanya, tapi pembuatnya orang lain, jadi kami tidak bisa menjamin keamanannya. Banyak yang ditandai berbahaya oleh antivirus, dan kamu bisa diban Roblox karena memakainya. Mainlah pakai akun kedua dan download hanya dari halaman yang ditautkan di sini",
-    "open": "Buka situs"
+    "open": "Buka situs",
+    "kinds": {
+      "question": "Internal atau eksternal?",
+      "internal": "Masuk langsung ke dalam game yang sedang berjalan. Kemampuannya lebih banyak, jadi kebanyakan script berfungsi penuh, tapi Roblox lebih mudah mendeteksinya",
+      "external": "Tetap di luar game dan mengendalikannya dari sana. Biasanya lebih sulit dideteksi, tapi fungsi yang didukung jauh lebih sedikit, jadi beberapa script hanya berfungsi sebagian atau tidak sama sekali"
+    }
   },
   "library": {
     "page": "Proyek kami",

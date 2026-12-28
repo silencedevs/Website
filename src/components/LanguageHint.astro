@@ -1,0 +1,118 @@
+---
+// Tells visitors above the header, in their own language, that the page also exists in it.
+import { DEFAULT_LANGUAGE, getTexts, languages } from '../i18n';
+import { HOME, path } from '../lib/links';
+import { visitorLanguage } from '../lib/visitor-language.mjs';
+
+interface Props {
+  language: string;
+  page?: string;
+}
+
+const { language, page = HOME } = Astro.props;
+const texts = Object.fromEntries(languages.map((code) => [code, Object.values(getTexts(code).languageHint)]));
+const settings = JSON.stringify({ texts, language, page, base: path(), fallback: DEFAULT_LANGUAGE }).replaceAll('<', '\\u003c');
+const script = `{
+  const { texts, language, page, base, fallback } = ${settings};
+  const wanted = (${visitorLanguage})(Object.keys(texts), fallback);
+  const load = (key) => { try { return localStorage.getItem(key); } catch {} };
+  const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+  const hint = document.querySelector('.language-hint');
+
+  if (wanted !== language && load('language-hint-closed') !== language) {
+    const [text, close] = texts[wanted];
+    const [before, name, after] = text.split(/<\\/?1>/);
+    const link = hint.querySelector('a');
+    link.textContent = name;
+    link.href = base + wanted + '/' + page;
+    link.hreflang = wanted;
+    link.before(before);
+    link.after(after);
+    hint.lang = wanted;
+    hint.querySelector('button').ariaLabel = close;
+    hint.hidden = false;
+  }
+
+  hint.querySelector('button').addEventListener('click', () => {
+    save('language-hint-closed', language);
+    hint.hidden = true;
+  });
+
+  // Whoever chooses a language here or in the header gets it from then on.
+  document.addEventListener('click', ({ target }) => {
+    const link = target.closest('a[hreflang]');
+    if (link) save('language', link.hreflang);
+  });
+}`;
+---
+
+<aside class="language-hint" hidden>
+  <p dir="auto"><a class="text-link"></a></p>
+  <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</aside>
+<script is:inline set:html={script} />
+
+<style>
+  .language-hint {
+    display: flex;
+    align-items: center;
+    position: relative;
+    justify-content: center;
+    padding-inline: 52px;
+    border-bottom: 1px solid var(--edge);
+    background: var(--button);
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  [hidden] {
+    display: none;
+  }
+
+  p {
+    padding-block: 11px;
+  }
+
+  button {
+    position: absolute;
+    inset-inline-end: 4px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--soft);
+    cursor: pointer;
+    transition: color 0.2s, scale 0.35s var(--bounce);
+  }
+
+  @media (hover: hover) {
+    button:hover {
+      color: var(--ink);
+    }
+  }
+
+  button:active {
+    scale: 1.14;
+  }
+
+  svg {
+    width: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+
+  @media (max-width: 640px) {
+    .language-hint {
+      justify-content: start;
+      padding-inline: var(--side) 50px;
+      font-size: 15px;
+      text-align: start;
+    }
+  }
+</style>

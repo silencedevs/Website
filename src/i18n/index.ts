@@ -9,9 +9,9 @@ const texts = Object.fromEntries(Object.entries(files).map(([path, content]) => 
 
 export const languages = Object.keys(texts);
 
-/** Every language with its own folder of pages. The default language has its pages at the root. */
-export function translatedPaths() {
-  return languages.filter((lang) => lang !== DEFAULT_LANGUAGE).map((lang) => ({ params: { lang } }));
+/** Every language has its own folder of pages. */
+export function languagePaths() {
+  return languages.map((lang) => ({ params: { lang } }));
 }
 
 export function getTexts(language: string): Texts {

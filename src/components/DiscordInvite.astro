@@ -1,0 +1,195 @@
+---
+// An invite to our server that looks like the one in a Discord chat. The numbers are live.
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import site from '../../data/site.json';
+import { getTexts } from '../i18n';
+import { linkProps, links } from '../lib/links';
+import { SITE_NAME } from '../lib/seo-words.mjs';
+
+interface Props {
+  language: string;
+}
+
+const FOUNDED = new Date('2025-05-28');
+
+const { language } = Astro.props;
+const { join, online, members, founded, about } = getTexts(language).invite;
+const [beforeOnline, afterOnline] = online.split('{count}');
+const [beforeMembers, afterMembers] = members.split('{count}');
+const calendar = language === 'sr' ? 'sr-Latn' : language;
+const date = new Intl.DateTimeFormat(calendar, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(FOUNDED);
+const code = links.discord.split('/').pop();
+---
+
+<discord-invite data-code={code}>
+  <div class="banner"></div>
+  <Image class="logo" src={logo} alt="" width={160} height={160} loading="eager" />
+  <div class="text">
+    <div class="name">
+      <b>{SITE_NAME}</b>
+      <svg class="badge" viewBox="0 0 24 24" aria-hidden="true">
+        <linearGradient id="community" x2="1" y2="1"><stop stop-color="#b377f3" /><stop offset="1" stop-color="#f48f9c" /></linearGradient>
+        <path fill="url(#community)" d="m12 .8 2.6 1.6 3-.5 1.5 2.7 2.8 1.2v3L23.6 12l-1.7 2.7v3l-2.8 1.3-1.5 2.6-3-.5L12 22.8l-2.6-1.7-3 .5L4.9 19l-2.8-1.3v-3L.4 12l1.7-3.2v-3l2.8-1.2 1.5-2.7 3 .5z" />
+        <path fill="#fff" d="M12 5.8 5.8 11h1.6v6.8h3v-3.6a1.6 1.6 0 0 1 3.2 0v3.6h3V11h1.6z" />
+      </svg>
+      <span class="tag" aria-hidden="true">
+        <svg viewBox="0 0 16 16"><path d="M4 0h2v1h-2zM10 0h2v1h-2zM3 1h4v1h-4zM9 1h4v1h-4zM2 2h4v1h-4zM10 2h4v1h-4zM1 3h4v1h-4zM11 3h4v1h-4zM1 4h4v1h-4zM11 4h4v1h-4zM0 5h5v1h-5zM11 5h5v1h-5zM0 6h5v1h-5zM11 6h5v1h-5zM0 7h6v1h-6zM10 7h6v1h-6zM0 8h16v1h-16zM0 9h16v1h-16zM0 10h16v1h-16zM1 11h14v1h-14zM1 12h14v1h-14zM2 13h12v1h-12zM3 14h10v1h-10zM5 15h6v1h-6z" /><path fill="#ff8484" d="M4 1h2v1h-2zM10 1h2v1h-2zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h2v1h-2zM12 3h2v1h-2zM2 4h2v1h-2zM12 4h2v1h-2zM1 5h3v1h-3zM12 5h3v1h-3zM1 6h3v1h-3zM12 6h3v1h-3zM1 7h4v1h-4zM11 7h4v1h-4zM1 8h5v1h-5zM10 8h5v1h-5zM1 9h14v1h-14zM1 10h14v1h-14zM2 11h12v1h-12zM2 12h12v1h-12zM3 13h10v1h-10zM5 14h6v1h-6z" /><path fill="#f0f0f0" d="M4 1h2v1h-2zM10 1h1v1h-1zM3 2h1v1h-1zM2 3h1v1h-1zM1 5h1v1h-1zM2 6h1v1h-1zM4 7h1v1h-1zM11 7h1v1h-1zM5 8h1v1h-1zM10 8h1v1h-1zM6 9h4v1h-4z" /><path fill="#e00606" d="M1 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h3v1h-3zM11 12h3v1h-3zM3 13h10v1h-10zM5 14h6v1h-6z" /></svg>
+        slnc
+      </span>
+    </div>
+    <p class="counts">
+      <span class="count online">{beforeOnline}<span data-online>{site.online.toLocaleString(language)}</span>{afterOnline}</span>
+      <span class="count">{beforeMembers}<span data-members>{site.members.toLocaleString(language)}</span>{afterMembers}</span>
+    </p>
+    <p>{founded.replace('{date}', date)}</p>
+    <p class="about">{about}</p>
+    <a class="join" {...linkProps(links.discord)}>{join}</a>
+  </div>
+</discord-invite>
+
+<script>
+  // Discord counts again every five minutes.
+  const REFRESH_AFTER = 5 * 60 * 1000;
+
+  class DiscordInvite extends HTMLElement {
+    connectedCallback() {
+      this.refresh();
+      setInterval(() => document.hidden || this.refresh(), REFRESH_AFTER);
+    }
+
+    async refresh() {
+      const response = await fetch(`https://discord.com/api/v10/invites/${this.dataset.code}?with_counts=true`).catch(() => null);
+      if (!response?.ok) return;
+      const { approximate_presence_count: online, approximate_member_count: members } = await response.json();
+      if (!online || !members) return;
+      this.show('[data-online]', online);
+      this.show('[data-members]', members);
+    }
+
+    show(selector: string, count: number) {
+      this.querySelector(selector)!.textContent = count.toLocaleString(document.documentElement.lang);
+    }
+  }
+
+  customElements.define('discord-invite', DiscordInvite);
+</script>
+
+<style>
+  /* Discord's own colours. All lengths follow the font size, so that the whole card can be scaled. */
+  discord-invite {
+    --panel: #0a0a0c;
+    display: block;
+    position: relative;
+    width: 100%;
+    border-radius: 1.2em;
+    background: var(--panel);
+    box-shadow: 0 0 0 1px #26262a, 0 24px 60px var(--shadow);
+    color: #dcdcdf;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  .banner {
+    aspect-ratio: 900 / 220;
+    border-radius: 1.2em 1.2em 0 0;
+    background: url('../assets/banner.webp') center / cover;
+  }
+
+  .logo {
+    position: absolute;
+    top: 2.5em;
+    inset-inline-start: 1.05em;
+    width: 4.6em;
+    height: 4.6em;
+    border: 0.25em solid var(--panel);
+    border-radius: 1.35em;
+    background: var(--panel);
+  }
+
+  .text {
+    padding: 2.6em 1.2em 1.2em;
+  }
+
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+
+  b {
+    font-size: 1.13em;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .badge {
+    flex-shrink: 0;
+    width: 1.35em;
+  }
+
+  .tag {
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
+    padding: 0.15em 0.4em;
+    border-radius: 0.4em;
+    background: #2c2c2f;
+    font-size: 0.8em;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .tag svg {
+    width: 1.45em;
+  }
+
+  p {
+    color: #a3a4ab;
+    font-size: 0.94em;
+  }
+
+  .counts {
+    display: flex;
+    column-gap: 0.65em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .count::before {
+    content: '';
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-inline-end: 0.35em;
+    border-radius: 50%;
+    background: #9d9ea5;
+  }
+
+  .online::before {
+    background: #3d9e60;
+  }
+
+  .about {
+    margin-top: 0.6em;
+    color: #c6c7cd;
+  }
+
+  .join {
+    display: grid;
+    place-items: center;
+    min-height: 2.7em;
+    margin-top: 0.9em;
+    border-radius: 0.65em;
+    background: #008545;
+    color: #fff;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  @media (hover: hover) {
+    .join:hover {
+      background: #046e3b;
+    }
+  }
+</style>

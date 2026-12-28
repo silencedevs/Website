@@ -103,10 +103,16 @@ const { copy, copied } = getTexts(language).script;
     display: none;
   }
 
-  button:hover,
   .copied {
     background: var(--button-hover);
     color: var(--ink);
+  }
+
+  @media (hover: hover) {
+    button:hover {
+      background: var(--button-hover);
+      color: var(--ink);
+    }
   }
 
   button:active {

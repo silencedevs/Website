@@ -107,9 +107,14 @@ const social: typeof sections = [
     transition: color 0.2s;
   }
 
-  .sections a:hover,
   .current {
     color: var(--ink);
+  }
+
+  @media (hover: hover) {
+    .sections a:hover {
+      color: var(--ink);
+    }
   }
 
   .buttons,

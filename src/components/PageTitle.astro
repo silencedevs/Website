@@ -28,8 +28,10 @@ const { title, back } = Astro.props;
     transition: color 0.2s;
   }
 
-  .back:hover {
-    color: var(--ink);
+  @media (hover: hover) {
+    .back:hover {
+      color: var(--ink);
+    }
   }
 
   h1 {

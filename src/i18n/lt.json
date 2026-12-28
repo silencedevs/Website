@@ -6,6 +6,10 @@
   "skip": "Pereiti prie turinio",
   "menu": "Pagrindinis meniu",
   "language": "Kalba",
+  "languageHint": {
+    "text": "Šis puslapis yra ir <1>lietuvių kalba</1>",
+    "close": "Uždaryti"
+  },
   "theme": "Perjungti šviesų ir tamsų režimą",
   "getScript": "Gauti skriptą",
   "projects": "Projektai",
@@ -22,6 +26,13 @@
     "key": "Raktą gausi mūsų {link} serveryje",
     "copy": "Kopijuoti",
     "copied": "Nukopijuota"
+  },
+  "invite": {
+    "join": "Prisijungti",
+    "online": "Prisijungę: {count}",
+    "members": "Nariai: {count}",
+    "founded": "Įkurta: {date}",
+    "about": "Raktai, naujienos ir pagalba dėl mūsų skriptų"
   },
   "work": {
     "scripts": "Skriptai {count} Roblox žaidimams, visi viename loaderyje",
@@ -62,7 +73,12 @@
     "intro": "Programos, kuriose veikia mūsų skriptai, suskirstytos pagal įrenginį",
     "warning": "Naudok savo rizika",
     "risk": "Visus juos patys esame naudoję, bet juos kuria kiti, todėl negalime pažadėti, kad jie saugūs. Daugelį jų antivirusinės programos pažymi kaip pavojingus, o Roblox už jų naudojimą gali tave užblokuoti. Žaisk su antra paskyra ir siųskis tik iš čia nurodytų puslapių",
-    "open": "Atidaryti svetainę"
+    "open": "Atidaryti svetainę",
+    "kinds": {
+      "question": "Vidinis ar išorinis?",
+      "internal": "Įeina tiesiai į veikiantį žaidimą. Jis gali daugiau, todėl dauguma skriptų veikia visiškai, bet Roblox jį lengviau aptinka",
+      "external": "Lieka už žaidimo ribų ir valdo jį iš ten. Jį paprastai sunkiau aptikti, bet jis palaiko daug mažiau funkcijų, todėl kai kurie skriptai veikia tik iš dalies arba visai neveikia"
+    }
   },
   "library": {
     "page": "Mūsų projektai",

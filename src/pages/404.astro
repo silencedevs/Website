@@ -3,7 +3,7 @@ import Button from '../components/Button.astro';
 import PageTitle from '../components/PageTitle.astro';
 import Base from '../layouts/Base.astro';
 import { DEFAULT_LANGUAGE, getTexts, languages } from '../i18n';
-import { path } from '../lib/links';
+import { homePath, pagePath, path } from '../lib/links';
 
 const { missing, games } = getTexts(DEFAULT_LANGUAGE);
 const page = { path: '404.html', title: missing.title, description: missing.text, hidden: true };
@@ -17,8 +17,8 @@ const translations = Object.fromEntries(languages.map((code) => {
   <div class="wrap">
     <PageTitle title={missing.title}>{missing.text}</PageTitle>
     <div class="actions">
-      <Button href={path()} icon="back" primary>{missing.home}</Button>
-      <Button href={path('games/')} icon="gamepad">{games.all}</Button>
+      <Button href={homePath(DEFAULT_LANGUAGE)} icon="back" primary>{missing.home}</Button>
+      <Button href={pagePath(DEFAULT_LANGUAGE, 'games/')} icon="gamepad">{games.all}</Button>
     </div>
   </div>
   {/* There is only one such page for the whole website, so it finds out the language from the address. */}
@@ -32,7 +32,7 @@ const translations = Object.fromEntries(languages.map((code) => {
       [page.querySelector('h1'), page.querySelector('h1 + p'), ...page.querySelectorAll('.actions span')].forEach((element, index) => {
         element.textContent = translations[language][index];
       });
-      buttons[0].href = `${base}${language}/`;
+      buttons[0].href = `${base}${language}/home/`;
       buttons[1].href = `${base}${language}/games/`;
     }
   </script>

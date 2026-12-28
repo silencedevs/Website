@@ -6,6 +6,10 @@
   "skip": "Sari la conținut",
   "menu": "Meniu principal",
   "language": "Limbă",
+  "languageHint": {
+    "text": "Pagina asta e disponibilă și în <1>română</1>",
+    "close": "Închide"
+  },
   "theme": "Comută între modul luminos și cel întunecat",
   "getScript": "Ia scriptul",
   "projects": "Proiecte",
@@ -22,6 +26,13 @@
     "key": "Ia cheia de pe serverul nostru de {link}",
     "copy": "Copiază",
     "copied": "Copiat"
+  },
+  "invite": {
+    "join": "Alătură-te",
+    "online": "Online: {count}",
+    "members": "Membri: {count}",
+    "founded": "Înființat în {date}",
+    "about": "Chei, noutăți și ajutor pentru scripturile noastre"
   },
   "work": {
     "scripts": "Scripturi pentru {count} jocuri Roblox, toate într-un singur loader",
@@ -62,7 +73,12 @@
     "intro": "Programele care rulează scripturile noastre, grupate după dispozitiv",
     "warning": "Le folosești pe propria răspundere",
     "risk": "Le-am folosit noi înșine pe toate, dar sunt făcute de alții și nu putem garanta că sunt sigure. Multe dintre ele sunt semnalate de antiviruși, iar Roblox îți poate da ban dacă folosești vreunul. Joacă pe un cont secundar și descarcă doar de pe paginile la care trimitem aici",
-    "open": "Intră pe site"
+    "open": "Intră pe site",
+    "kinds": {
+      "question": "Intern sau extern?",
+      "internal": "Intră direct în jocul pornit. Poate face mai multe, așa că majoritatea scripturilor merg complet, dar Roblox îl detectează mai ușor",
+      "external": "Rămâne în afara jocului și îl controlează de acolo. De obicei e mai greu de detectat, dar suportă mult mai puține funcții, așa că unele scripturi merg doar parțial sau deloc"
+    }
   },
   "library": {
     "page": "Proiectele noastre",
