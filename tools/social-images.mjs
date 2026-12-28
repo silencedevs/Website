@@ -74,22 +74,6 @@ function frame({ title, subtitle, lines, icons, plus = 0, logo, columns = 0, ico
 </svg>`;
 }
 
-function homeFrame({ logo }) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
-  <defs>
-    <radialGradient id="glow" cx="30%" cy="35%" r="70%"><stop offset="0%" stop-color="#3a0000"/><stop offset="60%" stop-color="#120000"/><stop offset="100%" stop-color="#0b0b0c"/></radialGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ff0000"/><stop offset="100%" stop-color="#8a0000"/></linearGradient>
-  </defs>
-  <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#glow)"/>
-  <rect x="0" y="0" width="${WIDTH}" height="6" fill="url(#accent)"/>
-  <text x="80" y="250" font-family="${FONT}" font-size="150" font-weight="800" fill="#f6f5f2" letter-spacing="-4">Silence</text>
-  <text x="80" y="330" font-family="${FONT}" font-size="42" font-weight="700" fill="#ff3b3b">Open source Roblox scripts</text>
-  <text x="80" y="400" font-family="${FONT}" font-size="28" fill="#8f8e8c">Automatic game detection, review the features, view the source.</text>
-  <text x="80" y="560" font-family="${FONT}" font-size="26" fill="#8f8e8c">silencescripts.net</text>
-  ${brandMark(logo, 960, 210, 170)}
-</svg>`;
-}
-
 function projectsFrame({ projects, logo }) {
   const names = projects.map((project) => project.name);
   const listed = names.slice(0, 4).map((name, index) => `<text x="80" y="${300 + index * 62}" font-family="${FONT}" font-size="40" font-weight="700" fill="#c9c8c6">${escapeXml(name)}</text>`).join('');
@@ -133,11 +117,6 @@ export async function generateSocialImages({ root, out, games, projects = [], ba
   let logo = '';
   try { logo = await dataUri(resolve(root, 'public', 'assets/silence.png')); } catch { logo = ''; }
 
-  const homeSvg = homeFrame({ logo });
-  const homePath = resolve(assetsDir, 'home.svg');
-  await writeFile(homePath, homeSvg);
-  if (await renderPng(homePath, resolve(assetsDir, 'home.png'))) results.home = 'assets/social/home.png';
-  await rm(homePath, { force: true });
 
   if (projects.length) {
     const projectsSvg = projectsFrame({ projects, logo });
@@ -180,7 +159,7 @@ export async function generateSocialImages({ root, out, games, projects = [], ba
     const summaryLines = wrap(game.summary, 46, 3);
     const svg = frame({
       title: game.name,
-      subtitle: 'Silence Script',
+      subtitle: 'Silence Scripts',
       lines: summaryLines,
       icons: [icon].filter(Boolean),
       logo,

@@ -1,0 +1,52 @@
+---
+import Button from '../components/Button.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Base from '../layouts/Base.astro';
+import { DEFAULT_LANGUAGE, getTexts, languages } from '../i18n';
+import { path } from '../lib/links';
+
+const { missing, games } = getTexts(DEFAULT_LANGUAGE);
+const page = { path: '404.html', title: missing.title, description: missing.text, hidden: true };
+const translations = Object.fromEntries(languages.map((code) => {
+  const { missing, games } = getTexts(code);
+  return [code, [missing.title, missing.text, missing.home, games.all]];
+}));
+---
+
+<Base language={DEFAULT_LANGUAGE} page={page}>
+  <div class="wrap">
+    <PageTitle title={missing.title}>{missing.text}</PageTitle>
+    <div class="actions">
+      <Button href={path()} icon="back" primary>{missing.home}</Button>
+      <Button href={path('games/')} icon="gamepad">{games.all}</Button>
+    </div>
+  </div>
+  {/* There is only one such page for the whole website, so it finds out the language from the address. */}
+  <script is:inline define:vars={{ translations, base: path(), defaultLanguage: DEFAULT_LANGUAGE }}>
+    const language = location.pathname.slice(base.length).split('/')[0];
+    if (language !== defaultLanguage && Object.hasOwn(translations, language)) {
+      const page = document.querySelector('#main');
+      const buttons = page.querySelectorAll('.actions a');
+      page.lang = language;
+      page.dir = ['ar', 'fa', 'he', 'ur'].includes(language) ? 'rtl' : 'ltr';
+      [page.querySelector('h1'), page.querySelector('h1 + p'), ...page.querySelectorAll('.actions span')].forEach((element, index) => {
+        element.textContent = translations[language][index];
+      });
+      buttons[0].href = `${base}${language}/`;
+      buttons[1].href = `${base}${language}/games/`;
+    }
+  </script>
+</Base>
+
+<style>
+  .wrap {
+    padding: 120px 0 160px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 34px;
+  }
+</style>

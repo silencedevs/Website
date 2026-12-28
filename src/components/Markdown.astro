@@ -1,0 +1,66 @@
+---
+// Shows a document that was written in Markdown, in the language of the page.
+import type { MarkdownInstance } from 'astro';
+import { DEFAULT_LANGUAGE } from '../i18n';
+import { CODE, translateDocument } from '../i18n/words';
+import CodeBlock from './CodeBlock.astro';
+
+interface Props {
+  source: MarkdownInstance<object>;
+  language: string;
+}
+
+const { source, language } = Astro.props;
+const { html, isTranslated } = translateDocument(await source.compiledContent(), language);
+const english = isTranslated ? {} : { lang: DEFAULT_LANGUAGE, dir: 'ltr' as const };
+---
+
+<div class="document" {...english}>
+  {html.split(CODE).map((part) => (CODE.test(part) ? <CodeBlock html={part} language={language} /> : <Fragment set:html={part} />))}
+</div>
+
+<style>
+  .document :global(h2) {
+    margin: 64px 0 20px;
+    font-size: clamp(28px, 3vw, 36px);
+  }
+
+  .document :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .document :global(h3) {
+    margin: 40px 0 14px;
+    font-size: 22px;
+    letter-spacing: -0.03em;
+  }
+
+  .document :global(:is(p, ul, ol)) {
+    margin-top: 14px;
+    color: var(--soft);
+  }
+
+  .document :global(:is(ul, ol)) {
+    padding-inline-start: 1.3em;
+    list-style: revert;
+  }
+
+  .document :global(a) {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline var(--mark) 2px;
+    text-underline-offset: 4px;
+  }
+
+  .document :global(code) {
+    font: 500 0.86em/1.7 ui-monospace, 'Cascadia Code', Consolas, monospace;
+  }
+
+  .document :global(:not(pre) > code) {
+    padding: 2px 7px;
+    border-radius: 7px;
+    background: var(--button);
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+</style>

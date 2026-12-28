@@ -1,0 +1,79 @@
+{
+  "name": "Suomi",
+  "locale": "fi_FI",
+  "title": "Silence Scripts · Avoimen lähdekoodin Roblox-scriptit",
+  "description": "Teemme avoimen lähdekoodin Roblox-scriptejä. Loader tunnistaa pelisi ja käynnistää oikean scriptin",
+  "skip": "Siirry sisältöön",
+  "menu": "Päävalikko",
+  "language": "Kieli",
+  "theme": "Vaihda vaalean ja tumman tilan välillä",
+  "getScript": "Hae scripti",
+  "projects": "Projektit",
+  "team": "Tiimi",
+  "hero": {
+    "worksIn": "Toimii näissä",
+    "picture": "Silence-valikko, jossa Asetukset-välilehti on auki"
+  },
+  "script": {
+    "loader": "Loader",
+    "picture": "Silencen loader odottamassa avainta",
+    "open": "Liity johonkin tuettuun peliin",
+    "run": "Aja tämä executorissasi",
+    "key": "Nappaa avain meidän {link}ista",
+    "copy": "Kopioi",
+    "copied": "Kopioitu"
+  },
+  "work": {
+    "scripts": "Scriptit {count} Roblox-peliin, kaikki samassa loaderissa",
+    "others": "Muut projektit"
+  },
+  "about": {
+    "title": "Tekijät",
+    "bug": "Löysitkö bugin?",
+    "ticket": "Tee tiketti",
+    "view": "Katso GitHubissa",
+    "more": "Lisätietoa",
+    "license": "Silence on {link}, ja sen lisenssi on MIT",
+    "openSource": "avointa lähdekoodia",
+    "logo": "Logon teki vyxonq"
+  },
+  "footer": {
+    "about": "Avoimen lähdekoodin Roblox-scriptejä",
+    "risk": "Scriptien käyttö rikkoo Robloxin käyttöehtoja, ja tilisi voidaan bannata tai poistaa",
+    "independent": "Ei yhteyttä Robloxiin eikä tuettujen pelien kehittäjiin"
+  },
+  "games": {
+    "title": "Pelit",
+    "page": "Pelimme",
+    "pageAbout": "Avoimen lähdekoodin scriptit näihin peleihin: {games}. Yksi loader kaikille",
+    "about": "{game} -scripti. {summary}. Avointa lähdekoodia, ominaisuudet: {features}",
+    "intro": "Pelit, joita Silence tukee. Valitse yksi ja katso, mitä scripti tekee",
+    "script": "{game} -scripti",
+    "play": "Pelaa Robloxissa",
+    "features": "Ominaisuudet",
+    "code": "Katso koodi",
+    "changelog": "Muutosloki",
+    "version": "Versio",
+    "all": "Kaikki pelit"
+  },
+  "executors": {
+    "title": "Executorit",
+    "pageAbout": "Roblox-executorit, joilla Silencen scriptit toimivat, järjestelmille {systems}: {executors}",
+    "intro": "Ohjelmat, joilla scriptimme toimivat, laitteen mukaan lajiteltuina",
+    "warning": "Käytä omalla vastuullasi",
+    "risk": "Olemme itse käyttäneet näitä kaikkia, mutta niitä tekevät muut emmekä voi luvata, että ne ovat turvallisia. Virustorjuntaohjelmat liputtavat monet niistä, ja Roblox voi bannata sinut niiden käytöstä. Pelaa toisella tilillä ja lataa vain täällä linkitetyiltä sivuilta",
+    "open": "Avaa sivusto"
+  },
+  "library": {
+    "page": "Projektimme",
+    "pageAbout": "Silencen avoimen lähdekoodin Roblox-projektit: {projects}",
+    "intro": "Mitä muuta teemme scriptien lisäksi, kaikki avointa lähdekoodia",
+    "code": "Katso GitHubissa",
+    "all": "Kaikki projektit"
+  },
+  "missing": {
+    "title": "Sivua ei löytynyt",
+    "text": "Tätä sivua ei ole, tai se on siirretty",
+    "home": "Siirry etusivulle"
+  }
+}

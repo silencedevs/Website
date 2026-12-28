@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+}
+---
+
+<button class="theme-switch" type="button" data-switch-theme aria-label={Astro.props.label}>
+  <span class="sun"><Icon name="sun" /></span>
+  <span class="moon"><Icon name="moon" /></span>
+</button>
+
+<style>
+  .theme-switch {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    color: var(--soft);
+    font-size: 17px;
+    cursor: pointer;
+    transition: color 0.2s, scale 0.35s var(--bounce);
+  }
+
+  .theme-switch:hover {
+    color: var(--ink);
+  }
+
+  .theme-switch:active {
+    scale: 1.14;
+  }
+
+  .sun {
+    display: var(--sun);
+  }
+
+  .moon {
+    display: var(--moon);
+  }
+
+  @media (scripting: none) {
+    .theme-switch {
+      display: none;
+    }
+  }
+</style>

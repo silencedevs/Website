@@ -1,0 +1,548 @@
+---
+// The menu of the script as a working picture: the sidebar slides, and the window buttons close, minimise and maximise.
+// All lengths are the menu's own points. A window is 860 x 580 of them, and --u is the size of one on the page.
+import close from '../assets/icons/window-close.png';
+import expand from '../assets/icons/window-expand.png';
+import minimise from '../assets/icons/window-minimize.png';
+import shrink from '../assets/icons/window-shrink.png';
+import logo from '../assets/logo.png';
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Screenshot from './Screenshot.astro';
+import Secret from './Secret.astro';
+import Tilt from './Tilt.astro';
+import { links } from '../lib/links';
+
+interface Props {
+  language: string;
+  alt: string;
+}
+
+const { language, alt } = Astro.props;
+const size = { widths: [640, 960, 1774], sizes: '(max-width: 940px) 100vw, 675px', eager: true };
+const titles = ['beside-sidebar', 'beside-button'];
+const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
+---
+
+<menu-window dir="ltr">
+  <div class="frame">
+    <Tilt>
+      <div class="window">
+        <div class="surface"></div>
+        {/* The page was photographed without the sidebar. Cut into parts, it can make room for it. */}
+        <Screenshot class="page controls-side" name="page" language={language} alt={alt} {...size} />
+        <Screenshot class="page label-side" name="page" language={language} alt="" {...size} />
+        <Screenshot class="page title" name="page" language={language} alt="" {...size} />
+        <div class="stage">
+          <Screenshot class="sidebar" name="sidebar" language={language} alt="" widths={[280, 577]} sizes="(max-width: 940px) 33vw, 220px" eager />
+        </div>
+        <div class="header" aria-hidden="true">
+          {titles.map((place) => (
+            <div class:list={['name', place]}>
+              <Image src={logo} alt="" width={96} height={96} loading="eager" />
+              <b>Silence</b>
+              <span>Muscle Legends V5.0.0</span>
+            </div>
+          ))}
+          <span class="round glass" data-menu="sidebar">
+            <svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /></svg>
+          </span>
+          <span class="bubble glass">
+            <span class="dot close" data-menu="close"><i style={glyph(close)}></i></span>
+            <span class="dot minimise" data-menu="minimise"><i style={glyph(minimise)}></i></span>
+            <span class="dot maximise" data-menu="maximise"><i class="grow" style={glyph(expand)}></i><i class="shrink" style={glyph(shrink)}></i></span>
+          </span>
+        </div>
+        <Secret area={[88.3, 1.8, 4.6, 6.8]} href={links.discord} />
+        <Secret area={[93.5, 1.8, 4.6, 6.8]} href={links.repository} />
+        <span class="icon" data-menu="restore" aria-hidden="true"><Image src={logo} alt="" width={176} height={176} loading="eager" /></span>
+      </div>
+    </Tilt>
+  </div>
+</menu-window>
+
+<script>
+  const RETURN_AFTER = 4000;
+  const COLLAPSE_AFTER = 4000;
+
+  class MenuWindow extends HTMLElement {
+    collapse = 0;
+
+    connectedCallback() {
+      const bubble = this.querySelector<HTMLElement>('.bubble')!;
+      // Like in the menu, a mouse opens the bubble by pointing at it and a finger by tapping it.
+      bubble.addEventListener('pointerenter', ({ pointerType }) => pointerType === 'mouse' && this.expand(true));
+      bubble.addEventListener('pointerleave', ({ pointerType }) => pointerType === 'mouse' && this.expand(false));
+
+      this.addEventListener('click', ({ target }) => {
+        const action = (target as Element).closest<HTMLElement>('[data-menu]')?.dataset.menu;
+        if ((target as Element).closest('.bubble') && !this.classList.contains('expanded')) this.expand(true, COLLAPSE_AFTER);
+        else if (action === 'sidebar') this.classList.toggle('wide');
+        else if (action === 'close') this.close();
+        else if (action === 'minimise') this.classList.add('minimised');
+        else if (action === 'restore') this.classList.remove('minimised');
+        else if (action === 'maximise') this.maximise(!this.classList.contains('maximised'));
+      });
+      addEventListener('resize', () => this.maximise(false));
+      addEventListener('keydown', ({ key }) => key === 'Escape' && this.maximise(false));
+      // A click beside the large menu only makes it small again, except in the header, which stays usable.
+      document.addEventListener('click', (event) => {
+        const target = event.target as Element;
+        if (!this.classList.contains('maximised') || target.closest('.window, header')) return;
+        event.preventDefault();
+        event.stopPropagation();
+        this.maximise(false);
+      }, true);
+    }
+
+    expand(expanded: boolean, duration = 0) {
+      clearTimeout(this.collapse);
+      if (expanded) this.classList.add('expanded');
+      if (!expanded || duration) this.collapse = window.setTimeout(() => this.classList.remove('expanded'), duration || 300);
+    }
+
+    close() {
+      this.classList.add('closed');
+      this.expand(false);
+      setTimeout(() => {
+        this.maximise(false);
+        this.classList.remove('closed');
+      }, RETURN_AFTER);
+    }
+
+    // Fills the space below the header. The large menu is laid out in its real size, so that everything stays sharp.
+    maximise(maximised: boolean) {
+      if (maximised === this.classList.contains('maximised')) return;
+      const frame = this.querySelector<HTMLElement>('.frame')!;
+      const { left, top, width, height } = this.getBoundingClientRect();
+      const now = frame.getBoundingClientRect();
+      const from = { translate: `${now.left - left}px ${now.top - top}px`, width: now.width };
+      const to = { translate: '0px 0px', width };
+
+      if (maximised) {
+        const header = document.querySelector('header')!.getBoundingClientRect().bottom;
+        const [roomX, roomY] = [document.documentElement.clientWidth, innerHeight - header];
+        const margin = Math.min(48, roomX * 0.04);
+        to.width = Math.round(Math.max(width, Math.min(roomX - margin, ((roomY - margin) * width) / height)));
+        to.translate = `${Math.round(roomX / 2 - left - to.width / 2)}px ${Math.round(header + (roomY - (to.width * height) / width) / 2 - top)}px`;
+      }
+
+      this.classList.toggle('maximised', maximised);
+      const drawn = Math.max(from.width, to.width);
+      frame.style.width = `${drawn}px`;
+      frame.getAnimations().forEach((animation) => animation.cancel());
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const animation = frame.animate(
+        [from, to].map(({ translate, width: size }) => ({ translate, scale: String(size / drawn) })),
+        { duration: reduced ? 0 : 600, easing: getComputedStyle(this).getPropertyValue('--settle') },
+      );
+      frame.style.translate = to.translate;
+      this.classList.add('resizing');
+      animation.onfinish = () => {
+        this.classList.remove('resizing');
+        if (!maximised) return frame.removeAttribute('style');
+        // Loading the large pictures any earlier would make the animation stutter.
+        this.querySelectorAll<HTMLImageElement | HTMLSourceElement>('.page, .sidebar, picture:has(.page, .sidebar) source').forEach((image) => {
+          image.sizes = `${Math.round(to.width * (image.closest('.stage') ? 0.33 : 1))}px`;
+        });
+      };
+    }
+  }
+
+  customElements.define('menu-window', MenuWindow);
+</script>
+
+<style>
+  menu-window {
+    --bubble: 1;
+    display: block;
+    position: relative;
+    aspect-ratio: 860 / 580;
+    cursor: default;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [data-menu],
+  .bubble {
+    cursor: pointer;
+  }
+
+  .maximised,
+  .resizing {
+    z-index: 5;
+  }
+
+  .frame {
+    position: absolute;
+    inset: 0 auto auto 0;
+    container-type: inline-size;
+    width: 100%;
+    transform-origin: 0 0;
+  }
+
+  .maximised :global(.card) {
+    transform: none;
+    will-change: auto;
+  }
+
+  .window {
+    --u: calc(100cqw / 860);
+    position: relative;
+    aspect-ratio: 860 / 580;
+    color: var(--menu-label);
+    clip-path: inset(calc(-90 * var(--u)) round calc(32 * var(--u)));
+    transition: scale 0.6s var(--settle), translate 0.6s var(--settle), clip-path 0.6s var(--settle), visibility 0s;
+  }
+
+  .window > :not(.icon) {
+    transition: visibility 0s;
+  }
+
+  .surface {
+    position: absolute;
+    inset: 0;
+    border-radius: calc(33 * var(--u));
+    background: var(--menu-window);
+    box-shadow: 0 34px 90px var(--shadow);
+  }
+
+  menu-window :global(.page) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: translate 0.6s var(--settle);
+  }
+
+  /* The cut lies where no language has a label or a control, with the sidebar and without it. */
+  menu-window :global(.controls-side) {
+    clip-path: polygon(745em 0, 100% 0, 100% 100%, 412em 100%, 412em 54em, 745em 54em);
+    font-size: var(--u);
+  }
+
+  menu-window :global(.label-side) {
+    clip-path: inset(calc(54 * var(--u)) calc(445 * var(--u)) 0 0);
+    translate: calc(288 * var(--u));
+  }
+
+  menu-window :global(.title) {
+    clip-path: inset(0 calc(300 * var(--u)) calc(526 * var(--u)));
+    translate: calc(144 * var(--u));
+  }
+
+  .wide :global(.label-side),
+  .wide :global(.title) {
+    translate: 0;
+  }
+
+  .stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: calc(32 * var(--u));
+    pointer-events: none;
+  }
+
+  menu-window :global(.sidebar) {
+    position: absolute;
+    inset: calc(8 * var(--u)) auto auto calc(8 * var(--u));
+    width: calc(280 * var(--u));
+    height: calc(564 * var(--u));
+    transition: translate 0.6s var(--settle);
+  }
+
+  .wide :global(.sidebar) {
+    translate: calc(-312 * var(--u));
+  }
+
+  .name {
+    position: absolute;
+    top: calc(15 * var(--u));
+    left: calc(84 * var(--u));
+    display: grid;
+    grid-template-columns: calc(32 * var(--u)) auto;
+    column-gap: calc(8 * var(--u));
+    white-space: nowrap;
+    letter-spacing: 0;
+    line-height: 1;
+    pointer-events: none;
+    transition: translate 0.4s var(--bounce), opacity 0.14s 0.14s;
+  }
+
+  .name img {
+    grid-row: 1 / 3;
+    width: calc(32 * var(--u));
+    height: calc(32 * var(--u));
+    border-radius: calc(8 * var(--u));
+  }
+
+  /* Roblox measures text by its line height, which is 1.21 times the font size of Inter. */
+  .name b {
+    margin-top: calc(1 * var(--u));
+    font-size: calc(16 / 1.21 * var(--u));
+    font-weight: 600;
+  }
+
+  .name span {
+    align-self: end;
+    margin-bottom: calc(1 * var(--u));
+    color: var(--menu-soft);
+    max-width: calc(112 * var(--u));
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: calc(12 / 1.21 * var(--u));
+    line-height: 1.21;
+  }
+
+  .beside-button {
+    left: calc(130 * var(--u));
+  }
+
+  .expanded .name {
+    translate: calc(42 * var(--u));
+  }
+
+  .expanded .beside-button {
+    translate: calc(38 * var(--u));
+  }
+
+  .beside-button,
+  .wide .beside-sidebar {
+    opacity: 0;
+    transition-delay: 0s;
+  }
+
+  .wide .beside-button {
+    opacity: 1;
+    transition-delay: 0s, 0.14s;
+  }
+
+  .glass {
+    position: absolute;
+    border-radius: 999px;
+    background: var(--menu-glass);
+    box-shadow: 0 calc(4 * var(--u)) calc(14 * var(--u)) rgb(0 0 0 / 0.12);
+  }
+
+  .glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: max(1px, calc(1.2 * var(--u)));
+    background: var(--menu-rim);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  .round {
+    top: calc(12 * var(--u));
+    left: calc(80 * var(--u));
+    display: grid;
+    place-items: center;
+    width: calc(38 * var(--u));
+    height: calc(38 * var(--u));
+    translate: calc(224 * var(--u));
+    transition: translate 0.6s var(--settle), scale 0.35s var(--bounce);
+  }
+
+  .wide .round {
+    translate: 0;
+  }
+
+  .wide.expanded .round {
+    translate: calc(38 * var(--u));
+    transition: translate 0.4s var(--bounce), scale 0.35s var(--bounce);
+  }
+
+  .round:active {
+    scale: 1.14;
+  }
+
+  .round svg {
+    width: calc(19 * var(--u));
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .bubble {
+    top: calc(31 * var(--u));
+    left: calc(22 * var(--u));
+    width: calc(41 * var(--u));
+    height: calc(22 * var(--u));
+    translate: 0 -50%;
+    transition: width 0.4s var(--bounce), height 0.4s var(--bounce), top 0.4s var(--bounce), left 0.4s var(--bounce);
+  }
+
+  /* Also reacts a little around the bubble. */
+  .bubble::after {
+    content: '';
+    position: absolute;
+    inset: calc(-12 * var(--u));
+    z-index: -1;
+  }
+
+  .expanded .bubble {
+    left: calc(14 * var(--u));
+    width: calc(92 * var(--bubble) * var(--u));
+    height: calc(36 * var(--bubble) * var(--u));
+  }
+
+  /* Always laid out in full size and only scaled: tiny boxes would snap to whole pixels and lose their round shape. */
+  .dot {
+    --size: calc(20 * var(--bubble) * var(--u));
+    position: absolute;
+    inset: calc(50% - var(--size) / 2) auto auto calc(50% - var(--size) / 2);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    translate: calc(var(--place) * 10 * var(--u));
+    scale: calc(0.3 / var(--bubble));
+    transition: translate 0.4s var(--bounce), scale 0.4s var(--bounce), box-shadow 0.3s;
+  }
+
+  .expanded .dot {
+    translate: calc(var(--place) * 28 * var(--bubble) * var(--u));
+    scale: 1;
+    box-shadow: 0 calc(5 * var(--u)) calc(12 * var(--u)) color-mix(in srgb, var(--colour) 30%, transparent);
+  }
+
+  .expanded .dot:active {
+    scale: 1.14;
+  }
+
+  .dot::before,
+  .dot i {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .dot::before {
+    border-radius: 50%;
+    background: var(--soft-colour);
+    transition: background 0.3s;
+  }
+
+  .expanded .dot::before {
+    background: var(--colour);
+  }
+
+  /* The original icons of the menu, tinted like there. */
+  .dot i {
+    background: var(--glyph);
+    mask: var(--picture) center / contain no-repeat;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .expanded .dot i {
+    opacity: 1;
+    transition-delay: 0.12s;
+  }
+
+  .close {
+    --place: -1;
+    --soft-colour: #e07365;
+    --colour: #fb0b18;
+    --glyph: #a10000;
+  }
+
+  .minimise {
+    --place: 0;
+    --soft-colour: #eec161;
+    --colour: #fdc800;
+    --glyph: #a06c07;
+  }
+
+  .maximise {
+    --place: 1;
+    --soft-colour: #79c360;
+    --colour: #01ca48;
+    --glyph: #006e01;
+  }
+
+  .shrink,
+  .maximised .grow {
+    display: none;
+  }
+
+  .maximised .shrink {
+    display: block;
+  }
+
+  .icon {
+    position: absolute;
+    inset: 0 calc(140 * var(--u));
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s 0.05s, visibility 0s 0.3s;
+  }
+
+  .icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Like swiping an app home on an iPad: the window shrinks into the square icon of the app. */
+  .minimised .window {
+    --icon: 0.12;
+    scale: var(--icon);
+    translate: 0 -42%;
+    clip-path: inset(0 calc(140 * var(--u)) round calc(145 * var(--u)));
+    transition-timing-function: var(--bounce);
+  }
+
+  .minimised .window > :not(.icon) {
+    visibility: hidden;
+    transition-delay: 0.4s;
+  }
+
+  .minimised .icon {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.22s 0.08s, visibility 0s;
+  }
+
+  .minimised .window:active {
+    scale: calc(var(--icon) * 1.14);
+  }
+
+  .closed .window {
+    visibility: hidden;
+    scale: 0;
+    transition: scale 0.28s cubic-bezier(0.3, 0, 0.1, 1), visibility 0s 0.28s;
+  }
+
+  @media (max-width: 640px) {
+    /* Phones draw the window buttons larger to stay easy to hit. */
+    menu-window {
+      --bubble: 2.5;
+    }
+
+    .expanded .bubble {
+      top: calc(52 * var(--u));
+    }
+
+    .expanded :is(.name, .round) {
+      opacity: 0;
+    }
+
+    .minimised .window {
+      --icon: 0.22;
+      translate: 0 -38%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    menu-window,
+    menu-window :global(*) {
+      transition-duration: 0s !important;
+    }
+  }
+</style>

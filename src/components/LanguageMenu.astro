@@ -1,0 +1,141 @@
+---
+import Icon from './Icon.astro';
+import { getTexts, languages } from '../i18n';
+import { homePath, pagePath } from '../lib/links';
+
+interface Props {
+  language: string;
+  page?: string;
+}
+
+const { language, page } = Astro.props;
+const { language: label, name } = getTexts(language);
+---
+
+<details class="languages" name="header">
+  <summary aria-label={`${label}: ${name}`}><Icon name="language" /><span>{name}</span></summary>
+  <ul>
+    {
+      languages.map((code) => (
+        <li>
+          <a href={page === undefined ? homePath(code) : pagePath(code, page)} hreflang={code} lang={code} aria-current={code === language ? 'page' : undefined}>
+            {getTexts(code).name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<style>
+  .languages {
+    position: relative;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 14px;
+    color: var(--soft);
+    font-size: 16px;
+    font-weight: 500;
+    list-style: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s, scale 0.35s var(--bounce);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover,
+  [open] summary {
+    color: var(--ink);
+  }
+
+  summary:active {
+    scale: 1.05;
+  }
+
+  ul {
+    position: absolute;
+    inset-inline-end: 0;
+    top: calc(100% + 10px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 560px;
+    max-height: min(560px, 100svh - 100px);
+    padding: 10px;
+    border-radius: 22px;
+    background: var(--panel);
+    backdrop-filter: blur(32px) brightness(0.6);
+    box-shadow: 0 0 0 1px var(--edge), 0 24px 60px var(--shadow);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    transform-origin: top right;
+  }
+
+  ul::-webkit-scrollbar-track {
+    margin-block: 16px;
+  }
+
+  li a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    font-size: 16px;
+  }
+
+  li a:hover {
+    background: var(--button-hover);
+  }
+
+  [aria-current] {
+    color: var(--mark);
+    font-weight: 600;
+  }
+
+  @media (max-width: 940px) {
+    ul {
+      position: fixed;
+      inset-inline-end: 18px;
+      top: calc(var(--header-height) + 8px);
+      width: min(560px, 100vw - 36px);
+    }
+  }
+
+  @media (max-width: 640px) {
+    summary {
+      padding: 0;
+    }
+
+    summary span {
+      display: none;
+    }
+
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [open] ul {
+      animation: open 0.5s var(--spring);
+    }
+  }
+
+  @keyframes open {
+    from {
+      opacity: 0;
+      scale: 0.92;
+    }
+  }
+</style>

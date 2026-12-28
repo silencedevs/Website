@@ -1,0 +1,79 @@
+{
+  "name": "Norsk",
+  "locale": "nb_NO",
+  "title": "Silence Scripts · Roblox-script med åpen kildekode",
+  "description": "Vi lager Roblox-script med åpen kildekode. Loaderen finner spillet ditt og kjører riktig script",
+  "skip": "Hopp til innholdet",
+  "menu": "Hovedmeny",
+  "language": "Språk",
+  "theme": "Bytt mellom lys og mørk modus",
+  "getScript": "Hent scriptet",
+  "projects": "Prosjekter",
+  "team": "Teamet",
+  "hero": {
+    "worksIn": "Funker med",
+    "picture": "Silence-menyen åpen på fanen Innstillinger"
+  },
+  "script": {
+    "loader": "Loaderen",
+    "picture": "Silence-loaderen som venter på en nøkkel",
+    "open": "Bli med i et av spillene vi støtter",
+    "run": "Kjør dette i executoren din",
+    "key": "Hent nøkkelen på vår {link}",
+    "copy": "Kopier",
+    "copied": "Kopiert"
+  },
+  "work": {
+    "scripts": "Script til {count} Roblox-spill, alle i én loader",
+    "others": "Andre prosjekter"
+  },
+  "about": {
+    "title": "Hvem står bak",
+    "bug": "Funnet en feil?",
+    "ticket": "Opprett en ticket",
+    "view": "Se på GitHub",
+    "more": "Mer info",
+    "license": "Silence har {link} under MIT-lisensen",
+    "openSource": "åpen kildekode",
+    "logo": "Logo av vyxonq"
+  },
+  "footer": {
+    "about": "Roblox-script med åpen kildekode",
+    "risk": "Å bruke script er i strid med Roblox’ bruksvilkår, og kontoen din kan bli utestengt eller slettet",
+    "independent": "Ingen tilknytning til Roblox eller utviklerne av spillene vi støtter"
+  },
+  "games": {
+    "title": "Spill",
+    "page": "Spillene våre",
+    "pageAbout": "Script med åpen kildekode til {games}. Én loader for alle",
+    "about": "Script til {game}. {summary}. Åpen kildekode, med {features}",
+    "intro": "Spillene Silence støtter. Velg ett og se hva scriptet gjør",
+    "script": "{game}-script",
+    "play": "Spill på Roblox",
+    "features": "Funksjoner",
+    "code": "Se koden",
+    "changelog": "Endringslogg",
+    "version": "Versjon",
+    "all": "Alle spill"
+  },
+  "executors": {
+    "title": "Executorer",
+    "pageAbout": "Roblox-executorer som kjører Silence-script på {systems}: {executors}",
+    "intro": "Programmene som kjører scriptene våre, sortert etter enhet",
+    "warning": "Bruk på eget ansvar",
+    "risk": "Vi har brukt alle disse selv, men det er andre som lager dem, og vi kan ikke love at de er trygge. Antivirusprogrammer flagger mange av dem, og Roblox kan banne deg for å bruke en. Spill på en ekstra konto, og last bare ned fra sidene vi lenker til her",
+    "open": "Besøk nettsiden"
+  },
+  "library": {
+    "page": "Prosjektene våre",
+    "pageAbout": "Roblox-prosjekter med åpen kildekode fra Silence: {projects}",
+    "intro": "Det vi lager ved siden av scriptene våre, alt med åpen kildekode",
+    "code": "Se på GitHub",
+    "all": "Alle prosjekter"
+  },
+  "missing": {
+    "title": "Fant ikke siden",
+    "text": "Denne siden finnes ikke, eller så er den flyttet",
+    "home": "Gå til forsiden"
+  }
+}

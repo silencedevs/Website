@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Button from '../Button.astro';
+import Markdown from '../Markdown.astro';
+import Menu from '../Menu.astro';
+import PageTitle from '../PageTitle.astro';
+import Tilt from '../Tilt.astro';
+import { getTexts } from '../../i18n';
+import { getWords } from '../../i18n/words';
+import { pageAddress, pagePath } from '../../lib/links';
+import type { Project } from '../../lib/projects';
+import { breadcrumbs } from '../../lib/seo';
+
+interface Props {
+  language: string;
+  project: Project;
+}
+
+// The working picture of the menu is made with this project.
+const MENU_PROJECT = 'silenceui';
+
+const { language, project } = Astro.props;
+const texts = getTexts(language);
+const word = getWords(language);
+const description = word(project.description);
+const page = {
+  path: project.page,
+  title: project.name,
+  description,
+  picture: { path: project.image, width: 768, height: 432, alt: project.name },
+  schema: [breadcrumbs(Astro.site!, language, { name: texts.projects, path: pageAddress(language, 'projects/') }, { name: project.name, path: pageAddress(language, project.page) })],
+};
+---
+
+<Base language={language} page={page}>
+  <div class="wrap top">
+    <div>
+      <PageTitle title={project.name} back={{ label: texts.library.all, href: pagePath(language, 'projects/') }}>{description}</PageTitle>
+      <ul role="list">{project.features.map((feature) => <li>{word(feature)}</li>)}</ul>
+      <div class="actions">
+        {project.links.map(({ url }) => <Button href={url} icon="github" primary>{texts.library.code}</Button>)}
+      </div>
+    </div>
+    {
+      project.slug === MENU_PROJECT ? (
+        <Menu language={language} alt={texts.hero.picture} />
+      ) : (
+        <Tilt><Image class="cover" src={project.picture} alt="" widths={[400, 768]} sizes="(max-width: 940px) 100vw, 675px" /></Tilt>
+      )
+    }
+  </div>
+  {project.document && <section class="section"><div class="wrap text"><Markdown source={project.document} language={language} /></div></section>}
+</Base>
+
+<style>
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    align-items: center;
+    gap: 56px;
+    padding: 84px 0 96px;
+  }
+
+  ul {
+    display: grid;
+    gap: 6px;
+    margin-top: 22px;
+    padding-inline-start: 1.2em;
+    color: var(--soft);
+    list-style: disc;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .top :global(.cover) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 32px;
+    box-shadow: 0 34px 90px var(--shadow);
+  }
+
+  .text {
+    max-width: 860px;
+  }
+
+  @media (max-width: 940px) {
+    .top {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+      padding: 52px 0 72px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .actions > :global(*) {
+      flex: 1;
+    }
+
+    .top :global(.cover) {
+      border-radius: 24px;
+    }
+  }
+</style>

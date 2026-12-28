@@ -23,8 +23,8 @@ export async function prepareHero() {
     const css = files.find((name) => name.endsWith('.css'));
     if (!css) throw new Error('The hero stylesheet was not built.');
     const stamp = (await stat('.build/hero-server.mjs')).mtimeMs;
-    const { renderHero, renderNavigation, renderGameCards, renderProjectCards, renderAction } = await import(`${new URL('../.build/hero-server.mjs', import.meta.url).href}?v=${stamp}`);
-    return { renderHero, renderNavigation, renderGameCards, renderProjectCards, renderAction, clientDir: resolve('.build/hero-client'), css };
+    const { renderNavigation, renderGameCards, renderProjectCards, renderAction } = await import(`${new URL('../.build/hero-server.mjs', import.meta.url).href}?v=${stamp}`);
+    return { renderNavigation, renderGameCards, renderProjectCards, renderAction, clientDir: resolve('.build/hero-client'), css };
   })();
   return pending;
 }

@@ -1,0 +1,79 @@
+{
+  "name": "简体中文",
+  "locale": "zh_CN",
+  "title": "Silence Scripts · 开源的 Roblox 脚本",
+  "description": "我们制作开源的 Roblox 脚本。加载器会自动识别你的游戏，并运行对应的脚本",
+  "skip": "跳到正文",
+  "menu": "主菜单",
+  "language": "语言",
+  "theme": "切换浅色和深色模式",
+  "getScript": "获取脚本",
+  "projects": "项目",
+  "team": "团队",
+  "hero": {
+    "worksIn": "支持的游戏",
+    "picture": "Silence 菜单，当前为“偏好设置”标签页"
+  },
+  "script": {
+    "loader": "加载器",
+    "picture": "等待输入密钥的 Silence 加载器",
+    "open": "进入任意一个支持的游戏",
+    "run": "在你的执行器里运行这段代码",
+    "key": "到我们的 {link} 领取密钥",
+    "copy": "复制",
+    "copied": "已复制"
+  },
+  "work": {
+    "scripts": "{count} 款 Roblox 游戏的脚本，一个加载器全搞定",
+    "others": "其他项目"
+  },
+  "about": {
+    "title": "幕后团队",
+    "bug": "发现 Bug 了？",
+    "ticket": "创建工单",
+    "view": "在 GitHub 查看",
+    "more": "了解更多",
+    "license": "Silence 是采用 MIT 许可证的{link}项目",
+    "openSource": "开源",
+    "logo": "Logo 由 vyxonq 设计"
+  },
+  "footer": {
+    "about": "开源的 Roblox 脚本",
+    "risk": "使用脚本违反 Roblox 使用条款，你的账号可能会被封禁或删除",
+    "independent": "本项目与 Roblox 及所支持游戏的开发者无任何关联"
+  },
+  "games": {
+    "title": "游戏",
+    "page": "支持的游戏",
+    "pageAbout": "适用于 {games} 的开源脚本，一个加载器全搞定",
+    "about": "{game} 脚本。{summary}。开源，功能包括{features}",
+    "intro": "Silence 支持的游戏。选一个看看脚本能做什么",
+    "script": "{game} 脚本",
+    "play": "在 Roblox 上玩",
+    "features": "功能",
+    "code": "查看代码",
+    "changelog": "更新日志",
+    "version": "版本",
+    "all": "全部游戏"
+  },
+  "executors": {
+    "title": "执行器",
+    "pageAbout": "可在 {systems} 上运行 Silence 脚本的 Roblox 执行器：{executors}",
+    "intro": "能运行我们脚本的程序，按设备分类",
+    "warning": "使用风险自负",
+    "risk": "这些我们都亲自用过，但它们是别人做的，我们无法保证安全。很多会被杀毒软件报毒，使用执行器还可能被 Roblox 封号。请用小号玩，并且只从这里链接的页面下载",
+    "open": "访问网站"
+  },
+  "library": {
+    "page": "我们的项目",
+    "pageAbout": "Silence 的开源 Roblox 项目：{projects}",
+    "intro": "脚本之外我们还做的东西，全部开源",
+    "code": "在 GitHub 查看",
+    "all": "全部项目"
+  },
+  "missing": {
+    "title": "页面不存在",
+    "text": "这个页面不存在，或者已经搬走了",
+    "home": "回到首页"
+  }
+}

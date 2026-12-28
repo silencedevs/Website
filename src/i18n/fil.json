@@ -1,0 +1,79 @@
+{
+  "name": "Filipino",
+  "locale": "tl_PH",
+  "title": "Silence Scripts · Open Source na Roblox Scripts",
+  "description": "Gumagawa kami ng open source na Roblox scripts. Alam ng loader kung anong game ang nilalaro mo at pinapatakbo nito ang tamang script",
+  "skip": "Lumaktaw sa content",
+  "menu": "Pangunahing menu",
+  "language": "Wika",
+  "theme": "Magpalit sa pagitan ng light at dark mode",
+  "getScript": "Kunin ang script",
+  "projects": "Projects",
+  "team": "Team",
+  "hero": {
+    "worksIn": "Gumagana sa",
+    "picture": "Ang Silence menu na nakabukas sa tab na Mga Preference"
+  },
+  "script": {
+    "loader": "Ang loader",
+    "picture": "Ang Silence loader na naghihintay ng key",
+    "open": "Sumali sa isa sa mga supported na game",
+    "run": "I-run ito sa executor mo",
+    "key": "Kunin ang key sa {link} namin",
+    "copy": "Kopyahin",
+    "copied": "Nakopya"
+  },
+  "work": {
+    "scripts": "Scripts para sa {count} na Roblox game, lahat nasa iisang loader",
+    "others": "Iba pang mga project"
+  },
+  "about": {
+    "title": "Sino ang nasa likod nito",
+    "bug": "May nakitang bug?",
+    "ticket": "Gumawa ng ticket",
+    "view": "Tingnan sa GitHub",
+    "more": "Iba pang info",
+    "license": "Ang Silence ay {link} sa ilalim ng MIT license",
+    "openSource": "open source",
+    "logo": "Gawa ni vyxonq ang logo"
+  },
+  "footer": {
+    "about": "Open source na Roblox scripts",
+    "risk": "Labag sa Terms of Use ng Roblox ang paggamit ng scripts at puwedeng ma-ban o ma-delete ang account mo",
+    "independent": "Walang kaugnayan sa Roblox o sa mga developer ng mga supported na game"
+  },
+  "games": {
+    "title": "Mga game",
+    "page": "Mga game namin",
+    "pageAbout": "Open source na scripts para sa {games}. Iisang loader para sa lahat",
+    "about": "Script para sa {game}. {summary}. Open source, at may mga feature tulad ng {features}",
+    "intro": "Mga game na supported ng Silence. Pumili ng isa para makita kung ano ang kaya ng script",
+    "script": "Script para sa {game}",
+    "play": "Laruin sa Roblox",
+    "features": "Mga feature",
+    "code": "Tingnan ang code",
+    "changelog": "Changelog",
+    "version": "Version",
+    "all": "Lahat ng game"
+  },
+  "executors": {
+    "title": "Mga executor",
+    "pageAbout": "Mga Roblox executor na nagpapatakbo ng Silence scripts sa {systems}: {executors}",
+    "intro": "Mga program na nagpapatakbo ng scripts namin, nakaayos ayon sa device",
+    "warning": "Sariling risk mo ang paggamit nito",
+    "risk": "Nagamit na namin ang lahat ng ito, pero iba ang gumawa at hindi namin maipapangakong safe ang mga ito. Marami ang fina-flag ng mga antivirus, at puwede kang i-ban ng Roblox dahil sa paggamit nito. Maglaro gamit ang pangalawang account at mag-download lang mula sa mga page na naka-link dito",
+    "open": "Pumunta sa website"
+  },
+  "library": {
+    "page": "Mga project namin",
+    "pageAbout": "Mga open source na Roblox project ng Silence: {projects}",
+    "intro": "Iba pa naming ginagawa bukod sa scripts, lahat open source",
+    "code": "Tingnan sa GitHub",
+    "all": "Lahat ng project"
+  },
+  "missing": {
+    "title": "Hindi nahanap ang page",
+    "text": "Walang ganitong page, o inilipat na ito",
+    "home": "Pumunta sa start page"
+  }
+}

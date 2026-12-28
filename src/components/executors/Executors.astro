@@ -1,0 +1,117 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import PageTitle from '../PageTitle.astro';
+import Executor from './Executor.astro';
+import { getTexts } from '../../i18n';
+import { getWords } from '../../i18n/words';
+import { systems } from '../../lib/executors';
+import { pageAddress } from '../../lib/links';
+import { breadcrumbs } from '../../lib/seo';
+
+interface Props {
+  language: string;
+}
+
+const { language } = Astro.props;
+const texts = getTexts(language).executors;
+const word = getWords(language);
+const names = [...new Set(systems.flatMap(({ executors }) => executors.map(({ name }) => name)))];
+const page = {
+  path: 'executors/',
+  title: texts.title,
+  description: texts.pageAbout.replace('{systems}', systems.map(({ name }) => name).join(', ')).replace('{executors}', names.join(', ')),
+  schema: [breadcrumbs(Astro.site!, language, { name: texts.title, path: pageAddress(language, 'executors/') })],
+};
+---
+
+<Base language={language} page={page}>
+  <div class="wrap top">
+    <PageTitle title={texts.title}>{texts.intro}</PageTitle>
+    <div class="warning" role="note">
+      <Icon name="warning" />
+      <div>
+        <strong>{texts.warning}</strong>
+        <p>{texts.risk}</p>
+      </div>
+    </div>
+    {
+      systems.map(({ name, icon, executors }) => (
+        <section>
+          <h2><Icon name={icon} />{name}</h2>
+          <ul>{executors.map((executor) => <Executor executor={{ ...executor, tags: executor.tags.map(word) }} open={texts.open} />)}</ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .top {
+    padding: 84px 0 96px;
+  }
+
+  .warning {
+    display: flex;
+    gap: 16px;
+    max-width: 46em;
+    margin-top: 32px;
+    padding: 20px 24px 22px;
+    border-radius: 24px;
+    background: linear-gradient(#f5a5241f 0 0), var(--panel);
+    box-shadow: inset 0 0 0 1px #f5a52480;
+    line-height: 1.5;
+  }
+
+  .warning strong {
+    font-size: 19px;
+  }
+
+  .warning p {
+    margin-top: 4px;
+    color: var(--soft);
+  }
+
+  .warning :global(.icon) {
+    width: 26px;
+    height: 26px;
+    color: #f5a524;
+  }
+
+  section {
+    margin-top: 56px;
+  }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 30px;
+    letter-spacing: -0.035em;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 860px) {
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .top {
+      padding: 52px 0 72px;
+    }
+
+    section {
+      margin-top: 44px;
+    }
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+import { linkProps } from '../../lib/links';
+
+interface Props {
+  id: number;
+}
+
+const { id } = Astro.props;
+const site = 'https://scbenchmarks.proton-services.uk';
+---
+
+<a {...linkProps(`${site}/script?id=${id}`)}><img src={`${site}/badge?id=${id}`} alt="SCBenchmarks score" height="32" /></a>
+
+<style>
+  a {
+    justify-self: start;
+    margin-top: 4px;
+    transition: scale 0.35s var(--bounce);
+  }
+
+  a:active {
+    scale: 1.05;
+  }
+
+  img {
+    display: block;
+    width: auto;
+    height: 32px;
+  }
+</style>

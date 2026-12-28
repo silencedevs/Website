@@ -1,0 +1,79 @@
+{
+  "name": "Türkçe",
+  "locale": "tr_TR",
+  "title": "Silence Scripts · Açık Kaynak Roblox Scriptleri",
+  "description": "Açık kaynak Roblox scriptleri yapıyoruz. Loader oyununu algılar ve doğru scripti çalıştırır",
+  "skip": "İçeriğe geç",
+  "menu": "Ana menü",
+  "language": "Dil",
+  "theme": "Açık ve koyu mod arasında geçiş yap",
+  "getScript": "Scripti al",
+  "projects": "Projeler",
+  "team": "Ekip",
+  "hero": {
+    "worksIn": "Desteklenen oyunlar",
+    "picture": "Silence menüsü, Tercihler sekmesi açık"
+  },
+  "script": {
+    "loader": "Loader",
+    "picture": "Anahtar bekleyen Silence loader",
+    "open": "Desteklediğimiz oyunlardan birine gir",
+    "run": "Bunu executor'ında çalıştır",
+    "key": "Anahtarı {link} sunucumuzdan al",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı"
+  },
+  "work": {
+    "scripts": "{count} Roblox oyunu için scriptler, hepsi tek loader'da",
+    "others": "Diğer projeler"
+  },
+  "about": {
+    "title": "Arkasında kim var",
+    "bug": "Bug mı buldun?",
+    "ticket": "Ticket aç",
+    "view": "GitHub'da gör",
+    "more": "Daha fazla bilgi",
+    "license": "Silence, MIT lisansıyla {link} olarak sunuluyor",
+    "openSource": "açık kaynak",
+    "logo": "Logo: vyxonq"
+  },
+  "footer": {
+    "about": "Açık kaynak Roblox scriptleri",
+    "risk": "Script kullanmak Roblox Kullanım Koşulları'na aykırıdır; hesabın banlanabilir veya silinebilir",
+    "independent": "Roblox ile ya da desteklediğimiz oyunların geliştiricileriyle bir bağlantımız yok"
+  },
+  "games": {
+    "title": "Oyunlar",
+    "page": "Oyunlarımız",
+    "pageAbout": "Şu oyunlar için açık kaynak scriptler: {games}. Hepsi için tek loader",
+    "about": "{game} scripti. {summary}. Açık kaynak, özellikler: {features}",
+    "intro": "Silence'in desteklediği oyunlar. Birini seç ve scriptin neler yaptığını gör",
+    "script": "{game} scripti",
+    "play": "Roblox'ta oyna",
+    "features": "Özellikler",
+    "code": "Kodu gör",
+    "changelog": "Değişiklikler",
+    "version": "Sürüm",
+    "all": "Tüm oyunlar"
+  },
+  "executors": {
+    "title": "Executor'lar",
+    "pageAbout": "Silence scriptlerini {systems} sistemlerinde çalıştıran Roblox executor'ları: {executors}",
+    "intro": "Scriptlerimizi çalıştıran programlar, cihaza göre sıralı",
+    "warning": "Kullanım riski sana ait",
+    "risk": "Bunların hepsini kendimiz kullandık ama onları başkaları yapıyor ve güvenli olduklarının garantisini veremeyiz. Antivirüs programları birçoğunu tehlikeli olarak işaretliyor ve Roblox bunları kullandığın için seni banlayabilir. İkinci bir hesapta oyna ve yalnızca burada bağlantısı verilen sayfalardan indir",
+    "open": "Siteye git"
+  },
+  "library": {
+    "page": "Projelerimiz",
+    "pageAbout": "Silence'in açık kaynak Roblox projeleri: {projects}",
+    "intro": "Scriptlerimiz dışında yaptıklarımız, hepsi açık kaynak",
+    "code": "GitHub'da gör",
+    "all": "Tüm projeler"
+  },
+  "missing": {
+    "title": "Sayfa bulunamadı",
+    "text": "Bu sayfa yok ya da taşınmış",
+    "home": "Ana sayfaya git"
+  }
+}

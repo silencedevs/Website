@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import GetScript from '../GetScript.astro';
+import PageTitle from '../PageTitle.astro';
+import PictureCard from '../PictureCard.astro';
+import { getTexts } from '../../i18n';
+import { getWords } from '../../i18n/words';
+import { games } from '../../lib/games';
+import { pageAddress, pagePath } from '../../lib/links';
+import { breadcrumbs, itemList } from '../../lib/seo';
+
+interface Props {
+  language: string;
+}
+
+const { language } = Astro.props;
+const texts = getTexts(language);
+const word = getWords(language);
+const page = {
+  path: 'games/',
+  title: texts.games.page,
+  description: texts.games.pageAbout.replace('{games}', games.map((game) => game.name).join(', ')),
+  schema: [
+    breadcrumbs(Astro.site!, language, { name: texts.games.title, path: pageAddress(language, 'games/') }),
+    itemList(Astro.site!, 'Silence Scripts games', games.map((game) => ({ name: game.name, path: pageAddress(language, game.page) }))),
+  ],
+};
+---
+
+<Base language={language} page={page} hasLoader>
+  <div class="wrap top">
+    <PageTitle title={texts.games.title}>{texts.games.intro}</PageTitle>
+    <div class="cards">
+      {
+        games.map((game) => (
+          <PictureCard name={game.name} text={game.features.map(word).join(', ')} href={pagePath(language, game.page)}>
+            <img src={game.cover} alt="" width="768" height="432" />
+            <img slot="icon" src={game.icon} alt="" width="64" height="64" />
+          </PictureCard>
+        ))
+      }
+    </div>
+  </div>
+  <GetScript language={language} />
+</Base>
+
+<style>
+  .top {
+    padding: 84px 0 96px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 52px;
+  }
+
+  @media (max-width: 720px) {
+    .top {
+      padding: 52px 0 72px;
+    }
+
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 40px;
+    }
+  }
+</style>

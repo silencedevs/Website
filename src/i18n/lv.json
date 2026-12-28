@@ -1,0 +1,79 @@
+{
+  "name": "Latviešu",
+  "locale": "lv_LV",
+  "title": "Silence Scripts · Atvērtā koda Roblox skripti",
+  "description": "Mēs veidojam atvērtā koda Roblox skriptus. Loaderis atpazīst tavu spēli un palaiž īsto skriptu",
+  "skip": "Pāriet uz saturu",
+  "menu": "Galvenā izvēlne",
+  "language": "Valoda",
+  "theme": "Pārslēgt gaišo un tumšo režīmu",
+  "getScript": "Dabūt skriptu",
+  "projects": "Projekti",
+  "team": "Komanda",
+  "hero": {
+    "worksIn": "Darbojas ar",
+    "picture": "Silence izvēlne ar atvērtu cilni Iestatījumi"
+  },
+  "script": {
+    "loader": "Loaderis",
+    "picture": "Silence loaderis gaida atslēgu",
+    "open": "Ienāc kādā no atbalstītajām spēlēm",
+    "run": "Palaid šo savā executorā",
+    "key": "Paņem atslēgu mūsu {link} serverī",
+    "copy": "Kopēt",
+    "copied": "Nokopēts"
+  },
+  "work": {
+    "scripts": "Skripti {count} Roblox spēlēm, visi vienā loaderī",
+    "others": "Citi projekti"
+  },
+  "about": {
+    "title": "Kas to veido",
+    "bug": "Atradi bugu?",
+    "ticket": "Izveido pieteikumu",
+    "view": "Skatīt GitHub",
+    "more": "Vairāk info",
+    "license": "Silence ir {link} projekts ar MIT licenci",
+    "openSource": "atvērtā koda",
+    "logo": "Logo autors: vyxonq"
+  },
+  "footer": {
+    "about": "Atvērtā koda Roblox skripti",
+    "risk": "Skriptu lietošana pārkāpj Roblox lietošanas noteikumus, un tavu kontu var nobanot vai izdzēst",
+    "independent": "Nav saistīts ar Roblox vai atbalstīto spēļu izstrādātājiem"
+  },
+  "games": {
+    "title": "Spēles",
+    "page": "Mūsu spēles",
+    "pageAbout": "Atvērtā koda skripti šīm spēlēm: {games}. Viens loaderis visām",
+    "about": "{game} skripts. {summary}. Atvērtais kods, funkcijas: {features}",
+    "intro": "Spēles, ko atbalsta Silence. Izvēlies vienu un apskaties, ko skripts prot",
+    "script": "{game} skripts",
+    "play": "Spēlēt Roblox",
+    "features": "Funkcijas",
+    "code": "Skatīt kodu",
+    "changelog": "Izmaiņas",
+    "version": "Versija",
+    "all": "Visas spēles"
+  },
+  "executors": {
+    "title": "Executori",
+    "pageAbout": "Roblox executori, kuros darbojas Silence skripti, sistēmām {systems}: {executors}",
+    "intro": "Programmas, kurās darbojas mūsu skripti, sakārtotas pēc ierīces",
+    "warning": "Lieto uz savu atbildību",
+    "risk": "Mēs paši tos visus esam lietojuši, bet tos veido citi, un mēs nevaram apsolīt, ka tie ir droši. Antivīrusu programmas daudzus no tiem atzīmē kā bīstamus, un Roblox tevi par to lietošanu var nobanot. Spēlē ar otru kontu un lejupielādē tikai no šeit norādītajām lapām",
+    "open": "Atvērt vietni"
+  },
+  "library": {
+    "page": "Mūsu projekti",
+    "pageAbout": "Silence atvērtā koda Roblox projekti: {projects}",
+    "intro": "Ko vēl veidojam līdztekus skriptiem, viss ar atvērto kodu",
+    "code": "Skatīt GitHub",
+    "all": "Visi projekti"
+  },
+  "missing": {
+    "title": "Lapa nav atrasta",
+    "text": "Šādas lapas nav, vai arī tā ir pārvietota",
+    "home": "Uz sākumlapu"
+  }
+}

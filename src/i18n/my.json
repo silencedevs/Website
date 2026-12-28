@@ -1,0 +1,79 @@
+{
+  "name": "မြန်မာ",
+  "locale": "my_MM",
+  "title": "Silence Scripts · Open Source Roblox Script များ",
+  "description": "ကျွန်တော်တို့က open source Roblox script တွေ ဖန်တီးပါတယ်။ Loader က သင့်ဂိမ်းကို သိပြီး သက်ဆိုင်ရာ script ကို run ပေးပါတယ်",
+  "skip": "အကြောင်းအရာသို့ ကျော်ရန်",
+  "menu": "ပင်မမီနူး",
+  "language": "ဘာသာစကား",
+  "theme": "Light mode နှင့် dark mode ပြောင်းရန်",
+  "getScript": "Script ရယူရန်",
+  "projects": "ပရောဂျက်များ",
+  "team": "အဖွဲ့",
+  "hero": {
+    "worksIn": "အသုံးပြုနိုင်သော ဂိမ်းများ",
+    "picture": "ရွေးချယ်မှု tab ကို ဖွင့်ထားသော Silence မီနူး"
+  },
+  "script": {
+    "loader": "Loader",
+    "picture": "ကီးကို စောင့်နေသော Silence loader",
+    "open": "ကျွန်တော်တို့ support လုပ်တဲ့ ဂိမ်းတစ်ခုကို ဝင်ပါ",
+    "run": "ဒါကို သင့် executor မှာ run ပါ",
+    "key": "ကျွန်တော်တို့ရဲ့ {link} မှာ ကီးယူပါ",
+    "copy": "ကူးယူ",
+    "copied": "ကူးပြီးပြီ"
+  },
+  "work": {
+    "scripts": "Roblox ဂိမ်း {count} ခုအတွက် script များ၊ loader တစ်ခုတည်းမှာ အားလုံးရပါတယ်",
+    "others": "အခြားပရောဂျက်များ"
+  },
+  "about": {
+    "title": "ဘယ်သူတွေ လုပ်ထားတာလဲ",
+    "bug": "Bug တွေ့လား?",
+    "ticket": "Ticket ဖွင့်ရန်",
+    "view": "GitHub မှာ ကြည့်ရန်",
+    "more": "အသေးစိတ်",
+    "license": "Silence က MIT လိုင်စင်အောက်က {link} ပရောဂျက်တစ်ခုပါ",
+    "openSource": "open source",
+    "logo": "Logo ကို vyxonq က ဖန်တီးထားပါတယ်"
+  },
+  "footer": {
+    "about": "Open source Roblox script များ",
+    "risk": "Script သုံးတာက Roblox ရဲ့ Terms of Use ကို ချိုးဖောက်တာဖြစ်ပြီး သင့်အကောင့် ban ခံရတာ ဒါမှမဟုတ် ဖျက်ခံရတာ ဖြစ်နိုင်ပါတယ်",
+    "independent": "Roblox ဒါမှမဟုတ် ကျွန်တော်တို့ support လုပ်တဲ့ ဂိမ်းတွေရဲ့ developer တွေနဲ့ မသက်ဆိုင်ပါဘူး"
+  },
+  "games": {
+    "title": "ဂိမ်းများ",
+    "page": "ကျွန်တော်တို့ရဲ့ ဂိမ်းများ",
+    "pageAbout": "{games} အတွက် open source script များ။ Loader တစ်ခုတည်းနဲ့ အားလုံးရပါတယ်",
+    "about": "{game} script။ {summary}။ Open source ဖြစ်ပြီး {features} စတဲ့ feature တွေ ပါဝင်ပါတယ်",
+    "intro": "Silence က support လုပ်တဲ့ ဂိမ်းများ။ Script ဘာလုပ်ပေးလဲ ကြည့်ဖို့ တစ်ခုရွေးပါ",
+    "script": "{game} Script",
+    "play": "Roblox မှာ ကစားရန်",
+    "features": "Feature များ",
+    "code": "Code ကြည့်ရန်",
+    "changelog": "ပြောင်းလဲမှုမှတ်တမ်း",
+    "version": "ဗားရှင်း",
+    "all": "ဂိမ်းအားလုံး"
+  },
+  "executors": {
+    "title": "Executor များ",
+    "pageAbout": "{systems} ပေါ်မှာ Silence script တွေ run နိုင်တဲ့ Roblox executor များ: {executors}",
+    "intro": "ကျွန်တော်တို့ script တွေကို run ပေးတဲ့ program များ၊ device အလိုက် စီထားပါတယ်",
+    "warning": "ကိုယ့်တာဝန်ကိုယ်ယူပြီး သုံးပါ",
+    "risk": "ဒီအားလုံးကို ကျွန်တော်တို့ ကိုယ်တိုင် သုံးဖူးပါတယ်။ ဒါပေမဲ့ တခြားသူတွေ ဖန်တီးထားတာဖြစ်လို့ ဘေးကင်းတယ်လို့ အာမမခံနိုင်ပါဘူး။ Antivirus program တွေက အများအပြားကို သတိပေးတတ်ပြီး သုံးရင် Roblox က သင့်ကို ban နိုင်ပါတယ်။ အကောင့်အပိုနဲ့ ကစားပြီး ဒီစာမျက်နှာမှာ link ချိတ်ထားတဲ့ နေရာတွေကနေပဲ download လုပ်ပါ",
+    "open": "Website သို့ သွားရန်"
+  },
+  "library": {
+    "page": "ကျွန်တော်တို့ရဲ့ ပရောဂျက်များ",
+    "pageAbout": "Silence ရဲ့ open source Roblox ပရောဂျက်များ: {projects}",
+    "intro": "Script တွေအပြင် ကျွန်တော်တို့ ဖန်တီးထားတာတွေပါ၊ အားလုံး open source ဖြစ်ပါတယ်",
+    "code": "GitHub မှာ ကြည့်ရန်",
+    "all": "ပရောဂျက်အားလုံး"
+  },
+  "missing": {
+    "title": "စာမျက်နှာ ရှာမတွေ့ပါ",
+    "text": "ဒီစာမျက်နှာ မရှိပါဘူး၊ ဒါမှမဟုတ် နေရာရွှေ့သွားပါပြီ",
+    "home": "ပင်မစာမျက်နှာသို့ သွားရန်"
+  }
+}

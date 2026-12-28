@@ -1,0 +1,79 @@
+{
+  "name": "Ελληνικά",
+  "locale": "el_GR",
+  "title": "Silence Scripts · Roblox Scripts ανοιχτού κώδικα",
+  "description": "Φτιάχνουμε Roblox scripts ανοιχτού κώδικα. Ο loader βρίσκει το παιχνίδι σου και τρέχει το σωστό script",
+  "skip": "Μετάβαση στο περιεχόμενο",
+  "menu": "Κύριο μενού",
+  "language": "Γλώσσα",
+  "theme": "Εναλλαγή μεταξύ φωτεινής και σκούρας λειτουργίας",
+  "getScript": "Πάρε το script",
+  "projects": "Projects",
+  "team": "Ομάδα",
+  "hero": {
+    "worksIn": "Δουλεύει σε",
+    "picture": "Το μενού του Silence, ανοιχτό στην καρτέλα Προτιμήσεις"
+  },
+  "script": {
+    "loader": "Ο loader",
+    "picture": "Ο loader του Silence περιμένει κλειδί",
+    "open": "Μπες σε ένα από τα παιχνίδια που υποστηρίζουμε",
+    "run": "Τρέξε αυτό στο executor σου",
+    "key": "Πάρε το κλειδί από το {link} μας",
+    "copy": "Αντιγραφή",
+    "copied": "Αντιγράφηκε"
+  },
+  "work": {
+    "scripts": "Scripts για {count} παιχνίδια Roblox, όλα σε έναν loader",
+    "others": "Άλλα projects"
+  },
+  "about": {
+    "title": "Ποιοι είναι από πίσω",
+    "bug": "Βρήκες bug;",
+    "ticket": "Άνοιξε ένα ticket",
+    "view": "Δες το στο GitHub",
+    "more": "Περισσότερα",
+    "license": "Το Silence είναι {link} με άδεια MIT",
+    "openSource": "ανοιχτού κώδικα",
+    "logo": "Λογότυπο: vyxonq"
+  },
+  "footer": {
+    "about": "Roblox scripts ανοιχτού κώδικα",
+    "risk": "Τα scripts παραβιάζουν τους Όρους Χρήσης του Roblox και ο λογαριασμός σου μπορεί να φάει ban ή να διαγραφεί",
+    "independent": "Δεν έχουμε καμία σχέση με το Roblox ή τους δημιουργούς των παιχνιδιών που υποστηρίζουμε"
+  },
+  "games": {
+    "title": "Παιχνίδια",
+    "page": "Τα παιχνίδια μας",
+    "pageAbout": "Scripts ανοιχτού κώδικα για {games}. Ένας loader για όλα",
+    "about": "Script για το {game}. {summary}. Ανοιχτού κώδικα, με λειτουργίες όπως: {features}",
+    "intro": "Τα παιχνίδια που υποστηρίζει το Silence. Διάλεξε ένα για να δεις τι κάνει το script",
+    "script": "Script για το {game}",
+    "play": "Παίξε στο Roblox",
+    "features": "Λειτουργίες",
+    "code": "Δες τον κώδικα",
+    "changelog": "Λίστα αλλαγών",
+    "version": "Έκδοση",
+    "all": "Όλα τα παιχνίδια"
+  },
+  "executors": {
+    "title": "Executors",
+    "pageAbout": "Roblox executors για {systems} που τρέχουν τα scripts του Silence: {executors}",
+    "intro": "Τα προγράμματα που τρέχουν τα scripts μας, χωρισμένα ανά συσκευή",
+    "warning": "Τα χρησιμοποιείς με δική σου ευθύνη",
+    "risk": "Τα έχουμε χρησιμοποιήσει όλα οι ίδιοι, αλλά τα φτιάχνουν άλλοι και δεν μπορούμε να υποσχεθούμε ότι είναι ασφαλή. Τα antivirus βγάζουν προειδοποίηση για πολλά από αυτά και το Roblox μπορεί να σου ρίξει ban αν τα χρησιμοποιήσεις. Παίζε με δεύτερο λογαριασμό και κατέβαζε μόνο από τις σελίδες που έχουν link εδώ",
+    "open": "Άνοιξε τη σελίδα"
+  },
+  "library": {
+    "page": "Τα projects μας",
+    "pageAbout": "Roblox projects ανοιχτού κώδικα από το Silence: {projects}",
+    "intro": "Όσα φτιάχνουμε πέρα από τα scripts μας, όλα ανοιχτού κώδικα",
+    "code": "Δες το στο GitHub",
+    "all": "Όλα τα projects"
+  },
+  "missing": {
+    "title": "Η σελίδα δεν βρέθηκε",
+    "text": "Αυτή η σελίδα δεν υπάρχει ή έχει μεταφερθεί",
+    "home": "Πήγαινε στην αρχική"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "name": "Bahasa Melayu",
+  "locale": "ms_MY",
+  "title": "Silence Scripts · Skrip Roblox Open Source",
+  "description": "Kami buat skrip Roblox open source. Loader akan kesan game anda dan terus jalankan skrip yang betul",
+  "skip": "Langkau ke kandungan",
+  "menu": "Menu utama",
+  "language": "Bahasa",
+  "theme": "Tukar antara mod cerah dan gelap",
+  "getScript": "Dapatkan skrip",
+  "projects": "Projek",
+  "team": "Pasukan",
+  "hero": {
+    "worksIn": "Boleh guna di",
+    "picture": "Menu Silence dibuka pada tab Keutamaan"
+  },
+  "script": {
+    "loader": "Loader",
+    "picture": "Loader Silence sedang menunggu kunci",
+    "open": "Masuk ke salah satu game yang disokong",
+    "run": "Jalankan kod ini dalam executor anda",
+    "key": "Dapatkan kunci di {link} kami",
+    "copy": "Salin",
+    "copied": "Disalin"
+  },
+  "work": {
+    "scripts": "Skrip untuk {count} game Roblox, semuanya dalam satu loader",
+    "others": "Projek lain"
+  },
+  "about": {
+    "title": "Siapa di sebalik Silence",
+    "bug": "Jumpa bug?",
+    "ticket": "Buka tiket",
+    "view": "Lihat di GitHub",
+    "more": "Maklumat lanjut",
+    "license": "Silence ialah projek {link} di bawah lesen MIT",
+    "openSource": "open source",
+    "logo": "Logo oleh vyxonq"
+  },
+  "footer": {
+    "about": "Skrip Roblox open source",
+    "risk": "Menggunakan skrip melanggar Terma Penggunaan Roblox dan boleh menyebabkan akaun anda diban atau dipadam",
+    "independent": "Tiada kaitan dengan Roblox atau pembangun game yang disokong"
+  },
+  "games": {
+    "title": "Game",
+    "page": "Game kami",
+    "pageAbout": "Skrip open source untuk {games}. Satu loader untuk semuanya",
+    "about": "Skrip {game}. {summary}. Open source, dengan ciri seperti {features}",
+    "intro": "Game yang disokong Silence. Pilih satu untuk lihat apa yang skripnya boleh buat",
+    "script": "Skrip {game}",
+    "play": "Main di Roblox",
+    "features": "Ciri-ciri",
+    "code": "Lihat kod",
+    "changelog": "Log perubahan",
+    "version": "Versi",
+    "all": "Semua game"
+  },
+  "executors": {
+    "title": "Executor",
+    "pageAbout": "Executor Roblox yang boleh jalankan skrip Silence di {systems}: {executors}",
+    "intro": "Program yang jalankan skrip kami, disusun ikut peranti",
+    "warning": "Guna atas risiko sendiri",
+    "risk": "Kami sendiri pernah guna semua ini, tetapi orang lain yang membuatnya dan kami tidak boleh jamin ia selamat. Banyak antaranya ditandai berbahaya oleh antivirus, dan anda boleh diban oleh Roblox kerana menggunakannya. Main guna akaun kedua dan muat turun hanya dari halaman yang dipautkan di sini",
+    "open": "Lawati laman web"
+  },
+  "library": {
+    "page": "Projek kami",
+    "pageAbout": "Projek Roblox open source oleh Silence: {projects}",
+    "intro": "Projek lain yang kami bina selain skrip, semuanya open source",
+    "code": "Lihat di GitHub",
+    "all": "Semua projek"
+  },
+  "missing": {
+    "title": "Halaman tidak dijumpai",
+    "text": "Halaman ini tidak wujud, atau sudah dipindahkan",
+    "home": "Pergi ke halaman utama"
+  }
+}

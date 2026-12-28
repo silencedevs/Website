@@ -1,0 +1,79 @@
+{
+  "name": "Nederlands",
+  "locale": "nl_NL",
+  "title": "Silence Scripts · Open-source Roblox-scripts",
+  "description": "Wij maken open-source Roblox-scripts. De loader herkent je game en start het juiste script",
+  "skip": "Naar de inhoud",
+  "menu": "Hoofdmenu",
+  "language": "Taal",
+  "theme": "Wisselen tussen lichte en donkere modus",
+  "getScript": "Pak het script",
+  "projects": "Projecten",
+  "team": "Team",
+  "hero": {
+    "worksIn": "Werkt met",
+    "picture": "Het Silence-menu, geopend op het tabblad Voorkeuren"
+  },
+  "script": {
+    "loader": "De loader",
+    "picture": "De Silence-loader die op een key wacht",
+    "open": "Join een van onze ondersteunde games",
+    "run": "Voer dit uit in je executor",
+    "key": "Haal de key op in onze {link}",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd"
+  },
+  "work": {
+    "scripts": "Scripts voor {count} Roblox-games, allemaal in één loader",
+    "others": "Andere projecten"
+  },
+  "about": {
+    "title": "Wie erachter zit",
+    "bug": "Bug gevonden?",
+    "ticket": "Maak een ticket aan",
+    "view": "Bekijk op GitHub",
+    "more": "Meer info",
+    "license": "Silence is {link} onder de MIT-licentie",
+    "openSource": "open source",
+    "logo": "Logo door vyxonq"
+  },
+  "footer": {
+    "about": "Open-source Roblox-scripts",
+    "risk": "Scripts gebruiken is tegen de gebruiksvoorwaarden van Roblox. Je account kan geband of verwijderd worden",
+    "independent": "Niet verbonden aan Roblox of de makers van onze ondersteunde games"
+  },
+  "games": {
+    "title": "Games",
+    "page": "Onze games",
+    "pageAbout": "Open-source scripts voor {games}. Eén loader voor allemaal",
+    "about": "Script voor {game}. {summary}. Open source, met {features}",
+    "intro": "De games die Silence ondersteunt. Kies er een om te zien wat het script doet",
+    "script": "{game}-script",
+    "play": "Speel op Roblox",
+    "features": "Functies",
+    "code": "Bekijk de code",
+    "changelog": "Changelog",
+    "version": "Versie",
+    "all": "Alle games"
+  },
+  "executors": {
+    "title": "Executors",
+    "pageAbout": "Roblox-executors die Silence-scripts draaien op {systems}: {executors}",
+    "intro": "De programma's waarmee onze scripts werken, gesorteerd per apparaat",
+    "warning": "Gebruik op eigen risico",
+    "risk": "We hebben ze allemaal zelf gebruikt, maar ze zijn door anderen gemaakt en we kunnen niet beloven dat ze veilig zijn. Antivirusprogramma's slaan bij veel ervan alarm en Roblox kan je bannen als je er een gebruikt. Speel op een tweede account en download ze alleen van de pagina's waar we hier naar linken",
+    "open": "Naar de website"
+  },
+  "library": {
+    "page": "Onze projecten",
+    "pageAbout": "Open-source Roblox-projecten van Silence: {projects}",
+    "intro": "Wat we naast onze scripts nog meer maken, allemaal open source",
+    "code": "Bekijk op GitHub",
+    "all": "Alle projecten"
+  },
+  "missing": {
+    "title": "Pagina niet gevonden",
+    "text": "Deze pagina bestaat niet of is verplaatst",
+    "home": "Naar de startpagina"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "name": "Shqip",
+  "locale": "sq_AL",
+  "title": "Silence Scripts · Skripte Roblox me kod të hapur",
+  "description": "Bëjmë skripte Roblox me kod të hapur. Loader-i e njeh lojën tënde dhe nis skriptin e duhur",
+  "skip": "Kalo te përmbajtja",
+  "menu": "Menyja kryesore",
+  "language": "Gjuha",
+  "theme": "Ndrysho mes modalitetit të çelët dhe të errët",
+  "getScript": "Merr skriptin",
+  "projects": "Projektet",
+  "team": "Ekipi",
+  "hero": {
+    "worksIn": "Punon në",
+    "picture": "Menyja e Silence, e hapur te skeda Cilësimet"
+  },
+  "script": {
+    "loader": "Loader-i",
+    "picture": "Loader-i i Silence duke pritur çelësin",
+    "open": "Hyr në një nga lojërat që mbështesim",
+    "run": "Ekzekutoje këtë në executor-in tënd",
+    "key": "Merr çelësin nga serveri ynë në {link}",
+    "copy": "Kopjo",
+    "copied": "U kopjua"
+  },
+  "work": {
+    "scripts": "Skripte për {count} lojëra Roblox, të gjitha në një loader",
+    "others": "Projekte të tjera"
+  },
+  "about": {
+    "title": "Kush qëndron pas projektit",
+    "bug": "Gjete një bug?",
+    "ticket": "Hap një ticket",
+    "view": "Shiko në GitHub",
+    "more": "Më shumë info",
+    "license": "Silence është {link} nën licencën MIT",
+    "openSource": "me kod të hapur",
+    "logo": "Logo nga vyxonq"
+  },
+  "footer": {
+    "about": "Skripte Roblox me kod të hapur",
+    "risk": "Përdorimi i skripteve shkel Kushtet e Përdorimit të Roblox dhe llogaria jote mund të bllokohet ose fshihet",
+    "independent": "Nuk kemi lidhje me Roblox apo me zhvilluesit e lojërave që mbështesim"
+  },
+  "games": {
+    "title": "Lojërat",
+    "page": "Lojërat tona",
+    "pageAbout": "Skripte me kod të hapur për {games}. Një loader për të gjitha",
+    "about": "Skript për lojën {game}. {summary}. Me kod të hapur, me funksione si: {features}",
+    "intro": "Lojërat që mbështet Silence. Zgjidh njërën për të parë çfarë bën skripti",
+    "script": "Skripti për {game}",
+    "play": "Luaj në Roblox",
+    "features": "Funksionet",
+    "code": "Shiko kodin",
+    "changelog": "Lista e ndryshimeve",
+    "version": "Versioni",
+    "all": "Të gjitha lojërat"
+  },
+  "executors": {
+    "title": "Executor-ët",
+    "pageAbout": "Executor-ë Roblox për {systems} që ekzekutojnë skriptet e Silence: {executors}",
+    "intro": "Programet që ekzekutojnë skriptet tona, të ndara sipas pajisjes",
+    "warning": "Përdori nën përgjegjësinë tënde",
+    "risk": "I kemi përdorur vetë të gjithë këta, por i bëjnë të tjerë dhe nuk mund të premtojmë se janë të sigurt. Programet antivirus i shënojnë shumë prej tyre si kërcënim dhe Roblox mund të të japë ban nëse i përdor. Luaj me një llogari të dytë dhe shkarko vetëm nga faqet që kanë link këtu",
+    "open": "Vizito faqen"
+  },
+  "library": {
+    "page": "Projektet tona",
+    "pageAbout": "Projekte Roblox me kod të hapur nga Silence: {projects}",
+    "intro": "Çfarë ndërtojmë përveç skripteve, gjithçka me kod të hapur",
+    "code": "Shiko në GitHub",
+    "all": "Të gjitha projektet"
+  },
+  "missing": {
+    "title": "Faqja nuk u gjet",
+    "text": "Kjo faqe nuk ekziston ose është zhvendosur",
+    "home": "Shko te faqja kryesore"
+  }
+}

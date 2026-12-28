@@ -1,0 +1,8 @@
+---
+import Projects from '../../../components/projects/Projects.astro';
+import { translatedPaths } from '../../../i18n';
+
+export const getStaticPaths = translatedPaths;
+---
+
+<Projects language={Astro.params.lang} />

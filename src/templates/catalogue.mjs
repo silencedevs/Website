@@ -23,27 +23,6 @@ export function loader(site, game) {
   </section>`;
 }
 
-export function home({ site, games, projects, stats, base, heroHtml, gamesHtml, topGames, projectsHtml }) {
-  return `${heroHtml}
-  ${loader(site)}
-  ${topGames.length ? `<section class="section frame" id="games" aria-labelledby="games-title">
-    <div class="section-heading section-heading-action"><h2 id="games-title">Top Games</h2><a class="view-all-link" href="${base}games/">View all games</a></div>
-    <div class="game-list" id="game-list">${gamesHtml}</div>
-    <p class="source-note">Check <a href="${e(site.discord)}" rel="noreferrer">Discord</a> for current compatibility and support.</p>
-  </section>` : ''}
-  ${projects.length ? `<section class="section frame" id="projects" aria-labelledby="projects-title"><div class="section-heading section-heading-action"><h2 id="projects-title">Other Projects</h2><a class="view-all-link" href="${base}projects/">View all projects</a></div><div class="game-list">${projectsHtml}</div></section>` : ''}
-  <section id="questions" class="section frame faq-layout" aria-labelledby="faq-title">
-    <h2 id="faq-title">Before you begin</h2>
-    <div class="faq-list">
-      <details><summary>Is Silence free?</summary><p>Yes. Silence scripts are free, and the source code is available on <a href="${e(site.repository)}" rel="noreferrer">GitHub</a>.</p></details>
-      <details><summary>Where can I get help?</summary><p>Join the <a href="${e(site.discord)}" rel="noreferrer">Silence Discord server</a> for questions about setup, keys and game support. This website does not request your Roblox login.</p></details>
-      <details><summary>What does Outdated mean?</summary><p>An outdated script is kept for source reference. Its archive lists historical features and does not provide execution instructions.</p></details>
-      <details><summary>Will every script work after a game update?</summary><p>Game updates can affect script compatibility. Check the current discussion in Discord and review the source before running a script.</p></details>
-    </div>
-  </section>
-  ${communityStats({site, games, stats})}`;
-}
-
 export function gamesIndex({ site, games, base, gamesHtml }) {
   return `<div class="frame"><header class="page-intro"><a class="back" href="${base}">Back to Silence</a><h1>The game library</h1><p>Find your game and check its status. Available scripts and outdated releases are marked clearly.</p></header></div>
   <section class="section frame" id="games" aria-labelledby="games-title">
@@ -91,12 +70,6 @@ export function gamePage({ game, site, base }) {
   </div>${loader(site, game)}`;
 }
 
-
-function communityStats({ site, games, stats }) {
-  const number = (value) => Number.isSafeInteger(value) && value >= 0 ? new Intl.NumberFormat('en-US', value >= 10000 ? { notation: 'compact', maximumFractionDigits: 1 } : {}).format(value) : 'Unavailable';
-  const metric = (label, value) => `<div class="community-stat"><dd>${value}</dd><dt>${label}</dt></div>`;
-  return `<section id="about" class="section frame about-grid" aria-labelledby="about-title"><div class="about-copy"><div class="community-top"><h2 id="about-title">About Silence</h2></div><p>${e(site.description)}</p><div class="actions">${action('Visit GitHub', site.repository)}<a class="text-link" href="${e(site.discord)}" rel="noreferrer">Join Discord</a></div></div><div><dl class="community-stats">${metric('Games', number(games.length))}${metric('Discord Members', number(stats.members?.value))}${metric('GitHub Stars', number(stats.stars?.value))}${metric('Uptime', '100%')}</dl></div></section>`;
-}
 
 export function projectPage({ project, base }) {
   const documentation = project.documentation || (project.features.length ? `<ul class="feature-list">${project.features.map((feature) => `<li>${e(feature)}</li>`).join('')}</ul>` : '');

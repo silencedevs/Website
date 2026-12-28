@@ -1,0 +1,108 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { getTexts } from '../i18n';
+import { homePath, linkProps, links, pagePath } from '../lib/links';
+
+interface Props {
+  language: string;
+}
+
+const { language } = Astro.props;
+const texts = getTexts(language);
+const home = homePath(language);
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap">
+    <div class="columns">
+      <div>
+        <Logo href={home} />
+        <p class="about">{texts.footer.about}</p>
+      </div>
+      <div>
+        <strong>Silence</strong>
+        <ul>
+          <li><a href={`${home}#loader`}>{texts.getScript}</a></li>
+          <li><a href={pagePath(language, 'games/')}>{texts.games.title}</a></li>
+          <li><a href={pagePath(language, 'projects/')}>{texts.projects}</a></li>
+          <li><a href={pagePath(language, 'executors/')}>{texts.executors.title}</a></li>
+          <li><a href={`${home}#team`}>{texts.team}</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Community</strong>
+        <ul>
+          <li><a {...linkProps(links.discord)}><Icon name="discord" />Discord</a></li>
+          <li><a {...linkProps(links.organization)}><Icon name="github" />GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="notes">
+      <p>{texts.footer.risk}</p>
+      <p>© {year} Silence. {texts.footer.independent}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding: 56px 0 40px;
+    border-top: 1px solid var(--edge);
+    background: var(--footer);
+    color: var(--soft);
+    font-size: 16px;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 40px;
+  }
+
+  .about {
+    max-width: 24em;
+    margin-top: 14px;
+  }
+
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  ul {
+    margin-top: 8px;
+  }
+
+  li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 38px;
+  }
+
+  li a:hover {
+    color: var(--ink);
+  }
+
+  .notes {
+    display: grid;
+    gap: 6px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--edge);
+    color: var(--dim);
+    font-size: 15px;
+  }
+
+  @media (max-width: 640px) {
+    .columns {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .columns > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

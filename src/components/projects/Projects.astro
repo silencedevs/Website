@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageTitle from '../PageTitle.astro';
+import PictureCard from '../PictureCard.astro';
+import Screenshot from '../Screenshot.astro';
+import { getTexts } from '../../i18n';
+import { getWords } from '../../i18n/words';
+import { pageAddress, pagePath } from '../../lib/links';
+import { projects } from '../../lib/projects';
+import { breadcrumbs, itemList } from '../../lib/seo';
+
+interface Props {
+  language: string;
+}
+
+const { language } = Astro.props;
+const texts = getTexts(language);
+const word = getWords(language);
+const page = {
+  path: 'projects/',
+  title: texts.library.page,
+  description: texts.library.pageAbout.replace('{projects}', projects.map((project) => project.name).join(', ')),
+  schema: [
+    breadcrumbs(Astro.site!, language, { name: texts.projects, path: pageAddress(language, 'projects/') }),
+    itemList(Astro.site!, 'Silence projects', projects.map((project) => ({ name: project.name, path: pageAddress(language, project.page) }))),
+  ],
+};
+---
+
+<Base language={language} page={page}>
+  <div class="wrap top">
+    <PageTitle title={texts.projects}>{texts.library.intro}</PageTitle>
+    <div class="cards">
+      {
+        projects.map((project) => (
+          <PictureCard name={project.name} text={word(project.summary)} href={pagePath(language, project.page)}>
+            {project.slug === 'silenceui' ? (
+              <div class="menu"><Screenshot name="window" language={language} alt="" widths={[640, 960]} sizes="(max-width: 720px) 84vw, 480px" /></div>
+            ) : (
+              <Image src={project.picture} alt="" widths={[400, 768]} sizes="(max-width: 720px) 100vw, 586px" />
+            )}
+          </PictureCard>
+        ))
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .top {
+    padding: 84px 0 96px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 52px;
+  }
+
+  .menu {
+    display: grid;
+    place-items: center;
+    height: 100%;
+  }
+
+  .menu :global(img) {
+    width: auto;
+    height: 90%;
+    filter: drop-shadow(0 12px 22px var(--shadow));
+  }
+
+  @media (max-width: 720px) {
+    .top {
+      padding: 52px 0 72px;
+    }
+
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 40px;
+    }
+  }
+</style>

@@ -1,0 +1,138 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Button from './Button.astro';
+import LanguageMenu from './LanguageMenu.astro';
+import Logo from './Logo.astro';
+import MobileMenu from './MobileMenu.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
+import { getTexts, languages } from '../i18n';
+import { homePath, links, pagePath } from '../lib/links';
+
+interface Props {
+  language: string;
+  /** The address of the page without its language. The start page has none. */
+  page?: string;
+  hasLoader: boolean;
+}
+
+const { language, page, hasLoader } = Astro.props;
+const isHome = page === undefined;
+const home = homePath(language);
+const texts = getTexts(language);
+const sections: ComponentProps<typeof MobileMenu>['links'] = [
+  { label: texts.getScript, href: hasLoader ? '#loader' : `${home}#loader`, icon: 'terminal' },
+  { label: texts.games.title, href: pagePath(language, 'games/'), icon: 'gamepad' },
+  { label: texts.projects, href: pagePath(language, 'projects/'), icon: 'projects' },
+  { label: texts.executors.title, href: pagePath(language, 'executors/'), icon: 'play' },
+];
+const isCurrent = (href: string) => !isHome && Astro.url.pathname.startsWith(href);
+const social: typeof sections = [
+  { label: 'GitHub', href: links.organization, icon: 'github', isSocial: true },
+  { label: 'Discord', href: links.discord, icon: 'discord', isSocial: true },
+];
+---
+
+<header>
+  <div class="wrap bar">
+    <Logo href={isHome ? '#main' : home} />
+    <nav class="sections" aria-label={texts.menu}>
+      {sections.map(({ label, href }) => <a href={href} class:list={{ current: isCurrent(href) }} aria-current={isCurrent(href) ? 'true' : undefined}>{label}</a>)}
+    </nav>
+    <div class="buttons">
+      <ThemeSwitch label={texts.theme} />
+      {languages.length > 1 && <LanguageMenu language={language} page={page} />}
+      <div class="social">
+        {social.map(({ label, href, icon }) => <Button href={href} icon={icon} compact>{label}</Button>)}
+      </div>
+      <MobileMenu label={texts.menu} links={[...sections, ...social]} />
+    </div>
+  </div>
+</header>
+
+<script>
+  document.addEventListener('click', ({ target }) => {
+    const element = target as Element;
+    document.querySelectorAll<HTMLDetailsElement>('header details[open]').forEach((menu) => {
+      if (!menu.contains(element) || element.closest('a')) menu.open = false;
+    });
+  });
+
+  document.addEventListener('keydown', ({ key }) => {
+    const menu = document.querySelector<HTMLDetailsElement>('header details[open]');
+    if (key !== 'Escape' || !menu) return;
+    menu.open = false;
+    menu.querySelector('summary')!.focus();
+  });
+</script>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--edge);
+  }
+
+  /* A layer of its own, so that the language menu can blur the page as well. */
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height);
+  }
+
+  .sections {
+    display: flex;
+    margin-inline: 22px auto;
+    white-space: nowrap;
+  }
+
+  .sections a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    color: var(--soft);
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .sections a:hover,
+  .current {
+    color: var(--ink);
+  }
+
+  .buttons,
+  .social {
+    display: flex;
+    gap: 8px;
+  }
+
+  @media (max-width: 1130px) {
+    .sections a {
+      padding-inline: 8px;
+    }
+  }
+
+  @media (max-width: 1070px) {
+    .sections {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .social {
+      display: none;
+    }
+  }
+</style>

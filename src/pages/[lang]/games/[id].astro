@@ -1,0 +1,11 @@
+---
+import Game from '../../../components/games/Game.astro';
+import { translatedPaths } from '../../../i18n';
+import { games } from '../../../lib/games';
+
+export function getStaticPaths() {
+  return translatedPaths().flatMap(({ params }) => games.map((game) => ({ params: { ...params, id: game.id }, props: { game } })));
+}
+---
+
+<Game language={Astro.params.lang} game={Astro.props.game} />

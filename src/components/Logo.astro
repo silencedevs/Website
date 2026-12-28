@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+
+interface Props {
+  href: string;
+}
+---
+
+<a class="logo" href={Astro.props.href}>
+  <Image src={logo} alt="" width={72} height={72} loading="eager" />
+  Silence
+</a>
+
+<style>
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--ink);
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  img {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 9px;
+  }
+
+  @media (max-width: 350px) {
+    .logo {
+      width: 36px;
+      overflow: hidden;
+    }
+  }
+</style>

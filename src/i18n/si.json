@@ -1,0 +1,79 @@
+{
+  "name": "සිංහල",
+  "locale": "si_LK",
+  "title": "Silence Scripts · Open Source Roblox Scripts",
+  "description": "අපි open source Roblox scripts හදනවා. Loader එක ඔයාගේ game එක හඳුනාගෙන හරි script එක run කරනවා",
+  "skip": "අන්තර්ගතයට යන්න",
+  "menu": "ප්‍රධාන මෙනුව",
+  "language": "භාෂාව",
+  "theme": "Light සහ dark mode අතර මාරු වෙන්න",
+  "getScript": "Script එක ගන්න",
+  "projects": "ව්‍යාපෘති",
+  "team": "කණ්ඩායම",
+  "hero": {
+    "worksIn": "වැඩ කරන games",
+    "picture": "මනාප tab එක විවෘත කර ඇති Silence මෙනුව"
+  },
+  "script": {
+    "loader": "Loader එක",
+    "picture": "යතුරක් ඇතුළත් කරන තුරු බලා සිටින Silence loader එක",
+    "open": "අපි support කරන game එකකට join වෙන්න",
+    "run": "මේක ඔයාගේ executor එකේ run කරන්න",
+    "key": "අපේ {link} එකෙන් යතුර ගන්න",
+    "copy": "පිටපත් කරන්න",
+    "copied": "පිටපත් කළා"
+  },
+  "work": {
+    "scripts": "Roblox games {count}කට scripts, ඔක්කොම එකම loader එකක",
+    "others": "වෙනත් ව්‍යාපෘති"
+  },
+  "about": {
+    "title": "මේක පිටිපස්සේ කවුද",
+    "bug": "Bug එකක් හම්බවුණාද?",
+    "ticket": "Ticket එකක් හදන්න",
+    "view": "GitHub එකේ බලන්න",
+    "more": "තව විස්තර",
+    "license": "Silence කියන්නේ MIT බලපත්‍රය යටතේ තියෙන {link} ව්‍යාපෘතියක්",
+    "openSource": "open source",
+    "logo": "Logo එක හැදුවේ vyxonq"
+  },
+  "footer": {
+    "about": "Open source Roblox scripts",
+    "risk": "Scripts පාවිච්චි කිරීම Roblox හි Terms of Use කඩ කිරීමක්. ඔයාගේ account එක ban හෝ delete වෙන්න පුළුවන්",
+    "independent": "Roblox එක්කවත් අපි support කරන games හදපු අය එක්කවත් අපිට කිසිම සම්බන්ධයක් නැහැ"
+  },
+  "games": {
+    "title": "Games",
+    "page": "අපේ games",
+    "pageAbout": "{games} සඳහා open source scripts. ඔක්කොටම එකම loader එකක්",
+    "about": "{game} script. {summary}. Open source, විශේෂාංග: {features}",
+    "intro": "Silence support කරන games. එකක් තෝරලා script එකෙන් කරන දේවල් බලන්න",
+    "script": "{game} script එක",
+    "play": "Roblox එකේ play කරන්න",
+    "features": "විශේෂාංග",
+    "code": "Code එක බලන්න",
+    "changelog": "වෙනස්කම් ලැයිස්තුව",
+    "version": "Version",
+    "all": "ඔක්කොම games"
+  },
+  "executors": {
+    "title": "Executors",
+    "pageAbout": "{systems} වල Silence scripts run කරන Roblox executors: {executors}",
+    "intro": "අපේ scripts run කරන programs, උපාංගය අනුව",
+    "warning": "ඔයාගේම අවදානමින් පාවිච්චි කරන්න",
+    "risk": "අපි මේවා ඔක්කොම පාවිච්චි කරලා තියෙනවා, ඒත් මේවා හදන්නේ වෙන අය නිසා මේවා ආරක්ෂිතයි කියලා අපිට පොරොන්දු වෙන්න බැහැ. Antivirus programs මේවායින් ගොඩක් අනතුරුදායකයි කියලා පෙන්වනවා, මේවා පාවිච්චි කළොත් Roblox ඔයාව ban කරන්නත් පුළුවන්. වෙනම account එකකින් play කරන්න, මෙතන link කරලා තියෙන පිටු වලින් විතරක් download කරන්න",
+    "open": "Website එකට යන්න"
+  },
+  "library": {
+    "page": "අපේ ව්‍යාපෘති",
+    "pageAbout": "Silence හි open source Roblox ව්‍යාපෘති: {projects}",
+    "intro": "Scripts වලට අමතරව අපි හදන දේවල්, ඔක්කොම open source",
+    "code": "GitHub එකේ බලන්න",
+    "all": "ඔක්කොම ව්‍යාපෘති"
+  },
+  "missing": {
+    "title": "පිටුව හමු නොවුණා",
+    "text": "මේ පිටුව නැහැ, නැත්නම් වෙන තැනකට ගිහින්",
+    "home": "මුල් පිටුවට යන්න"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "name": "Français",
+  "locale": "fr_FR",
+  "title": "Silence Scripts · Scripts Roblox open source",
+  "description": "On crée des scripts Roblox open source. Le loader détecte ton jeu et lance le bon",
+  "skip": "Aller au contenu",
+  "menu": "Menu principal",
+  "language": "Langue",
+  "theme": "Basculer entre mode clair et mode sombre",
+  "getScript": "Obtenir le script",
+  "projects": "Projets",
+  "team": "Équipe",
+  "hero": {
+    "worksIn": "Compatible avec",
+    "picture": "Le menu Silence, ouvert sur l’onglet Préférences"
+  },
+  "script": {
+    "loader": "Le loader",
+    "picture": "Le loader Silence qui attend une clé",
+    "open": "Rejoins un des jeux compatibles",
+    "run": "Exécute ça dans ton executor",
+    "key": "Récupère la clé sur notre {link}",
+    "copy": "Copier",
+    "copied": "Copié"
+  },
+  "work": {
+    "scripts": "Des scripts pour {count} jeux Roblox, tous dans un seul loader",
+    "others": "Autres projets"
+  },
+  "about": {
+    "title": "Qui est derrière tout ça",
+    "bug": "Tu as trouvé un bug ?",
+    "ticket": "Ouvre un ticket",
+    "view": "Voir sur GitHub",
+    "more": "Plus d’infos",
+    "license": "Silence est {link} sous licence MIT",
+    "openSource": "open source",
+    "logo": "Logo par vyxonq"
+  },
+  "footer": {
+    "about": "Des scripts Roblox open source",
+    "risk": "Utiliser des scripts enfreint les Conditions d’utilisation de Roblox et peut faire bannir ou supprimer ton compte",
+    "independent": "Aucun lien avec Roblox ni avec les développeurs des jeux compatibles"
+  },
+  "games": {
+    "title": "Jeux",
+    "page": "Nos jeux",
+    "pageAbout": "Des scripts open source pour {games}. Un seul loader pour tous",
+    "about": "Script {game}. {summary}. Open source, avec {features}",
+    "intro": "Les jeux compatibles avec Silence. Choisis-en un pour voir ce que fait le script",
+    "script": "Script {game}",
+    "play": "Jouer sur Roblox",
+    "features": "Fonctionnalités",
+    "code": "Voir le code",
+    "changelog": "Journal des modifications",
+    "version": "Version",
+    "all": "Tous les jeux"
+  },
+  "executors": {
+    "title": "Executors",
+    "pageAbout": "Les executors Roblox qui font tourner les scripts Silence sur {systems} : {executors}",
+    "intro": "Les programmes qui exécutent nos scripts, classés par appareil",
+    "warning": "À utiliser à tes risques et périls",
+    "risk": "On les a tous utilisés nous-mêmes, mais ce sont d’autres personnes qui les créent et on ne peut pas garantir qu’ils sont sûrs. Beaucoup sont signalés par les antivirus, et Roblox peut te bannir si tu en utilises un. Joue sur un compte secondaire et télécharge-les uniquement depuis les pages indiquées ici",
+    "open": "Visiter le site"
+  },
+  "library": {
+    "page": "Nos projets",
+    "pageAbout": "Les projets Roblox open source de Silence : {projects}",
+    "intro": "Ce qu’on crée en plus de nos scripts, le tout en open source",
+    "code": "Voir sur GitHub",
+    "all": "Tous les projets"
+  },
+  "missing": {
+    "title": "Page introuvable",
+    "text": "Cette page n’existe pas ou a été déplacée",
+    "home": "Retour à l’accueil"
+  }
+}

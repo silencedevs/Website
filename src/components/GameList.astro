@@ -1,0 +1,70 @@
+---
+import NameTag from './NameTag.astro';
+import { getTexts } from '../i18n';
+import { games } from '../lib/games';
+import { pagePath } from '../lib/links';
+
+interface Props {
+  language: string;
+}
+
+const MAX_TILES = 5;
+
+const { language } = Astro.props;
+const texts = getTexts(language);
+const shown = games.length > MAX_TILES ? games.slice(0, MAX_TILES - 1) : games;
+const hidden = games.length - shown.length;
+---
+
+<div class="games">
+  {texts.hero.worksIn}
+  <ul>
+    {
+      shown.map((game) => (
+        <li>
+          <NameTag name={game.name} href={pagePath(language, game.page)}>
+            <img src={game.icon} alt="" width="46" height="46" />
+          </NameTag>
+        </li>
+      ))
+    }
+    {hidden > 0 && <li><a class="more" href={pagePath(language, 'games/')}>+{hidden}</a></li>}
+  </ul>
+</div>
+
+<style>
+  .games {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 36px;
+    color: var(--soft);
+    font-size: 16px;
+  }
+
+  ul {
+    display: flex;
+    gap: 10px;
+  }
+
+  img,
+  .more {
+    border-radius: 12px;
+  }
+
+  .more {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    background: var(--button);
+    color: var(--ink);
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .more:hover {
+    background: var(--button-hover);
+  }
+</style>

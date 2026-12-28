@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import GetScript from '../GetScript.astro';
+import Hero from './Hero.astro';
+import Projects from './Projects.astro';
+import Team from './Team.astro';
+
+interface Props {
+  language: string;
+}
+
+const { language } = Astro.props;
+---
+
+<Base language={language}>
+  <slot name="head" slot="head" />
+  <Hero language={language} />
+  <GetScript language={language} />
+  <Projects language={language} />
+  <Team language={language} />
+</Base>

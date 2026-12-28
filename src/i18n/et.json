@@ -1,0 +1,79 @@
+{
+  "name": "Eesti",
+  "locale": "et_EE",
+  "title": "Silence Scripts · Avatud lähtekoodiga Robloxi skriptid",
+  "description": "Teeme avatud lähtekoodiga Robloxi skripte. Loader tunneb su mängu ära ja käivitab õige skripti",
+  "skip": "Liigu sisu juurde",
+  "menu": "Peamenüü",
+  "language": "Keel",
+  "theme": "Vaheta heleda ja tumeda režiimi vahel",
+  "getScript": "Hangi skript",
+  "projects": "Projektid",
+  "team": "Tiim",
+  "hero": {
+    "worksIn": "Töötab mängudes",
+    "picture": "Silence'i menüü, avatud on vahekaart Seaded"
+  },
+  "script": {
+    "loader": "Loader",
+    "picture": "Silence'i loader ootab võtit",
+    "open": "Liitu mõne toetatud mänguga",
+    "run": "Käivita see oma executoris",
+    "key": "Võtme saad meie {link}ist",
+    "copy": "Kopeeri",
+    "copied": "Kopeeritud"
+  },
+  "work": {
+    "scripts": "Skriptid {count} Robloxi mängule, kõik ühes loaderis",
+    "others": "Muud projektid"
+  },
+  "about": {
+    "title": "Kes selle taga on",
+    "bug": "Leidsid bugi?",
+    "ticket": "Loo tugipilet",
+    "view": "Vaata GitHubis",
+    "more": "Lisainfo",
+    "license": "Silence on {link} ja MIT-litsentsi all",
+    "openSource": "avatud lähtekoodiga",
+    "logo": "Logo autor: vyxonq"
+  },
+  "footer": {
+    "about": "Avatud lähtekoodiga Robloxi skriptid",
+    "risk": "Skriptide kasutamine rikub Robloxi kasutustingimusi ning su konto võidakse blokeerida või kustutada",
+    "independent": "Pole seotud Robloxi ega toetatud mängude arendajatega"
+  },
+  "games": {
+    "title": "Mängud",
+    "page": "Meie mängud",
+    "pageAbout": "Avatud lähtekoodiga skriptid nendele mängudele: {games}. Üks loader kõigile",
+    "about": "{game} skript. {summary}. Avatud lähtekood, funktsioonid: {features}",
+    "intro": "Mängud, mida Silence toetab. Vali üks ja vaata, mida skript teeb",
+    "script": "{game} skript",
+    "play": "Mängi Robloxis",
+    "features": "Funktsioonid",
+    "code": "Vaata koodi",
+    "changelog": "Muudatused",
+    "version": "Versioon",
+    "all": "Kõik mängud"
+  },
+  "executors": {
+    "title": "Executorid",
+    "pageAbout": "Robloxi executorid, millega Silence'i skriptid töötavad, süsteemidele {systems}: {executors}",
+    "intro": "Programmid, millega meie skriptid töötavad, seadme järgi järjestatud",
+    "warning": "Kasuta omal vastutusel",
+    "risk": "Oleme neid kõiki ise kasutanud, aga neid teevad teised ja me ei saa lubada, et need on turvalised. Viirusetõrjed märgivad paljud neist ohtlikuks ja Roblox võib sind nende kasutamise eest bännida. Mängi teise kontoga ja laadi alla ainult siin lingitud lehtedelt",
+    "open": "Külasta veebilehte"
+  },
+  "library": {
+    "page": "Meie projektid",
+    "pageAbout": "Silence'i avatud lähtekoodiga Robloxi projektid: {projects}",
+    "intro": "Mida me peale skriptide veel teeme, kõik avatud lähtekoodiga",
+    "code": "Vaata GitHubis",
+    "all": "Kõik projektid"
+  },
+  "missing": {
+    "title": "Lehte ei leitud",
+    "text": "Seda lehte pole olemas või see on mujale kolinud",
+    "home": "Mine avalehele"
+  }
+}

@@ -1,0 +1,16 @@
+---
+import Home from '../components/home/Home.astro';
+import { DEFAULT_LANGUAGE, languages } from '../i18n';
+import { path } from '../lib/links';
+
+const translated = languages.filter((code) => code !== DEFAULT_LANGUAGE);
+---
+
+<Home language={DEFAULT_LANGUAGE}>
+  {translated.length > 0 && <script is:inline slot="head" define:vars={{ translated, defaultLanguage: DEFAULT_LANGUAGE, base: path() }}>
+    const supported = [defaultLanguage, ...translated];
+    const match = (code) => [code.toLowerCase(), code.split('-')[0]].find((option) => supported.includes(option));
+    const wanted = navigator.languages.map(match).find(Boolean);
+    if (translated.includes(wanted)) location.replace(`${base}${wanted}/${location.hash}`);
+  </script>}
+</Home>

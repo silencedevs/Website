@@ -1,0 +1,79 @@
+{
+  "name": "Português",
+  "locale": "pt_BR",
+  "title": "Silence Scripts · Scripts de código aberto para Roblox",
+  "description": "Fazemos scripts de Roblox de código aberto. O loader detecta seu jogo e roda o script certo",
+  "skip": "Pular para o conteúdo",
+  "menu": "Menu principal",
+  "language": "Idioma",
+  "theme": "Alternar entre modo claro e escuro",
+  "getScript": "Pegar o script",
+  "projects": "Projetos",
+  "team": "Equipe",
+  "hero": {
+    "worksIn": "Funciona em",
+    "picture": "O menu do Silence aberto na aba Preferências"
+  },
+  "script": {
+    "loader": "O loader",
+    "picture": "O loader do Silence esperando uma key",
+    "open": "Entre em um dos jogos compatíveis",
+    "run": "Execute isto no seu executor",
+    "key": "Pegue a key no nosso {link}",
+    "copy": "Copiar",
+    "copied": "Copiado"
+  },
+  "work": {
+    "scripts": "Scripts para {count} jogos do Roblox, todos em um só loader",
+    "others": "Outros projetos"
+  },
+  "about": {
+    "title": "Quem está por trás",
+    "bug": "Achou um bug?",
+    "ticket": "Abra um ticket",
+    "view": "Ver no GitHub",
+    "more": "Saiba mais",
+    "license": "O Silence é {link} sob a licença MIT",
+    "openSource": "de código aberto",
+    "logo": "Logo de vyxonq"
+  },
+  "footer": {
+    "about": "Scripts de Roblox de código aberto",
+    "risk": "Usar scripts viola os Termos de Uso do Roblox e pode fazer sua conta ser banida ou excluída",
+    "independent": "Sem vínculo com o Roblox nem com os desenvolvedores dos jogos compatíveis"
+  },
+  "games": {
+    "title": "Jogos",
+    "page": "Nossos jogos",
+    "pageAbout": "Scripts de código aberto para {games}. Um só loader para todos",
+    "about": "Script de {game}. {summary}. De código aberto, com {features}",
+    "intro": "Os jogos compatíveis com o Silence. Escolha um para ver o que o script faz",
+    "script": "Script de {game}",
+    "play": "Jogar no Roblox",
+    "features": "Funções",
+    "code": "Ver o código",
+    "changelog": "Histórico de mudanças",
+    "version": "Versão",
+    "all": "Todos os jogos"
+  },
+  "executors": {
+    "title": "Executores",
+    "pageAbout": "Executores de Roblox que rodam os scripts do Silence em {systems}: {executors}",
+    "intro": "Os programas que rodam nossos scripts, separados por dispositivo",
+    "warning": "Use por sua conta e risco",
+    "risk": "Nós mesmos já usamos todos eles, mas são feitos por outras pessoas e não podemos garantir que sejam seguros. Muitos são acusados por antivírus, e o Roblox pode banir você por usar um deles. Jogue em uma conta secundária e baixe somente pelas páginas linkadas aqui",
+    "open": "Visitar site"
+  },
+  "library": {
+    "page": "Nossos projetos",
+    "pageAbout": "Projetos de Roblox de código aberto feitos pelo Silence: {projects}",
+    "intro": "O que a gente cria além dos scripts, tudo de código aberto",
+    "code": "Ver no GitHub",
+    "all": "Todos os projetos"
+  },
+  "missing": {
+    "title": "Página não encontrada",
+    "text": "Esta página não existe ou mudou de lugar",
+    "home": "Ir para a página inicial"
+  }
+}

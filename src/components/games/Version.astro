@@ -1,0 +1,48 @@
+---
+// The version is read from the script on GitHub when the page opens, so it is always the current one.
+// Scripts without a version simply show nothing.
+interface Props {
+  label: string;
+  script: string;
+}
+
+const { label, script } = Astro.props;
+---
+
+<p class="version" data-script={script} hidden>{label} <strong></strong></p>
+
+<script>
+  const VERSIONS = [/^local VERSION = "([\d.]+)"/m, /\[V([\d.]+)\]/];
+
+  document.querySelectorAll<HTMLElement>('.version').forEach(async (line) => {
+    const code = await fetch(line.dataset.script!).then((answer) => (answer.ok ? answer.text() : ''), () => '');
+    const version = VERSIONS.map((pattern) => code.match(pattern)?.[1]).find(Boolean);
+    if (!version) return;
+    line.querySelector('strong')!.textContent = version;
+    line.hidden = false;
+  });
+</script>
+
+<style>
+  .version {
+    color: var(--soft);
+  }
+
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .version {
+      animation: appear 0.5s var(--settle);
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+</style>

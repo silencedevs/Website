@@ -1,0 +1,79 @@
+{
+  "name": "Bosanski",
+  "locale": "bs_BA",
+  "title": "Silence Scripts · Roblox skripte otvorenog koda",
+  "description": "Pravimo Roblox skripte otvorenog koda. Loader prepozna tvoju igru i pokrene pravu skriptu",
+  "skip": "Preskoči na sadržaj",
+  "menu": "Glavni meni",
+  "language": "Jezik",
+  "theme": "Prebaci između svijetlog i tamnog načina",
+  "getScript": "Uzmi skriptu",
+  "projects": "Projekti",
+  "team": "Ekipa",
+  "hero": {
+    "worksIn": "Radi u",
+    "picture": "Silence meni otvoren na kartici Postavke"
+  },
+  "script": {
+    "loader": "Loader",
+    "picture": "Silence loader koji čeka ključ",
+    "open": "Uđi u jednu od podržanih igara",
+    "run": "Pokreni ovo u svom executoru",
+    "key": "Ključ uzmi na našem {link} serveru",
+    "copy": "Kopiraj",
+    "copied": "Kopirano"
+  },
+  "work": {
+    "scripts": "Skripte za {count} Roblox igre, sve u jednom loaderu",
+    "others": "Ostali projekti"
+  },
+  "about": {
+    "title": "Ko stoji iza ovoga",
+    "bug": "Našao si bug?",
+    "ticket": "Otvori ticket",
+    "view": "Pogledaj na GitHubu",
+    "more": "Više info",
+    "license": "Silence je {link}, pod MIT licencom",
+    "openSource": "otvorenog koda",
+    "logo": "Logo je napravio vyxonq"
+  },
+  "footer": {
+    "about": "Roblox skripte otvorenog koda",
+    "risk": "Korištenje skripti krši Robloxove uslove korištenja pa možeš dobiti ban ili ostati bez računa",
+    "independent": "Nismo povezani s Robloxom niti s programerima podržanih igara"
+  },
+  "games": {
+    "title": "Igre",
+    "page": "Naše igre",
+    "pageAbout": "Skripte otvorenog koda za {games}. Jedan loader za sve igre",
+    "about": "Skripta za igru {game}. {summary}. Otvorenog koda, a među funkcijama su: {features}",
+    "intro": "Igre koje Silence podržava. Odaberi jednu i pogledaj šta skripta radi",
+    "script": "Skripta za {game}",
+    "play": "Igraj na Robloxu",
+    "features": "Funkcije",
+    "code": "Pogledaj kod",
+    "changelog": "Spisak izmjena",
+    "version": "Verzija",
+    "all": "Sve igre"
+  },
+  "executors": {
+    "title": "Executori",
+    "pageAbout": "Roblox executori za {systems} koji pokreću Silence skripte: {executors}",
+    "intro": "Programi koji pokreću naše skripte, razvrstani po uređaju",
+    "warning": "Koristi na vlastitu odgovornost",
+    "risk": "Sve smo ih sami koristili, ali ih prave drugi i ne možemo garantovati da su sigurni. Antivirusni programi mnoge od njih označavaju kao prijetnju, a Roblox ti može dati ban ako ih koristiš. Igraj na drugom računu i preuzimaj samo sa stranica čiji su linkovi ovdje",
+    "open": "Posjeti stranicu"
+  },
+  "library": {
+    "page": "Naši projekti",
+    "pageAbout": "Roblox projekti otvorenog koda koje pravi Silence: {projects}",
+    "intro": "Šta još pravimo uz skripte. Sve je otvorenog koda",
+    "code": "Pogledaj na GitHubu",
+    "all": "Svi projekti"
+  },
+  "missing": {
+    "title": "Stranica nije pronađena",
+    "text": "Ova stranica ne postoji ili je premještena",
+    "home": "Idi na početnu stranicu"
+  }
+}

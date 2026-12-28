@@ -1,0 +1,79 @@
+{
+  "name": "한국어",
+  "locale": "ko_KR",
+  "title": "Silence Scripts · 오픈 소스 Roblox 스크립트",
+  "description": "오픈 소스 Roblox 스크립트를 만들어요. 로더가 게임을 알아서 인식하고 맞는 스크립트를 실행해 줘요",
+  "skip": "본문 바로가기",
+  "menu": "메인 메뉴",
+  "language": "언어",
+  "theme": "라이트 모드와 다크 모드 전환",
+  "getScript": "스크립트 받기",
+  "projects": "프로젝트",
+  "team": "팀",
+  "hero": {
+    "worksIn": "지원 게임",
+    "picture": "표시 설정 탭이 열린 Silence 메뉴"
+  },
+  "script": {
+    "loader": "로더",
+    "picture": "키 입력을 기다리는 Silence 로더",
+    "open": "지원하는 게임 중 하나에 접속하세요",
+    "run": "익스큐터에서 이 코드를 실행하세요",
+    "key": "{link}에서 키를 받으세요",
+    "copy": "복사",
+    "copied": "복사됨"
+  },
+  "work": {
+    "scripts": "Roblox 게임 {count}개의 스크립트를 로더 하나에 담았어요",
+    "others": "다른 프로젝트"
+  },
+  "about": {
+    "title": "만든 사람들",
+    "bug": "버그를 발견했나요?",
+    "ticket": "티켓 만들기",
+    "view": "GitHub에서 보기",
+    "more": "더 알아보기",
+    "license": "Silence는 MIT 라이선스를 따르는 {link} 프로젝트예요",
+    "openSource": "오픈 소스",
+    "logo": "로고 제작: vyxonq"
+  },
+  "footer": {
+    "about": "오픈 소스 Roblox 스크립트",
+    "risk": "스크립트 사용은 Roblox 이용 약관 위반이며, 계정이 정지되거나 삭제될 수 있어요",
+    "independent": "Roblox 및 지원하는 게임의 개발사와는 관련이 없어요"
+  },
+  "games": {
+    "title": "게임",
+    "page": "지원 게임",
+    "pageAbout": "{games}용 오픈 소스 스크립트. 로더 하나로 전부 실행돼요",
+    "about": "{game} 스크립트. {summary}. 오픈 소스이며 주요 기능은 {features}",
+    "intro": "Silence가 지원하는 게임이에요. 게임을 고르면 스크립트가 뭘 해 주는지 볼 수 있어요",
+    "script": "{game} 스크립트",
+    "play": "Roblox에서 플레이",
+    "features": "기능",
+    "code": "코드 보기",
+    "changelog": "업데이트 내역",
+    "version": "버전",
+    "all": "전체 게임"
+  },
+  "executors": {
+    "title": "익스큐터",
+    "pageAbout": "{systems}에서 Silence 스크립트를 실행할 수 있는 Roblox 익스큐터: {executors}",
+    "intro": "저희 스크립트를 실행할 수 있는 프로그램을 기기별로 정리했어요",
+    "warning": "사용에 따른 책임은 본인에게 있어요",
+    "risk": "전부 저희가 직접 써 봤지만, 다른 사람들이 만든 거라 안전하다고 장담할 수는 없어요. 상당수는 백신 프로그램에 걸리고, 사용하면 Roblox에서 밴을 당할 수도 있어요. 부계정으로 플레이하고, 여기에 링크된 페이지에서만 다운로드하세요",
+    "open": "웹사이트 방문"
+  },
+  "library": {
+    "page": "Silence 프로젝트",
+    "pageAbout": "Silence의 오픈 소스 Roblox 프로젝트: {projects}",
+    "intro": "스크립트 말고도 만드는 것들이에요. 전부 오픈 소스예요",
+    "code": "GitHub에서 보기",
+    "all": "전체 프로젝트"
+  },
+  "missing": {
+    "title": "페이지를 찾을 수 없어요",
+    "text": "존재하지 않거나 다른 곳으로 옮겨진 페이지예요",
+    "home": "홈으로 가기"
+  }
+}

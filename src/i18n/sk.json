@@ -1,0 +1,79 @@
+{
+  "name": "Slovenčina",
+  "locale": "sk_SK",
+  "title": "Silence Scripts · Open source skripty pre Roblox",
+  "description": "Robíme skripty pre Roblox s otvoreným kódom. Loader spozná tvoju hru a spustí správny skript",
+  "skip": "Preskočiť na obsah",
+  "menu": "Hlavné menu",
+  "language": "Jazyk",
+  "theme": "Prepnúť medzi svetlým a tmavým režimom",
+  "getScript": "Získať skript",
+  "projects": "Projekty",
+  "team": "Tím",
+  "hero": {
+    "worksIn": "Funguje v",
+    "picture": "Menu Silence otvorené na karte Nastavenia"
+  },
+  "script": {
+    "loader": "Loader",
+    "picture": "Loader Silence čakajúci na kľúč",
+    "open": "Pripoj sa do jednej z podporovaných hier",
+    "run": "Spusti toto vo svojom executore",
+    "key": "Kľúč získaš na našom serveri {link}",
+    "copy": "Kopírovať",
+    "copied": "Skopírované"
+  },
+  "work": {
+    "scripts": "Skripty pre {count} hry v Robloxe, všetky v jednom loaderi",
+    "others": "Ďalšie projekty"
+  },
+  "about": {
+    "title": "Kto za tým stojí",
+    "bug": "Našiel si chybu?",
+    "ticket": "Vytvor ticket",
+    "view": "Zobraziť na GitHube",
+    "more": "Viac info",
+    "license": "Silence je {link} pod licenciou MIT",
+    "openSource": "open source",
+    "logo": "Logo od vyxonq"
+  },
+  "footer": {
+    "about": "Skripty pre Roblox s otvoreným kódom",
+    "risk": "Používanie skriptov porušuje podmienky Robloxu a môžeš zaň dostať ban alebo prísť o účet",
+    "independent": "Nie sme nijako spojení s Robloxom ani s tvorcami podporovaných hier"
+  },
+  "games": {
+    "title": "Hry",
+    "page": "Naše hry",
+    "pageAbout": "Open source skripty pre hry: {games}. Jeden loader na všetky",
+    "about": "Skript pre {game}. {summary}. Open source, funkcie: {features}",
+    "intro": "Hry, ktoré Silence podporuje. Vyber si jednu a pozri, čo skript dokáže",
+    "script": "Skript pre {game}",
+    "play": "Hrať v Robloxe",
+    "features": "Funkcie",
+    "code": "Zobraziť kód",
+    "changelog": "Zoznam zmien",
+    "version": "Verzia",
+    "all": "Všetky hry"
+  },
+  "executors": {
+    "title": "Executory",
+    "pageAbout": "Executory pre Roblox, ktoré spúšťajú skripty Silence na {systems}: {executors}",
+    "intro": "Programy, ktoré spúšťajú naše skripty, rozdelené podľa zariadení",
+    "warning": "Použitie na vlastné riziko",
+    "risk": "Všetky sme sami používali, ale robia ich iní ľudia a nemôžeme sľúbiť, že sú bezpečné. Antivírusy mnohé z nich označujú ako hrozbu a Roblox ťa za ich používanie môže zabanovať. Hraj na druhom účte a sťahuj len zo stránok, na ktoré tu odkazujeme",
+    "open": "Navštíviť web"
+  },
+  "library": {
+    "page": "Naše projekty",
+    "pageAbout": "Open source projekty pre Roblox od Silence: {projects}",
+    "intro": "Čo tvoríme okrem skriptov, všetko s otvoreným kódom",
+    "code": "Zobraziť na GitHube",
+    "all": "Všetky projekty"
+  },
+  "missing": {
+    "title": "Stránka sa nenašla",
+    "text": "Táto stránka neexistuje alebo sa presunula",
+    "home": "Späť na úvodnú stránku"
+  }
+}

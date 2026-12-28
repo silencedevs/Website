@@ -1,0 +1,79 @@
+{
+  "name": "Bahasa Indonesia",
+  "locale": "id_ID",
+  "title": "Silence Scripts · Script Roblox Open Source",
+  "description": "Kami membuat script Roblox open source. Loader-nya mengenali game kamu dan langsung menjalankan script yang pas",
+  "skip": "Langsung ke konten",
+  "menu": "Menu utama",
+  "language": "Bahasa",
+  "theme": "Ganti antara mode terang dan gelap",
+  "getScript": "Ambil script",
+  "projects": "Proyek",
+  "team": "Tim",
+  "hero": {
+    "worksIn": "Bisa dipakai di",
+    "picture": "Menu Silence yang terbuka di tab Preferensi"
+  },
+  "script": {
+    "loader": "Loader-nya",
+    "picture": "Loader Silence sedang menunggu key",
+    "open": "Masuk ke salah satu game yang didukung",
+    "run": "Jalankan ini di executor kamu",
+    "key": "Ambil key-nya di {link} kami",
+    "copy": "Salin",
+    "copied": "Tersalin"
+  },
+  "work": {
+    "scripts": "Script untuk {count} game Roblox, semuanya dalam satu loader",
+    "others": "Proyek lainnya"
+  },
+  "about": {
+    "title": "Siapa di baliknya",
+    "bug": "Nemu bug?",
+    "ticket": "Buat tiket",
+    "view": "Lihat di GitHub",
+    "more": "Info lainnya",
+    "license": "Silence itu {link} dengan lisensi MIT",
+    "openSource": "open source",
+    "logo": "Logo oleh vyxonq"
+  },
+  "footer": {
+    "about": "Script Roblox open source",
+    "risk": "Pakai script melanggar Ketentuan Penggunaan Roblox dan bisa bikin akunmu diban atau dihapus",
+    "independent": "Tidak berafiliasi dengan Roblox atau developer game yang didukung"
+  },
+  "games": {
+    "title": "Game",
+    "page": "Game kami",
+    "pageAbout": "Script open source untuk {games}. Satu loader untuk semuanya",
+    "about": "Script {game}. {summary}. Open source, dengan fitur seperti {features}",
+    "intro": "Game yang didukung Silence. Pilih salah satu untuk melihat apa saja yang bisa dilakukan script-nya",
+    "script": "Script {game}",
+    "play": "Main di Roblox",
+    "features": "Fitur",
+    "code": "Lihat kodenya",
+    "changelog": "Catatan perubahan",
+    "version": "Versi",
+    "all": "Semua game"
+  },
+  "executors": {
+    "title": "Executor",
+    "pageAbout": "Executor Roblox yang bisa menjalankan script Silence di {systems}: {executors}",
+    "intro": "Program untuk menjalankan script kami, diurutkan per perangkat",
+    "warning": "Risiko ditanggung sendiri",
+    "risk": "Kami sendiri sudah pernah memakai semuanya, tapi pembuatnya orang lain, jadi kami tidak bisa menjamin keamanannya. Banyak yang ditandai berbahaya oleh antivirus, dan kamu bisa diban Roblox karena memakainya. Mainlah pakai akun kedua dan download hanya dari halaman yang ditautkan di sini",
+    "open": "Buka situs"
+  },
+  "library": {
+    "page": "Proyek kami",
+    "pageAbout": "Proyek Roblox open source dari Silence: {projects}",
+    "intro": "Yang kami buat selain script, semuanya open source",
+    "code": "Lihat di GitHub",
+    "all": "Semua proyek"
+  },
+  "missing": {
+    "title": "Halaman tidak ditemukan",
+    "text": "Halaman ini tidak ada, atau sudah dipindahkan",
+    "home": "Ke halaman utama"
+  }
+}

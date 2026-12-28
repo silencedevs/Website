@@ -1,0 +1,122 @@
+---
+// A block of code with a button that copies it. The html comes from the Markdown document.
+import Icon from './Icon.astro';
+import { getTexts } from '../i18n';
+
+interface Props {
+  html: string;
+  language: string;
+}
+
+const { html, language } = Astro.props;
+const { copy, copied } = getTexts(language).script;
+---
+
+<code-block dir="ltr" data-copied={copied}>
+  <Fragment set:html={html} />
+  <button type="button" aria-label={copy} title={copy} hidden>
+    <span class="copy"><Icon name="copy" /></span>
+    <span class="check"><Icon name="check" /></span>
+  </button>
+</code-block>
+
+<script>
+  class CodeBlock extends HTMLElement {
+    connectedCallback() {
+      const code = this.querySelector('code')!;
+      const button = this.querySelector('button')!;
+      const label = button.title;
+      let timer = 0;
+
+      const show = (isCopied: boolean) => {
+        button.classList.toggle('copied', isCopied);
+        button.title = isCopied ? this.dataset.copied! : label;
+        button.ariaLabel = button.title;
+      };
+
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent!.trimEnd());
+          show(true);
+          clearTimeout(timer);
+          timer = window.setTimeout(() => show(false), 2000);
+        } catch {
+          getSelection()?.selectAllChildren(code);
+        }
+      });
+    }
+  }
+
+  customElements.define('code-block', CodeBlock);
+</script>
+
+<style>
+  code-block {
+    display: block;
+    position: relative;
+    margin: 22px 0;
+    padding-bottom: 8px;
+    border-radius: 24px;
+    background: var(--panel);
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+
+  code-block :global(pre) {
+    margin: 0 6px;
+    padding: 22px 18px 14px;
+    background: none !important;
+    font-size: 16px;
+    overflow-x: auto;
+  }
+
+  /* Stays clear of the rounded corners. */
+  code-block :global(pre)::-webkit-scrollbar-track {
+    margin-inline: 18px;
+  }
+
+  button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: var(--button);
+    color: var(--soft);
+    font-size: 17px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, scale 0.35s var(--bounce);
+  }
+
+  span {
+    display: grid;
+  }
+
+  button[hidden],
+  button:not(.copied) > .check,
+  .copied > .copy {
+    display: none;
+  }
+
+  button:hover,
+  .copied {
+    background: var(--button-hover);
+    color: var(--ink);
+  }
+
+  button:active {
+    scale: 1.14;
+  }
+
+  @media (max-width: 640px) {
+    code-block :global(pre) {
+      padding: 18px 12px 10px;
+      font-size: 15px;
+    }
+  }
+</style>

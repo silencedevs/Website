@@ -1,8 +1,9 @@
 {
   "name": "Silence",
-  "description": "Silence is a free, open-source Roblox script hub for Muscle Legends, Tap Simulator Reborn and Steal An Egg, with an archive for Tap Simulator. Explore features, browse the source code and join our Discord community.",
+  "description": "We make open-source Roblox scripts. The loader detects your game and runs the right one",
   "url": "https://silencescripts.net/",
   "discord": "https://discord.gg/9eFf93Kg8D",
+  "tickets": "https://discord.com/channels/1377326109271527607/1445838224525103186",
   "repository": "https://github.com/silencedevs/SilenceScripts",
   "loader": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/silencedevs/SilenceScripts/main/Loader/Loader.luau\"))()",
   "operator": {

@@ -1,0 +1,79 @@
+{
+  "name": "Polski",
+  "locale": "pl_PL",
+  "title": "Silence Scripts · Skrypty Roblox open source",
+  "description": "Tworzymy skrypty Roblox z otwartym kodem. Loader wykrywa grę i odpala właściwy skrypt",
+  "skip": "Przejdź do treści",
+  "menu": "Menu główne",
+  "language": "Język",
+  "theme": "Przełącz między trybem jasnym i ciemnym",
+  "getScript": "Zgarnij skrypt",
+  "projects": "Projekty",
+  "team": "Ekipa",
+  "hero": {
+    "worksIn": "Działa w",
+    "picture": "Menu Silence otwarte na karcie Preferencje"
+  },
+  "script": {
+    "loader": "Loader",
+    "picture": "Loader Silence czekający na klucz",
+    "open": "Wejdź do jednej z obsługiwanych gier",
+    "run": "Uruchom to w swoim executorze",
+    "key": "Klucz zgarniesz na naszym serwerze {link}",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano"
+  },
+  "work": {
+    "scripts": "Skrypty do {count} gier na Robloxie, wszystkie w jednym loaderze",
+    "others": "Inne projekty"
+  },
+  "about": {
+    "title": "Kto za tym stoi",
+    "bug": "Masz buga?",
+    "ticket": "Utwórz ticket",
+    "view": "Zobacz na GitHubie",
+    "more": "Więcej info",
+    "license": "Silence to {link} na licencji MIT",
+    "openSource": "otwarte oprogramowanie",
+    "logo": "Logo: vyxonq"
+  },
+  "footer": {
+    "about": "Skrypty Roblox z otwartym kodem",
+    "risk": "Używanie skryptów łamie regulamin Robloxa i może skończyć się banem lub usunięciem konta",
+    "independent": "Nie jesteśmy powiązani z Robloxem ani z twórcami obsługiwanych gier"
+  },
+  "games": {
+    "title": "Gry",
+    "page": "Nasze gry",
+    "pageAbout": "Skrypty open source do gier: {games}. Jeden loader do wszystkich",
+    "about": "Skrypt do {game}. {summary}. Open source, funkcje: {features}",
+    "intro": "Gry obsługiwane przez Silence. Wybierz jedną i zobacz, co potrafi skrypt",
+    "script": "Skrypt do {game}",
+    "play": "Zagraj na Robloxie",
+    "features": "Funkcje",
+    "code": "Zobacz kod",
+    "changelog": "Lista zmian",
+    "version": "Wersja",
+    "all": "Wszystkie gry"
+  },
+  "executors": {
+    "title": "Executory",
+    "pageAbout": "Executory do Robloxa, które odpalają skrypty Silence na {systems}: {executors}",
+    "intro": "Programy, które odpalają nasze skrypty, podzielone według urządzeń",
+    "warning": "Używasz na własne ryzyko",
+    "risk": "Sami używaliśmy ich wszystkich, ale tworzą je inni i nie możemy obiecać, że są bezpieczne. Antywirusy flagują wiele z nich, a Roblox może cię zbanować za ich używanie. Graj na drugim koncie i pobieraj tylko ze stron podlinkowanych tutaj",
+    "open": "Wejdź na stronę"
+  },
+  "library": {
+    "page": "Nasze projekty",
+    "pageAbout": "Projekty open source na Robloxa od Silence: {projects}",
+    "intro": "Co tworzymy poza skryptami, wszystko z otwartym kodem",
+    "code": "Zobacz na GitHubie",
+    "all": "Wszystkie projekty"
+  },
+  "missing": {
+    "title": "Nie znaleziono strony",
+    "text": "Ta strona nie istnieje albo została przeniesiona",
+    "home": "Wróć na stronę główną"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "name": "Română",
+  "locale": "ro_RO",
+  "title": "Silence Scripts · Scripturi Roblox open source",
+  "description": "Facem scripturi Roblox open source. Loaderul îți detectează jocul și pornește scriptul potrivit",
+  "skip": "Sari la conținut",
+  "menu": "Meniu principal",
+  "language": "Limbă",
+  "theme": "Comută între modul luminos și cel întunecat",
+  "getScript": "Ia scriptul",
+  "projects": "Proiecte",
+  "team": "Echipa",
+  "hero": {
+    "worksIn": "Merge în",
+    "picture": "Meniul Silence, deschis la fila Preferințe"
+  },
+  "script": {
+    "loader": "Loaderul",
+    "picture": "Loaderul Silence, în așteptarea unei chei",
+    "open": "Intră într-unul dintre jocurile compatibile",
+    "run": "Rulează asta în executorul tău",
+    "key": "Ia cheia de pe serverul nostru de {link}",
+    "copy": "Copiază",
+    "copied": "Copiat"
+  },
+  "work": {
+    "scripts": "Scripturi pentru {count} jocuri Roblox, toate într-un singur loader",
+    "others": "Alte proiecte"
+  },
+  "about": {
+    "title": "Cine e în spate",
+    "bug": "Ai găsit un bug?",
+    "ticket": "Deschide un ticket",
+    "view": "Vezi pe GitHub",
+    "more": "Mai multe",
+    "license": "Silence e {link}, sub licența MIT",
+    "openSource": "open source",
+    "logo": "Logo de vyxonq"
+  },
+  "footer": {
+    "about": "Scripturi Roblox open source",
+    "risk": "Folosirea scripturilor încalcă Termenii de utilizare Roblox și îți poate aduce ban sau ștergerea contului",
+    "independent": "Nu avem nicio legătură cu Roblox sau cu dezvoltatorii jocurilor compatibile"
+  },
+  "games": {
+    "title": "Jocuri",
+    "page": "Jocurile noastre",
+    "pageAbout": "Scripturi open source pentru {games}. Un singur loader pentru toate",
+    "about": "Script pentru {game}. {summary}. Open source, cu {features}",
+    "intro": "Jocurile compatibile cu Silence. Alege unul ca să vezi ce face scriptul",
+    "script": "Script pentru {game}",
+    "play": "Joacă pe Roblox",
+    "features": "Funcții",
+    "code": "Vezi codul",
+    "changelog": "Istoricul modificărilor",
+    "version": "Versiunea",
+    "all": "Toate jocurile"
+  },
+  "executors": {
+    "title": "Executoare",
+    "pageAbout": "Executoare Roblox care rulează scripturile Silence pe {systems}: {executors}",
+    "intro": "Programele care rulează scripturile noastre, grupate după dispozitiv",
+    "warning": "Le folosești pe propria răspundere",
+    "risk": "Le-am folosit noi înșine pe toate, dar sunt făcute de alții și nu putem garanta că sunt sigure. Multe dintre ele sunt semnalate de antiviruși, iar Roblox îți poate da ban dacă folosești vreunul. Joacă pe un cont secundar și descarcă doar de pe paginile la care trimitem aici",
+    "open": "Intră pe site"
+  },
+  "library": {
+    "page": "Proiectele noastre",
+    "pageAbout": "Proiecte Roblox open source făcute de Silence: {projects}",
+    "intro": "Ce mai construim pe lângă scripturi, totul open source",
+    "code": "Vezi pe GitHub",
+    "all": "Toate proiectele"
+  },
+  "missing": {
+    "title": "Pagina nu a fost găsită",
+    "text": "Pagina asta nu există sau a fost mutată",
+    "home": "Mergi la pagina principală"
+  }
+}

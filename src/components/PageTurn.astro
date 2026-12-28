@@ -1,0 +1,83 @@
+---
+// The animation between two pages: the page slides towards the tab that was chosen, while the header stays.
+// Browsers without view transitions simply open the next page.
+const speculation = JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] });
+---
+
+<script is:inline type="speculationrules" set:html={speculation} />
+<script is:inline>
+  {
+    const root = document.documentElement;
+    const place = () => {
+      const [section, ...rest] = location.pathname.split('/').filter(Boolean);
+      return ['games', 'projects'].indexOf(section) + 1 + (rest.length ? 0.5 : 0);
+    };
+
+    // The page is only a layer of its own while it moves, otherwise its glass could not blur the background.
+    const turn = async (transition) => {
+      root.classList.add('turning');
+      await transition.finished.catch(() => {});
+      root.classList.remove('turning');
+    };
+
+    addEventListener('pageswap', ({ viewTransition }) => {
+      if (!viewTransition) return;
+      sessionStorage.setItem('turn', JSON.stringify({ place: place(), scroll: scrollY }));
+      turn(viewTransition);
+    });
+
+    addEventListener('pagereveal', ({ viewTransition }) => {
+      if (!viewTransition) return;
+      const from = JSON.parse(sessionStorage.getItem('turn') ?? 'null') ?? { place: place(), scroll: 0 };
+      const direction = Math.sign(place() - from.place) * (root.dir === 'rtl' ? -1 : 1);
+      root.style.setProperty('--turn', direction);
+      viewTransition.ready.then(() => root.style.setProperty('--left-at', `${scrollY - from.scroll}px`)).catch(() => {});
+      turn(viewTransition);
+    });
+  }
+</script>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+
+  .turning main {
+    view-transition-name: page;
+  }
+
+  .turning header {
+    view-transition-name: header;
+  }
+
+  ::view-transition-group(page) {
+    animation: none;
+  }
+
+  ::view-transition-old(page) {
+    top: var(--left-at, 0);
+    animation: page-out 0.22s ease-in both;
+  }
+
+  ::view-transition-new(page) {
+    animation: page-in 0.6s var(--settle) 0.08s both;
+  }
+
+  @keyframes page-out {
+    to {
+      opacity: 0;
+      filter: blur(10px);
+      translate: calc(var(--turn, 0) * -70px);
+    }
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      filter: blur(14px);
+      translate: calc(var(--turn, 0) * 130px);
+    }
+  }
+</style>

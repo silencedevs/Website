@@ -1,16 +1,38 @@
 [
   {
+    "slug": "silenceui",
+    "name": "SilenceUI",
+    "summary": "The UI library behind our scripts",
+    "description": "A clean menu for your own Roblox scripts, on PC and on phones",
+    "features": [
+      "Light and dark mode",
+      "47 languages",
+      "Works with mouse and touch",
+      "Configs and search built in"
+    ],
+    "links": [
+      {
+        "label": "View on GitHub",
+        "url": "https://github.com/silencedevs/SilenceScripts/tree/main/libraries/silenceui"
+      }
+    ],
+    "image": "assets/projects/silenceui.png"
+  },
+  {
     "slug": "eleriumv2",
     "name": "Custom Elerium V2",
-    "summary": "A modified version of Elerium V2.",
-    "description": "Our Elerium includes many more features, better Support for mobile, native controlling and ad-ons.",
+    "summary": "A modified version of Elerium V2",
+    "description": "Elerium with many more features, better support for phones, native controls and add-ons",
     "features": [
       "Extra Features",
       "Theme Manager",
       "Config Manager"
     ],
     "links": [
-      { "label": "View on GitHub", "url": "https://github.com/silencedevs/SilenceScripts/tree/main/libraries/eleriumv2" }
+      {
+        "label": "View on GitHub",
+        "url": "https://github.com/silencedevs/SilenceScripts/tree/d0f2d9fb2d3486594145ae00cb69b6508a7e8f9d/libraries/eleriumv2"
+      }
     ],
     "image": "assets/projects/eleriumv2.png"
   }

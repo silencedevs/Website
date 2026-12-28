@@ -1,0 +1,185 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../Button.astro';
+import GetScript from '../GetScript.astro';
+import Markdown from '../Markdown.astro';
+import Menu from '../Menu.astro';
+import PageTitle from '../PageTitle.astro';
+import Tilt from '../Tilt.astro';
+import Benchmark from './Benchmark.astro';
+import Version from './Version.astro';
+import { getTexts } from '../../i18n';
+import { getWords } from '../../i18n/words';
+import type { Game } from '../../lib/games';
+import { pageAddress, pagePath, path } from '../../lib/links';
+import { breadcrumbs, gameKeywordContent } from '../../lib/seo';
+
+interface Props {
+  language: string;
+  game: Game;
+}
+
+// The working picture of the menu shows this game.
+const GAME_IN_MENU = '3623096087';
+
+const { language, game } = Astro.props;
+const texts = getTexts(language);
+const word = getWords(language);
+const summary = word(game.summary);
+const title = texts.games.script.replace('{game}', game.name);
+const cover = game.cover.slice(path().length);
+const page = {
+  path: game.page,
+  title,
+  description: texts.games.about.replace('{game}', game.name).replace('{summary}', summary).replace('{features}', game.features.map(word).join(', ')),
+  keywords: gameKeywordContent(game.name, game.features),
+  picture: { path: cover, width: 768, height: 432, alt: game.name },
+  schema: [
+    breadcrumbs(Astro.site!, language, { name: texts.games.title, path: pageAddress(language, 'games/') }, { name: game.name, path: pageAddress(language, game.page) }),
+    { '@context': 'https://schema.org', '@type': 'VideoGame', name: game.name, url: game.roblox, image: new URL(cover, Astro.site).href, author: { '@type': 'Organization', name: game.creator } },
+  ],
+};
+---
+
+<Base language={language} page={page} hasLoader>
+  <div class="wrap top">
+    <div>
+      <PageTitle title={title} back={{ label: texts.games.all, href: pagePath(language, 'games/') }}>{summary}</PageTitle>
+      <div class="actions">
+        <Button href="#loader" icon="terminal" primary>{texts.getScript}</Button>
+        <Button href={game.roblox} icon="play">{texts.games.play}</Button>
+      </div>
+    </div>
+    {game.id === GAME_IN_MENU ? <Menu language={language} alt={texts.hero.picture} /> : <Tilt><img class="cover" src={game.cover} alt="" width="768" height="432" /></Tilt>}
+  </div>
+  <section class="section">
+    <div class="wrap features">
+      <div>
+        <h2>{texts.games.features}</h2>
+        <div class="links">
+          <Button href={game.code} icon="github">{texts.games.code}</Button>
+          <Button href={game.changelog} icon="history">{texts.games.changelog}</Button>
+          <Version label={texts.games.version} script={game.script} />
+          {game.benchmark && <Benchmark id={game.benchmark} />}
+        </div>
+      </div>
+      <div class="panel">
+        <div class="scroll" role="region" aria-label={texts.games.features} tabindex="0"><Markdown source={game.document} language={language} /></div>
+      </div>
+    </div>
+  </section>
+  <GetScript language={language} />
+</Base>
+
+<style>
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    align-items: center;
+    gap: 56px;
+    padding: 84px 0 96px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 34px;
+  }
+
+  .cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 32px;
+    box-shadow: 0 34px 90px var(--shadow);
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    align-items: start;
+    gap: 56px;
+  }
+
+  .features h2 {
+    margin-bottom: 30px;
+  }
+
+  .links {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+  }
+
+  .panel {
+    border: 1px solid var(--edge);
+    border-radius: 28px;
+    background: var(--panel);
+    overflow: hidden;
+  }
+
+  /* Fades out at the bottom, which shows that there is more to read. */
+  .scroll {
+    max-height: min(560px, 68svh);
+    padding: 34px 32px 72px;
+    margin-inline: 6px;
+    overflow-y: auto;
+    /* The strips at both sides keep the scrollbar from fading out as well. */
+    mask:
+      linear-gradient(#000 calc(100% - 84px), transparent),
+      linear-gradient(#000 0 0) left / 12px 100% no-repeat,
+      linear-gradient(#000 0 0) right / 12px 100% no-repeat;
+  }
+
+  /* Stays clear of the rounded corners. */
+  .scroll::-webkit-scrollbar-track {
+    margin-block: 24px;
+  }
+
+  .scroll :global(h2) {
+    margin: 34px 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--edge);
+    font-size: 24px;
+    letter-spacing: -0.03em;
+  }
+
+  @media (max-width: 940px) {
+    .top,
+    .features {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+    }
+
+    .top {
+      padding: 52px 0 72px;
+    }
+
+    .features {
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .actions > :global(*) {
+      flex: 1;
+    }
+
+    .cover {
+      border-radius: 24px;
+    }
+
+    .links {
+      justify-items: stretch;
+    }
+
+    .panel {
+      border-radius: 24px;
+    }
+
+    .scroll {
+      padding: 26px 16px 64px;
+    }
+  }
+</style>

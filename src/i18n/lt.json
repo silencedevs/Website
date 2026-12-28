@@ -1,0 +1,79 @@
+{
+  "name": "Lietuvių",
+  "locale": "lt_LT",
+  "title": "Silence Scripts · Atvirojo kodo Roblox skriptai",
+  "description": "Kuriame atvirojo kodo Roblox skriptus. Loaderis atpažįsta žaidimą ir paleidžia reikiamą skriptą",
+  "skip": "Pereiti prie turinio",
+  "menu": "Pagrindinis meniu",
+  "language": "Kalba",
+  "theme": "Perjungti šviesų ir tamsų režimą",
+  "getScript": "Gauti skriptą",
+  "projects": "Projektai",
+  "team": "Komanda",
+  "hero": {
+    "worksIn": "Veikia su",
+    "picture": "Silence meniu, atidarytas Nustatymų skiltyje"
+  },
+  "script": {
+    "loader": "Loaderis",
+    "picture": "Silence loaderis, laukiantis rakto",
+    "open": "Prisijunk prie vieno iš palaikomų žaidimų",
+    "run": "Paleisk tai savo executoriuje",
+    "key": "Raktą gausi mūsų {link} serveryje",
+    "copy": "Kopijuoti",
+    "copied": "Nukopijuota"
+  },
+  "work": {
+    "scripts": "Skriptai {count} Roblox žaidimams, visi viename loaderyje",
+    "others": "Kiti projektai"
+  },
+  "about": {
+    "title": "Kas visa tai kuria",
+    "bug": "Radai klaidą?",
+    "ticket": "Sukurk užklausą",
+    "view": "Atidaryti GitHub",
+    "more": "Plačiau",
+    "license": "Silence yra {link} projektas su MIT licencija",
+    "openSource": "atvirojo kodo",
+    "logo": "Logotipo autorius: vyxonq"
+  },
+  "footer": {
+    "about": "Atvirojo kodo Roblox skriptai",
+    "risk": "Skriptų naudojimas pažeidžia Roblox naudojimo sąlygas, todėl tavo paskyra gali būti užblokuota arba ištrinta",
+    "independent": "Nesame susiję su Roblox ar palaikomų žaidimų kūrėjais"
+  },
+  "games": {
+    "title": "Žaidimai",
+    "page": "Mūsų žaidimai",
+    "pageAbout": "Atvirojo kodo skriptai šiems žaidimams: {games}. Vienas loaderis visiems",
+    "about": "{game} skriptas. {summary}. Atvirasis kodas, funkcijos: {features}",
+    "intro": "Žaidimai, kuriuos palaiko Silence. Pasirink vieną ir pamatyk, ką moka skriptas",
+    "script": "{game} skriptas",
+    "play": "Žaisti Roblox",
+    "features": "Funkcijos",
+    "code": "Žiūrėti kodą",
+    "changelog": "Pakeitimai",
+    "version": "Versija",
+    "all": "Visi žaidimai"
+  },
+  "executors": {
+    "title": "Executoriai",
+    "pageAbout": "Roblox executoriai, kuriuose veikia Silence skriptai, sistemoms {systems}: {executors}",
+    "intro": "Programos, kuriose veikia mūsų skriptai, suskirstytos pagal įrenginį",
+    "warning": "Naudok savo rizika",
+    "risk": "Visus juos patys esame naudoję, bet juos kuria kiti, todėl negalime pažadėti, kad jie saugūs. Daugelį jų antivirusinės programos pažymi kaip pavojingus, o Roblox už jų naudojimą gali tave užblokuoti. Žaisk su antra paskyra ir siųskis tik iš čia nurodytų puslapių",
+    "open": "Atidaryti svetainę"
+  },
+  "library": {
+    "page": "Mūsų projektai",
+    "pageAbout": "Atvirojo kodo Silence projektai, skirti Roblox: {projects}",
+    "intro": "Ką dar kuriame be skriptų, viskas atvirojo kodo",
+    "code": "Atidaryti GitHub",
+    "all": "Visi projektai"
+  },
+  "missing": {
+    "title": "Puslapis nerastas",
+    "text": "Šio puslapio nėra arba jis perkeltas",
+    "home": "Į pradžios puslapį"
+  }
+}

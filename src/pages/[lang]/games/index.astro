@@ -1,0 +1,8 @@
+---
+import Games from '../../../components/games/Games.astro';
+import { translatedPaths } from '../../../i18n';
+
+export const getStaticPaths = translatedPaths;
+---
+
+<Games language={Astro.params.lang} />

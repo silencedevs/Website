@@ -1,0 +1,79 @@
+{
+  "name": "Tiếng Việt",
+  "locale": "vi_VN",
+  "title": "Silence Scripts · Script Roblox mã nguồn mở",
+  "description": "Tụi mình làm script Roblox mã nguồn mở. Loader tự nhận ra game bạn đang chơi và chạy đúng script",
+  "skip": "Chuyển đến nội dung",
+  "menu": "Menu chính",
+  "language": "Ngôn ngữ",
+  "theme": "Chuyển giữa chế độ sáng và tối",
+  "getScript": "Lấy script",
+  "projects": "Dự án",
+  "team": "Đội ngũ",
+  "hero": {
+    "worksIn": "Game hỗ trợ",
+    "picture": "Menu Silence đang mở ở tab Tùy chỉnh"
+  },
+  "script": {
+    "loader": "Loader",
+    "picture": "Loader Silence đang chờ nhập key",
+    "open": "Vào một trong các game được hỗ trợ",
+    "run": "Chạy đoạn này trong executor của bạn",
+    "key": "Lấy key trên {link} của tụi mình",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép"
+  },
+  "work": {
+    "scripts": "Script cho {count} game Roblox, gói gọn trong một loader",
+    "others": "Dự án khác"
+  },
+  "about": {
+    "title": "Ai đứng sau Silence",
+    "bug": "Gặp lỗi?",
+    "ticket": "Tạo ticket",
+    "view": "Xem trên GitHub",
+    "more": "Tìm hiểu thêm",
+    "license": "Silence là dự án {link} theo giấy phép MIT",
+    "openSource": "mã nguồn mở",
+    "logo": "Logo do vyxonq thiết kế"
+  },
+  "footer": {
+    "about": "Script Roblox mã nguồn mở",
+    "risk": "Dùng script là vi phạm Điều khoản sử dụng của Roblox, tài khoản của bạn có thể bị khóa hoặc xóa",
+    "independent": "Không liên kết với Roblox hay nhà phát triển của các game được hỗ trợ"
+  },
+  "games": {
+    "title": "Game",
+    "page": "Game được hỗ trợ",
+    "pageAbout": "Script mã nguồn mở cho {games}. Một loader cho tất cả",
+    "about": "Script {game}. {summary}. Mã nguồn mở, có các tính năng như {features}",
+    "intro": "Các game Silence hỗ trợ. Chọn một game để xem script làm được gì",
+    "script": "Script {game}",
+    "play": "Chơi trên Roblox",
+    "features": "Tính năng",
+    "code": "Xem mã nguồn",
+    "changelog": "Lịch sử cập nhật",
+    "version": "Phiên bản",
+    "all": "Tất cả game"
+  },
+  "executors": {
+    "title": "Executor",
+    "pageAbout": "Các executor Roblox chạy được script Silence trên {systems}: {executors}",
+    "intro": "Các chương trình chạy được script của tụi mình, chia theo thiết bị",
+    "warning": "Tự chịu rủi ro khi sử dụng",
+    "risk": "Tụi mình đã tự dùng hết các executor này, nhưng chúng do người khác làm nên tụi mình không thể hứa là an toàn. Nhiều cái bị phần mềm diệt virus cảnh báo, và bạn có thể bị Roblox ban vì dùng chúng. Hãy chơi bằng acc phụ và chỉ tải từ các trang được dẫn link ở đây",
+    "open": "Mở trang web"
+  },
+  "library": {
+    "page": "Dự án của tụi mình",
+    "pageAbout": "Các dự án Roblox mã nguồn mở của Silence: {projects}",
+    "intro": "Những thứ tụi mình làm ngoài script, tất cả đều mã nguồn mở",
+    "code": "Xem trên GitHub",
+    "all": "Tất cả dự án"
+  },
+  "missing": {
+    "title": "Không tìm thấy trang",
+    "text": "Trang này không tồn tại hoặc đã được chuyển đi",
+    "home": "Về trang chủ"
+  }
+}

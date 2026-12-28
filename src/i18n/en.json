@@ -1,0 +1,79 @@
+{
+  "name": "English",
+  "locale": "en_US",
+  "title": "Silence Scripts · Open Source Roblox Scripts",
+  "description": "We make open-source Roblox scripts. The loader detects your game and runs the right one",
+  "skip": "Skip to content",
+  "menu": "Main menu",
+  "language": "Language",
+  "theme": "Switch between light and dark mode",
+  "getScript": "Get the script",
+  "projects": "Projects",
+  "team": "Team",
+  "hero": {
+    "worksIn": "Works with",
+    "picture": "The Silence menu, open on the Preferences tab"
+  },
+  "script": {
+    "loader": "The loader",
+    "picture": "The Silence loader, waiting for a key",
+    "open": "Join one of our supported games",
+    "run": "Run this in your executor",
+    "key": "Grab the key from our {link}",
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "work": {
+    "scripts": "Scripts for {count} Roblox games, all in one loader",
+    "others": "Other projects"
+  },
+  "about": {
+    "title": "Who's behind it",
+    "bug": "Found a bug?",
+    "ticket": "Create a ticket",
+    "view": "View on GitHub",
+    "more": "More info",
+    "license": "Silence is {link} under the MIT license",
+    "openSource": "open source",
+    "logo": "Logo by vyxonq"
+  },
+  "footer": {
+    "about": "Open-source Roblox scripts",
+    "risk": "Using scripts breaks Roblox's Terms of Use and can get your account banned or deleted",
+    "independent": "Not affiliated with Roblox or the developers of our supported games"
+  },
+  "games": {
+    "title": "Games",
+    "page": "Our Games",
+    "pageAbout": "Open-source scripts for {games}. One loader for all of them",
+    "about": "{game} script. {summary}. Open source, with {features}",
+    "intro": "The games Silence supports. Pick one to see what the script does",
+    "script": "{game} Script",
+    "play": "Play on Roblox",
+    "features": "Features",
+    "code": "View the code",
+    "changelog": "Changelog",
+    "version": "Version",
+    "all": "All games"
+  },
+  "executors": {
+    "title": "Executors",
+    "pageAbout": "Roblox executors that run Silence scripts on {systems}: {executors}",
+    "intro": "The programs that run our scripts, sorted by device",
+    "warning": "Use at your own risk",
+    "risk": "We have used all of these ourselves, but others make them and we can't promise they are safe. Antivirus programs flag many of them, and Roblox can ban you for using one. Play on a second account and only download from the pages linked here",
+    "open": "Visit website"
+  },
+  "library": {
+    "page": "Our Projects",
+    "pageAbout": "Open-source Roblox projects by Silence: {projects}",
+    "intro": "What we build besides our scripts, all open source",
+    "code": "View on GitHub",
+    "all": "All projects"
+  },
+  "missing": {
+    "title": "Page not found",
+    "text": "This page does not exist, or it has moved",
+    "home": "Go to the start page"
+  }
+}

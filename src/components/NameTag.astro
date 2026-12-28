@@ -1,0 +1,82 @@
+---
+import { linkProps } from '../lib/links';
+
+interface Props {
+  name: string;
+  href: string;
+}
+
+const { name, href } = Astro.props;
+---
+
+<a class="tag" {...linkProps(href)}><slot /><span>{name}</span></a>
+
+<script>
+  // Fingers cannot hover, so the first tap only shows the name and the second one opens the link.
+  const noHover = matchMedia('(hover: none)');
+
+  document.addEventListener('click', (event) => {
+    const tag = (event.target as Element).closest('.tag');
+    const isTouch = noHover.matches || (event as PointerEvent).pointerType === 'touch';
+    if (tag && isTouch && !tag.classList.contains('open')) {
+      event.preventDefault();
+      tag.classList.add('open');
+    }
+    document.querySelectorAll('.tag.open').forEach((other) => other !== tag && other.classList.remove('open'));
+  });
+</script>
+
+<style>
+  .tag {
+    position: relative;
+    display: block;
+  }
+
+  .tag :global(img) {
+    display: block;
+    transition: scale 0.5s var(--spring);
+  }
+
+  .open :global(img) {
+    scale: 1.1;
+  }
+
+  span {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    z-index: 3;
+    padding: 9px 13px;
+    border-radius: 12px;
+    background: var(--ink);
+    color: #000;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    translate: -50% 6px;
+    scale: 0.9;
+    transition: opacity 0.15s, translate 0.5s var(--spring), scale 0.5s var(--spring);
+  }
+
+  .open span,
+  .tag:focus-visible span {
+    opacity: 1;
+    translate: -50% 0;
+    scale: 1;
+  }
+
+  @media (hover: hover) {
+    .tag:hover :global(img) {
+      scale: 1.1;
+    }
+
+    .tag:hover span {
+      opacity: 1;
+      translate: -50% 0;
+      scale: 1;
+    }
+  }
+</style>

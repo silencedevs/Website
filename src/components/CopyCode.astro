@@ -1,0 +1,93 @@
+---
+import Button from './Button.astro';
+import { highlight } from '../lib/highlight';
+
+interface Props {
+  code: string;
+  copy: string;
+  copied: string;
+}
+
+const { code, copy, copied } = Astro.props;
+---
+
+<copy-code data-copied={copied}>
+  <code>{highlight(code).map(({ text, kind }) => <span class={kind}>{text.split(/(?<=\w\/)/).map((part, index) => <>{index > 0 && <wbr />}{part}</>)}</span>)}</code>
+  <div class="action" hidden aria-live="polite"><Button icon="copy" primary>{copy}</Button></div>
+</copy-code>
+
+<script>
+  class CopyCode extends HTMLElement {
+    connectedCallback() {
+      const code = this.querySelector('code')!;
+      const action = this.querySelector<HTMLElement>('.action')!;
+      const label = action.querySelector('span')!;
+      const text = label.textContent;
+      let timer = 0;
+
+      action.hidden = false;
+      const button = action.querySelector('button')!;
+      document.querySelectorAll('[data-copy-code]').forEach((secret) => secret.addEventListener('click', () => button.click()));
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent!);
+          label.textContent = this.dataset.copied!;
+          clearTimeout(timer);
+          timer = window.setTimeout(() => (label.textContent = text), 2000);
+        } catch {
+          getSelection()?.selectAllChildren(code);
+        }
+      });
+    }
+  }
+
+  customElements.define('copy-code', CopyCode);
+</script>
+
+<style>
+  copy-code {
+    display: grid;
+    gap: 20px;
+    padding: 24px 12px 12px;
+    border-radius: 30px;
+    background: var(--panel);
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+
+  code {
+    padding-inline: 12px;
+    direction: ltr;
+    color: var(--code-text);
+    font: 500 14px/1.7 ui-monospace, 'Cascadia Code', Consolas, monospace;
+    user-select: all;
+    overflow-wrap: anywhere;
+  }
+
+  .function {
+    color: var(--code-function);
+  }
+
+  .global {
+    color: var(--code-global);
+  }
+
+  .method {
+    color: var(--code-method);
+  }
+
+  .string {
+    color: var(--code-string);
+  }
+
+  .bracket-0 {
+    color: var(--code-bracket);
+  }
+
+  .bracket-1 {
+    color: var(--code-bracket-inner);
+  }
+
+  .action:not([hidden]) {
+    display: grid;
+  }
+</style>

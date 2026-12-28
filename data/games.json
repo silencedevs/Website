@@ -3,21 +3,22 @@
     "gameId": 3623096087,
     "status": "available",
     "top": true,
-    "version": "4.3.0",
-    "summary": "Automate rebirths, strength training and boss farming, hatch and evolve pets, and track your farming progress.",
+    "version": "5.0.0",
+    "summary": "Train, rebirth and fight bosses on autopilot, even while you are away",
     "features": [
-      "Auto Farm",
+      "Fast Rebirth",
       "Auto Boss",
-      "Fast Farming"
+      "Auto Kill"
     ],
-    "source": "Scripts/MuscleLegends/"
+    "source": "Scripts/MuscleLegends/MuscleLegends.luau",
+    "benchmark": 1
   },
   {
     "gameId": 75992362647444,
-    "status": "outdated",
-    "top": false,
+    "status": "available",
+    "top": true,
     "version": "1.0.0",
-    "summary": "Archived features include Auto Click, Auto Rebirth, Auto Hatch, golden and rainbow pet crafting, and pet enchanting. Outdated; these features may no longer work.",
+    "summary": "Clicks, rebirths, hatches and crafts pets for you",
     "features": [
       "Auto Hatch",
       "Auto Craft",
@@ -30,10 +31,10 @@
     "status": "available",
     "top": true,
     "version": "1.0.0",
-    "summary": "Automate egg collection, placement and hatching, manage and fuse pets, filter sales, buy upgrades, and find eggs with ESP.",
+    "summary": "Collects and hatches eggs, looks after your pets and shows you where the rare ones are",
     "features": [
-      "Auto Collect/Place/Hatch",
-      "Pet Management",
+      "Auto Collect",
+      "Auto Hatch",
       "ESP"
     ],
     "source": "Scripts/StealAnEgg/Main.luau"
@@ -43,7 +44,7 @@
     "status": "available",
     "top": true,
     "version": "1.0.0",
-    "summary": "Automate tapping, rebirths and egg hatching, filter pet deletion, craft and enchant pets, and manage rewards, potions and minigames.",
+    "summary": "Taps, hatches, crafts and enchants for you, minigames included",
     "features": [
       "Auto Hatch",
       "Auto Craft",

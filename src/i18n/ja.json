@@ -1,0 +1,79 @@
+{
+  "name": "日本語",
+  "locale": "ja_JP",
+  "title": "Silence Scripts · オープンソースのRobloxスクリプト",
+  "description": "オープンソースのRobloxスクリプトを作っています。ローダーがゲームを自動で判別して、合うスクリプトを実行します",
+  "skip": "本文へスキップ",
+  "menu": "メインメニュー",
+  "language": "言語",
+  "theme": "ライトモードとダークモードを切り替える",
+  "getScript": "スクリプトを入手",
+  "projects": "プロジェクト",
+  "team": "チーム",
+  "hero": {
+    "worksIn": "対応ゲーム",
+    "picture": "「表示設定」タブを開いたSilenceのメニュー"
+  },
+  "script": {
+    "loader": "ローダー",
+    "picture": "キーの入力を待つSilenceのローダー",
+    "open": "対応しているゲームに参加しよう",
+    "run": "これをエグゼキューターで実行",
+    "key": "キーは{link}でゲット",
+    "copy": "コピー",
+    "copied": "コピー完了"
+  },
+  "work": {
+    "scripts": "{count}つのRobloxゲーム用スクリプトを、ローダーひとつに",
+    "others": "その他のプロジェクト"
+  },
+  "about": {
+    "title": "作っている人",
+    "bug": "バグを見つけた？",
+    "ticket": "チケットを作成",
+    "view": "GitHubで見る",
+    "more": "詳しく見る",
+    "license": "SilenceはMITライセンスの{link}です",
+    "openSource": "オープンソース",
+    "logo": "ロゴ制作：vyxonq"
+  },
+  "footer": {
+    "about": "オープンソースのRobloxスクリプト",
+    "risk": "スクリプトの使用はRobloxの利用規約違反です。アカウントが停止または削除される可能性があります",
+    "independent": "Robloxおよび対応ゲームの開発者とは一切関係ありません"
+  },
+  "games": {
+    "title": "ゲーム",
+    "page": "対応ゲーム",
+    "pageAbout": "{games}向けのオープンソーススクリプト。全部ひとつのローダーで使えます",
+    "about": "{game}のスクリプト。{summary}。オープンソースで、主な機能は{features}",
+    "intro": "Silenceが対応しているゲームです。ゲームを選ぶと、スクリプトでできることが見られます",
+    "script": "{game}のスクリプト",
+    "play": "Robloxでプレイ",
+    "features": "機能",
+    "code": "コードを見る",
+    "changelog": "更新履歴",
+    "version": "バージョン",
+    "all": "すべてのゲーム"
+  },
+  "executors": {
+    "title": "エグゼキューター",
+    "pageAbout": "{systems}でSilenceのスクリプトが動くRobloxエグゼキューター：{executors}",
+    "intro": "スクリプトを実行できるソフトを、デバイス別にまとめました",
+    "warning": "使用は自己責任で",
+    "risk": "どれも自分たちで使ったことはありますが、作っているのは他の人なので、安全は保証できません。多くはウイルス対策ソフトに検出されますし、使うとRobloxからBANされる可能性もあります。サブ垢でプレイし、ダウンロードは必ずここにあるリンク先のページから行ってください",
+    "open": "サイトを開く"
+  },
+  "library": {
+    "page": "プロジェクト一覧",
+    "pageAbout": "SilenceのオープンソースRobloxプロジェクト：{projects}",
+    "intro": "スクリプト以外に作っているもの。すべてオープンソースです",
+    "code": "GitHubで見る",
+    "all": "すべてのプロジェクト"
+  },
+  "missing": {
+    "title": "ページが見つかりません",
+    "text": "このページは存在しないか、移動されました",
+    "home": "トップページへ"
+  }
+}

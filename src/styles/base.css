@@ -1,0 +1,193 @@
+@font-face {
+  font-family: Inter;
+  src: url('/assets/inter-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Caveat;
+  src: url('/assets/caveat-latin.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Caveat;
+  src: url('/assets/caveat-latin-ext.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Caveat;
+  src: url('/assets/caveat-cyrillic.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+:root {
+  color-scheme: dark;
+  --ground: #000;
+  --glass: rgb(0 0 0 / 0.62);
+  --button: #2d2829;
+  --button-hover: #3d3738;
+  --panel: #181415;
+  --footer: #0a0708;
+  --ink: #fff;
+  --soft: #d6cfd0;
+  --dim: #cdc6c8;
+  --red: #e5242a;
+  --red-hover: #f33a40;
+  --mark: #ff7478;
+  --edge: rgb(255 255 255 / 0.11);
+  --shadow: rgb(0 0 0 / 0.75);
+  --scrollbar: #4a4546;
+  --code-text: #d4d7dc;
+  --code-function: #dcdcaa;
+  --code-global: #569cd6;
+  --code-method: #d2a8ff;
+  --code-string: #a5d6ff;
+  --code-bracket: #ffd700;
+  --code-bracket-inner: #da70d6;
+  --note-tip: #fff;
+  --sun: grid;
+  --moon: none;
+  --menu-window: #1c1c1e;
+  --menu-glass: #2a2a2d;
+  --menu-rim: linear-gradient(150deg, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.1) 45%, rgb(255 255 255 / 0.1) 55%, rgb(255 255 255 / 0.4));
+  --menu-label: #fff;
+  --menu-soft: #a0a0a7;
+  --handwriting: Caveat, 'Segoe Print', 'Bradley Hand', cursive;
+  --header-height: 68px;
+  --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077 21.8%, 1.099 24.3%, 1.099 27%, 1.017 38.6%, 0.991 47.1%, 0.999 65%, 1);
+  --settle: linear(0, 0.042, 0.136, 0.251, 0.368, 0.477, 0.574, 0.657, 0.727, 0.784, 0.831, 0.868, 0.897, 0.921, 0.939, 0.953, 0.964, 0.973, 0.979, 0.984, 0.988, 0.991, 0.993, 0.995, 0.996, 0.997, 1);
+  --bounce: linear(0, 0.036, 0.123, 0.236, 0.359, 0.478, 0.589, 0.685, 0.767, 0.834, 0.887, 0.928, 0.959, 0.981, 0.996, 1.006, 1.011, 1.014, 1.015, 1.015, 1.013, 1.012, 1.01, 1.008, 1.006, 1.005, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: #000;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: calc(var(--header-height) - 1px);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 6px;
+  background: var(--scrollbar) content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--dim);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar) transparent;
+  }
+}
+
+body {
+  color: var(--ink);
+  font: 400 18px/1.55 Inter, system-ui, sans-serif;
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url('../assets/background.webp') center / cover no-repeat;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+picture {
+  display: contents;
+}
+
+source {
+  display: none;
+}
+
+h2 {
+  font-size: clamp(38px, 4.6vw, 58px);
+  font-weight: 730;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(1200px, 100% - 48px);
+  margin-inline: auto;
+}
+
+.section {
+  padding: 96px 0;
+  border-top: 1px solid var(--edge);
+}
+
+.text-link {
+  font-weight: 600;
+  text-decoration: underline var(--mark) 2px;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 17px;
+  }
+
+  .wrap {
+    width: calc(100% - 36px);
+  }
+
+  .section {
+    padding: 72px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+
+/* Fills the window, so that the footer only shows up after scrolling. */
+main {
+  min-height: calc(100lvh - var(--header-height) - 1px);
+  overflow-x: clip;
+}

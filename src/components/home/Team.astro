@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import NameTag from '../NameTag.astro';
+import { getTexts } from '../../i18n';
+import { linkProps, links } from '../../lib/links';
+import { team } from '../../lib/team';
+
+interface Props {
+  language: string;
+}
+
+const { about } = getTexts(Astro.props.language);
+const [beforeLink, afterLink] = about.license.split('{link}');
+---
+
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="people">
+      <div>
+        <h2>{about.title}</h2>
+        <ul>
+          {
+            team.map(({ name, picture, href }) => (
+              <li>
+                <NameTag name={name} href={href}>
+                  <Image src={picture} alt="" width={128} height={128} />
+                </NameTag>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="bug">
+          <Icon name="bug" />
+          <span>{about.bug} <a class="text-link" {...linkProps(links.tickets)}>{about.ticket}</a></span>
+        </p>
+      </div>
+      <Button href={links.repository} icon="github">{about.view}</Button>
+    </div>
+    <div class="more">
+      <h3>{about.more}</h3>
+      <p>{beforeLink}<a class="text-link" {...linkProps(links.repository)}>{about.openSource}</a>{afterLink}</p>
+      <p>{about.logo}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .people {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  ul {
+    display: flex;
+    gap: 16px;
+    margin: 58px 0 26px;
+  }
+
+  li img {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--edge);
+  }
+
+  li:hover img,
+  li :global(.open) img {
+    box-shadow: 0 0 0 3px var(--red);
+  }
+
+  .bug {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--soft);
+  }
+
+  .bug :global(.icon) {
+    color: var(--mark);
+  }
+
+  .more {
+    display: grid;
+    gap: 10px;
+    margin-top: 52px;
+    padding-top: 34px;
+    border-top: 1px solid var(--edge);
+    color: var(--soft);
+  }
+
+  h3 {
+    margin-bottom: 4px;
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+
+  .people .text-link,
+  .more .text-link {
+    color: var(--ink);
+  }
+</style>

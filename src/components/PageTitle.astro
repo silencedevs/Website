@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  back?: { label: string; href: string };
+}
+
+const { title, back } = Astro.props;
+---
+
+<div class="title">
+  {back && <a class="back" href={back.href}><Icon name="back" />{back.label}</a>}
+  <h1>{title}</h1>
+  <p><slot /></p>
+</div>
+
+<style>
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-bottom: 6px;
+    color: var(--soft);
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .back:hover {
+    color: var(--ink);
+  }
+
+  h1 {
+    font-size: clamp(42px, 5.4vw, 72px);
+    font-weight: 750;
+    line-height: 1.02;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 30em;
+    margin-top: 20px;
+    color: var(--soft);
+    font-size: 21px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 640px) {
+    p {
+      font-size: 19px;
+    }
+  }
+</style>

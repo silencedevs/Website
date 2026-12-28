@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/logo.png';
+import Button from '../Button.astro';
+import GameList from '../GameList.astro';
+import Menu from '../Menu.astro';
+import { getTexts } from '../../i18n';
+import { links } from '../../lib/links';
+
+interface Props {
+  language: string;
+}
+
+const { language } = Astro.props;
+const texts = getTexts(language);
+---
+
+<div class="wrap hero">
+  <div class="intro">
+    <h1><Image src={logo} alt="" width={176} height={176} loading="eager" />Silence</h1>
+    <p>{texts.description}</p>
+    <div class="actions">
+      <Button href="#loader" icon="terminal" primary>{texts.getScript}</Button>
+      <Button href={links.discord} icon="discord">Discord</Button>
+    </div>
+    <GameList language={language} />
+  </div>
+  <div class="picture">
+    <Menu language={language} alt={texts.hero.picture} />
+  </div>
+</div>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    align-items: center;
+    gap: 56px;
+    padding: 92px 0 104px;
+  }
+
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: clamp(52px, 6.4vw, 88px);
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+
+  h1 img {
+    width: 0.98em;
+    height: 0.98em;
+    border-radius: 0.24em;
+  }
+
+  p {
+    max-width: 25em;
+    margin: 26px 0 34px;
+    color: var(--soft);
+    font-size: 21px;
+    line-height: 1.5;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 940px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 52px;
+      padding: 60px 0 76px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    p {
+      font-size: 19px;
+    }
+
+    .actions > :global(*) {
+      flex: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .intro > * {
+      animation: rise 0.9s var(--spring) backwards;
+    }
+
+    .intro > :nth-child(2) {
+      animation-delay: 0.05s;
+    }
+
+    .intro > :nth-child(3) {
+      animation-delay: 0.1s;
+    }
+
+    .intro > :nth-child(4) {
+      animation-delay: 0.15s;
+    }
+
+    .picture {
+      animation: open 1s var(--spring) 0.1s backwards;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+    }
+  }
+
+  @keyframes open {
+    from {
+      opacity: 0;
+      scale: 0.9;
+    }
+  }
+</style>

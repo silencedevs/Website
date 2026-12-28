@@ -1,0 +1,79 @@
+{
+  "name": "Kiswahili",
+  "locale": "sw_KE",
+  "title": "Silence Scripts · Script za Roblox, Open Source",
+  "description": "Tunatengeneza script za Roblox za open source. Loader inatambua game yako kisha inawasha script sahihi",
+  "skip": "Ruka hadi maudhui",
+  "menu": "Menyu kuu",
+  "language": "Lugha",
+  "theme": "Badili kati ya mwonekano mwangavu na mweusi",
+  "getScript": "Pata script",
+  "projects": "Miradi",
+  "team": "Timu",
+  "hero": {
+    "worksIn": "Inafanya kazi kwenye",
+    "picture": "Menyu ya Silence ikiwa wazi kwenye kichupo cha Mapendeleo"
+  },
+  "script": {
+    "loader": "Loader",
+    "picture": "Loader ya Silence ikisubiri key",
+    "open": "Ingia kwenye game yoyote tunayoisapoti",
+    "run": "Run hii kwenye executor yako",
+    "key": "Chukua key kwenye {link} yetu",
+    "copy": "Nakili",
+    "copied": "Imenakiliwa"
+  },
+  "work": {
+    "scripts": "Script za game {count} za Roblox, zote kwenye loader moja",
+    "others": "Miradi mingine"
+  },
+  "about": {
+    "title": "Nani yuko nyuma ya mradi",
+    "bug": "Umeona bug?",
+    "ticket": "Fungua tiketi",
+    "view": "Tazama kwenye GitHub",
+    "more": "Maelezo zaidi",
+    "license": "Silence ni mradi wa {link} chini ya leseni ya MIT",
+    "openSource": "open source",
+    "logo": "Logo imetengenezwa na vyxonq"
+  },
+  "footer": {
+    "about": "Script za Roblox za open source",
+    "risk": "Kutumia script kunavunja Masharti ya Matumizi ya Roblox na akaunti yako inaweza kupigwa ban au kufutwa",
+    "independent": "Hatuna uhusiano na Roblox wala watengenezaji wa game tunazosapoti"
+  },
+  "games": {
+    "title": "Game",
+    "page": "Game zetu",
+    "pageAbout": "Script za open source za {games}. Loader moja kwa zote",
+    "about": "Script ya {game}. {summary}. Ni open source, na ina {features}",
+    "intro": "Game ambazo Silence inasapoti. Chagua moja uone script inafanya nini",
+    "script": "Script ya {game}",
+    "play": "Cheza kwenye Roblox",
+    "features": "Vipengele",
+    "code": "Tazama code",
+    "changelog": "Orodha ya mabadiliko",
+    "version": "Toleo",
+    "all": "Game zote"
+  },
+  "executors": {
+    "title": "Executors",
+    "pageAbout": "Executor za Roblox zinazo-run script za Silence kwenye {systems}: {executors}",
+    "intro": "Programu zinazo-run script zetu, zimepangwa kulingana na kifaa",
+    "warning": "Tumia kwa hatari yako mwenyewe",
+    "risk": "Tumezitumia zote sisi wenyewe, lakini zinatengenezwa na watu wengine na hatuwezi kuahidi kwamba ni salama. Programu za antivirus huonya kwamba nyingi kati yake ni hatari, na Roblox inaweza kukupiga ban kwa kuzitumia. Cheza kwa akaunti ya pili na upakue tu kutoka kwenye kurasa tulizoweka link hapa",
+    "open": "Tembelea tovuti"
+  },
+  "library": {
+    "page": "Miradi yetu",
+    "pageAbout": "Miradi ya Roblox ya open source kutoka Silence: {projects}",
+    "intro": "Vitu tunavyotengeneza mbali na script zetu, vyote ni open source",
+    "code": "Tazama kwenye GitHub",
+    "all": "Miradi yote"
+  },
+  "missing": {
+    "title": "Ukurasa haujapatikana",
+    "text": "Ukurasa huu haupo, au umehamishwa",
+    "home": "Nenda ukurasa wa mwanzo"
+  }
+}

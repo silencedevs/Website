@@ -1,0 +1,163 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+import { linkProps } from '../lib/links';
+
+interface Props {
+  label: string;
+  links: { label: string; href: string; icon: IconName; isSocial?: boolean }[];
+}
+
+const { label, links } = Astro.props;
+---
+
+<details class="menu" name="header">
+  <summary aria-label={label}><span class="lines"></span></summary>
+  <nav aria-label={label}>
+    <ul class="wrap">
+      {
+        links.map(({ label, href, icon, isSocial }) => (
+          <li class:list={{ social: isSocial }}>
+            <a {...linkProps(href)}><Icon name={icon} />{label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</details>
+
+<style>
+  .menu {
+    display: none;
+  }
+
+  summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    color: var(--ink);
+    list-style: none;
+    cursor: pointer;
+    transition: scale 0.35s var(--bounce);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:active {
+    scale: 1.14;
+  }
+
+  .lines {
+    display: grid;
+    width: 20px;
+  }
+
+  .lines::before,
+  .lines::after {
+    content: '';
+    grid-area: 1 / 1;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: translate 0.35s var(--settle), rotate 0.35s var(--settle);
+  }
+
+  .lines::before {
+    translate: 0 -4px;
+  }
+
+  .lines::after {
+    translate: 0 4px;
+  }
+
+  [open] .lines::before {
+    translate: 0;
+    rotate: 45deg;
+  }
+
+  [open] .lines::after {
+    translate: 0;
+    rotate: -45deg;
+  }
+
+  /* Hangs right below the header, so that the header itself seems to grow. */
+  nav {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% + 1px);
+    max-height: calc(100svh - var(--header-height));
+    border-bottom: 1px solid var(--edge);
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    clip-path: inset(0 0 100%);
+    transition: clip-path 0.3s var(--settle);
+  }
+
+  [open] nav {
+    clip-path: inset(0);
+  }
+
+  .menu::details-content {
+    transition: content-visibility 0.3s allow-discrete;
+  }
+
+  ul {
+    padding-block: 8px;
+  }
+
+  li + li {
+    border-top: 1px solid var(--edge);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 60px;
+    font-size: 19px;
+    font-weight: 600;
+    transition: scale 0.35s var(--bounce);
+    transform-origin: left;
+  }
+
+  a:dir(rtl) {
+    transform-origin: right;
+  }
+
+  a:active {
+    scale: 1.03;
+  }
+
+  .social {
+    display: none;
+  }
+
+  @media (max-width: 1070px) {
+    .menu {
+      display: block;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .social {
+      display: block;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [open] nav {
+      animation: unfold 0.5s var(--settle);
+    }
+  }
+
+  @keyframes unfold {
+    from {
+      clip-path: inset(0 0 100%);
+    }
+  }
+</style>

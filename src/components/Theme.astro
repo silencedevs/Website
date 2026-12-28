@@ -1,0 +1,47 @@
+---
+import light from '../styles/light.css?inline';
+
+---
+
+<meta name="theme-color" content="#000000" />
+<style is:inline data-theme="light" media="(prefers-color-scheme: light)" set:html={light}></style>
+
+<script is:inline>
+  {
+    // Everything that differs between light and dark has a data-theme. Without a choice, the device decides.
+    const apply = (choice) => {
+      document.querySelectorAll('[data-theme]').forEach((element) => {
+        const { theme } = element.dataset;
+        const chosen = theme === choice ? 'all' : 'not all';
+        element.setAttribute('media', choice ? chosen : `(prefers-color-scheme: ${theme})`);
+      });
+    };
+
+    const load = () => {
+      try {
+        return localStorage.getItem('theme');
+      } catch {
+        return null;
+      }
+    };
+
+    const save = (choice) => {
+      try {
+        if (choice) localStorage.setItem('theme', choice);
+        else localStorage.removeItem('theme');
+      } catch {}
+    };
+
+    apply(load());
+    document.addEventListener('DOMContentLoaded', () => apply(load()));
+
+    document.addEventListener('click', ({ target }) => {
+      if (!target.closest('[data-switch-theme]')) return;
+      const isLight = matchMedia(document.querySelector('[data-theme="light"]').media).matches;
+      const next = isLight ? 'dark' : 'light';
+      const choice = matchMedia(`(prefers-color-scheme: ${next})`).matches ? null : next;
+      save(choice);
+      apply(choice);
+    });
+  }
+</script>

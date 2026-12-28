@@ -1,0 +1,11 @@
+/* The page always stays dark. Only the pictures of the menu and the loader turn light, with everything that lies on them. */
+html:root {
+  --note-tip: #0b0909;
+  --menu-window: #f2f2f7;
+  --menu-glass: #f8f8fa;
+  --menu-rim: linear-gradient(#fff, #fff);
+  --menu-label: #000;
+  --menu-soft: #85858b;
+  --sun: none;
+  --moon: grid;
+}

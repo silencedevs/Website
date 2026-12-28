@@ -1,0 +1,129 @@
+---
+import { Image } from 'astro:assets';
+import elerium from '../../assets/projects/eleriumv2.png';
+import Screenshot from '../Screenshot.astro';
+import { getTexts } from '../../i18n';
+import { games } from '../../lib/games';
+import { pagePath } from '../../lib/links';
+import otherProjects from '../../../data/projects.json';
+
+interface Props {
+  language: string;
+}
+
+const { language } = Astro.props;
+const { projects, work } = getTexts(language);
+---
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <h2>{projects}</h2>
+    <div class="cards">
+      <a class="card" href={pagePath(language, 'games/')}>
+        <div class="picture covers">
+          {games.slice(0, 4).map((game) => <img src={game.cover} alt={game.name} width="768" height="432" loading="lazy" />)}
+        </div>
+        <div class="text">
+          <h3>Silence Scripts</h3>
+          <p>{work.scripts.replace('{count}', String(games.length))}</p>
+        </div>
+      </a>
+      <a class="card" href={pagePath(language, 'projects/')}>
+        <div class="picture windows">
+          <Image src={elerium} alt="" widths={[400, 717]} sizes="370px" />
+          <Screenshot name="window" language={language} alt="" widths={[640, 960]} sizes="(max-width: 640px) 72vw, 420px" />
+        </div>
+        <div class="text">
+          <h3>{work.others}</h3>
+          <p>{otherProjects.map((project) => project.name).join(', ')}</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 44px;
+  }
+
+  .card {
+    overflow: hidden;
+    border-radius: 32px;
+    background: var(--panel);
+    box-shadow: inset 0 0 0 1px var(--edge);
+    transition: scale 0.6s var(--spring);
+  }
+
+  .card:hover {
+    scale: 1.012;
+  }
+
+  .picture {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+
+  .covers img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+
+  .covers {
+    display: grid;
+    grid-template: 1fr 1fr / 1fr 1fr;
+    gap: 3px;
+  }
+
+  .windows {
+    position: relative;
+    background: var(--button);
+  }
+
+  .windows :global(img) {
+    position: absolute;
+    height: auto;
+    filter: drop-shadow(0 12px 22px var(--shadow));
+  }
+
+  .windows :global(img:first-child) {
+    top: 6%;
+    right: 5%;
+    width: 60%;
+  }
+
+  .windows :global(picture img) {
+    bottom: 6%;
+    left: 5%;
+    width: 72%;
+  }
+
+  .text {
+    padding: 28px 32px 34px;
+  }
+
+  h3 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+
+  p {
+    margin-top: 10px;
+    color: var(--soft);
+  }
+
+  @media (max-width: 640px) {
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
