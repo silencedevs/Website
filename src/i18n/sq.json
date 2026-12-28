@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executor-ët",
-    "pageAbout": "Executor-ë Roblox për {systems} që ekzekutojnë skriptet e Silence: {executors}",
+    "pageAbout": "Executor-ët që ekipi ynë i ka testuar tashmë: {executors}",
     "intro": "Programet që ekzekutojnë skriptet tona, të ndara sipas pajisjes",
     "warning": "Përdori nën përgjegjësinë tënde",
     "risk": "I kemi përdorur vetë të gjithë këta, por i bëjnë të tjerë dhe nuk mund të premtojmë se janë të sigurt. Programet antivirus i shënojnë shumë prej tyre si kërcënim dhe Roblox mund të të japë ban nëse i përdor. Luaj me një llogari të dytë dhe shkarko vetëm nga faqet që kanë link këtu",

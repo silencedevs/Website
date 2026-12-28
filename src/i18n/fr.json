@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executors",
-    "pageAbout": "Les executors Roblox qui font tourner les scripts Silence sur {systems} : {executors}",
+    "pageAbout": "Les executors que notre équipe a déjà testés : {executors}",
     "intro": "Les programmes qui exécutent nos scripts, classés par appareil",
     "warning": "À utiliser à tes risques et périls",
     "risk": "On les a tous utilisés nous-mêmes, mais ce sont d’autres personnes qui les créent et on ne peut pas garantir qu’ils sont sûrs. Beaucoup sont signalés par les antivirus, et Roblox peut te bannir si tu en utilises un. Joue sur un compte secondaire et télécharge-les uniquement depuis les pages indiquées ici",

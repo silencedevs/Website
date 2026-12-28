@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executorid",
-    "pageAbout": "Robloxi executorid, millega Silence'i skriptid töötavad, süsteemidele {systems}: {executors}",
+    "pageAbout": "Executorid, mida meie tiim on juba testinud: {executors}",
     "intro": "Programmid, millega meie skriptid töötavad, seadme järgi järjestatud",
     "warning": "Kasuta omal vastutusel",
     "risk": "Oleme neid kõiki ise kasutanud, aga neid teevad teised ja me ei saa lubada, et need on turvalised. Viirusetõrjed märgivad paljud neist ohtlikuks ja Roblox võib sind nende kasutamise eest bännida. Mängi teise kontoga ja laadi alla ainult siin lingitud lehtedelt",

@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executory",
-    "pageAbout": "Executory pro Roblox, které spouští skripty Silence na {systems}: {executors}",
+    "pageAbout": "Executory, které už náš tým otestoval: {executors}",
     "intro": "Programy, které spouští naše skripty, rozdělené podle zařízení",
     "warning": "Použití na vlastní riziko",
     "risk": "Všechny jsme sami používali, ale dělají je jiní lidé a nemůžeme slíbit, že jsou bezpečné. Antiviry hodně z nich označují jako hrozbu a Roblox tě za jejich používání může zabanovat. Hraj na druhém účtu a stahuj jen ze stránek, na které tu odkazujeme",

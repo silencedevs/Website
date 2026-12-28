@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executori",
-    "pageAbout": "Roblox executori za {systems} koji pokreću Silence skripte: {executors}",
+    "pageAbout": "Executori koje je naš tim već testirao: {executors}",
     "intro": "Programi koji pokreću naše skripte, razvrstani po uređaju",
     "warning": "Koristi na vlastitu odgovornost",
     "risk": "Sve smo ih sami koristili, ali rade ih drugi i ne možemo jamčiti da su sigurni. Antivirusni programi mnoge od njih označavaju kao prijetnju, a Roblox ti može dati ban ako ih koristiš. Igraj na drugom računu i preuzimaj samo sa stranica čije su poveznice ovdje",

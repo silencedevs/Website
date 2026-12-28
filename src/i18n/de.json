@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executors",
-    "pageAbout": "Roblox-Executors, mit denen Silence-Scripts auf {systems} laufen: {executors}",
+    "pageAbout": "Executors, die unser Team schon getestet hat: {executors}",
     "intro": "Die Programme, mit denen unsere Scripts laufen, nach Gerät sortiert",
     "warning": "Nutzung auf eigene Gefahr",
     "risk": "Wir haben sie alle selbst benutzt, aber sie stammen von anderen und wir können nicht versprechen, dass sie sicher sind. Antivirenprogramme schlagen bei vielen davon an und Roblox kann dich bannen, wenn du einen benutzt. Spiel auf einem Zweitaccount und lade sie nur von den hier verlinkten Seiten herunter",

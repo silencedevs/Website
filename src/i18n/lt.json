@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executoriai",
-    "pageAbout": "Roblox executoriai, kuriuose veikia Silence skriptai, sistemoms {systems}: {executors}",
+    "pageAbout": "Executoriai, kuriuos mūsų komanda jau išbandė: {executors}",
     "intro": "Programos, kuriose veikia mūsų skriptai, suskirstytos pagal įrenginį",
     "warning": "Naudok savo rizika",
     "risk": "Visus juos patys esame naudoję, bet juos kuria kiti, todėl negalime pažadėti, kad jie saugūs. Daugelį jų antivirusinės programos pažymi kaip pavojingus, o Roblox už jų naudojimą gali tave užblokuoti. Žaisk su antra paskyra ir siųskis tik iš čia nurodytų puslapių",

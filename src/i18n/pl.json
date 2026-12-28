@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executory",
-    "pageAbout": "Executory do Robloxa, które odpalają skrypty Silence na {systems}: {executors}",
+    "pageAbout": "Executory, które nasz zespół już przetestował: {executors}",
     "intro": "Programy, które odpalają nasze skrypty, podzielone według urządzeń",
     "warning": "Używasz na własne ryzyko",
     "risk": "Sami używaliśmy ich wszystkich, ale tworzą je inni i nie możemy obiecać, że są bezpieczne. Antywirusy flagują wiele z nich, a Roblox może cię zbanować za ich używanie. Graj na drugim koncie i pobieraj tylko ze stron podlinkowanych tutaj",

@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executori",
-    "pageAbout": "Roblox executori, kuros darbojas Silence skripti, sistēmām {systems}: {executors}",
+    "pageAbout": "Executori, kurus mūsu komanda jau ir pārbaudījusi: {executors}",
     "intro": "Programmas, kurās darbojas mūsu skripti, sakārtotas pēc ierīces",
     "warning": "Lieto uz savu atbildību",
     "risk": "Mēs paši tos visus esam lietojuši, bet tos veido citi, un mēs nevaram apsolīt, ka tie ir droši. Antivīrusu programmas daudzus no tiem atzīmē kā bīstamus, un Roblox tevi par to lietošanu var nobanot. Spēlē ar otru kontu un lejupielādē tikai no šeit norādītajām lapām",

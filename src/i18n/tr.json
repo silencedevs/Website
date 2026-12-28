@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executor'lar",
-    "pageAbout": "Silence scriptlerini {systems} sistemlerinde çalıştıran Roblox executor'ları: {executors}",
+    "pageAbout": "Ekibimizin daha önce test ettiği executor'lar: {executors}",
     "intro": "Scriptlerimizi çalıştıran programlar, cihaza göre sıralı",
     "warning": "Kullanım riski sana ait",
     "risk": "Bunların hepsini kendimiz kullandık ama onları başkaları yapıyor ve güvenli olduklarının garantisini veremeyiz. Antivirüs programları birçoğunu tehlikeli olarak işaretliyor ve Roblox bunları kullandığın için seni banlayabilir. İkinci bir hesapta oyna ve yalnızca burada bağlantısı verilen sayfalardan indir",

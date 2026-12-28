@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executorit",
-    "pageAbout": "Roblox-executorit, joilla Silencen scriptit toimivat, järjestelmille {systems}: {executors}",
+    "pageAbout": "Executorit, joita tiimimme on jo testannut: {executors}",
     "intro": "Ohjelmat, joilla scriptimme toimivat, laitteen mukaan lajiteltuina",
     "warning": "Käytä omalla vastuullasi",
     "risk": "Olemme itse käyttäneet näitä kaikkia, mutta niitä tekevät muut emmekä voi luvata, että ne ovat turvallisia. Virustorjuntaohjelmat liputtavat monet niistä, ja Roblox voi bannata sinut niiden käytöstä. Pelaa toisella tilillä ja lataa vain täällä linkitetyiltä sivuilta",

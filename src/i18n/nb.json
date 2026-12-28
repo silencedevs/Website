@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executorer",
-    "pageAbout": "Roblox-executorer som kjører Silence-script på {systems}: {executors}",
+    "pageAbout": "Executorer teamet vårt har testet: {executors}",
     "intro": "Programmene som kjører scriptene våre, sortert etter enhet",
     "warning": "Bruk på eget ansvar",
     "risk": "Vi har brukt alle disse selv, men det er andre som lager dem, og vi kan ikke love at de er trygge. Antivirusprogrammer flagger mange av dem, og Roblox kan banne deg for å bruke en. Spill på en ekstra konto, og last bare ned fra sidene vi lenker til her",

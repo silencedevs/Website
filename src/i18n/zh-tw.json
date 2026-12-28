@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "執行器",
-    "pageAbout": "可在 {systems} 上執行 Silence 腳本的 Roblox 執行器：{executors}",
+    "pageAbout": "我們團隊測試過的執行器：{executors}",
     "intro": "能跑我們腳本的程式，依裝置分類",
     "warning": "使用風險自負",
     "risk": "這些我們全都親自用過，但它們是別人做的，我們無法保證安全。很多會被防毒軟體判定為病毒，使用執行器也可能被 Roblox 停權。請用小帳玩，而且只從這裡連結的頁面下載",

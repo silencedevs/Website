@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executors",
-    "pageAbout": "Executor za Roblox zinazo-run script za Silence kwenye {systems}: {executors}",
+    "pageAbout": "Executor ambazo timu yetu imeshazijaribu: {executors}",
     "intro": "Programu zinazo-run script zetu, zimepangwa kulingana na kifaa",
     "warning": "Tumia kwa hatari yako mwenyewe",
     "risk": "Tumezitumia zote sisi wenyewe, lakini zinatengenezwa na watu wengine na hatuwezi kuahidi kwamba ni salama. Programu za antivirus huonya kwamba nyingi kati yake ni hatari, na Roblox inaweza kukupiga ban kwa kuzitumia. Cheza kwa akaunti ya pili na upakue tu kutoka kwenye kurasa tulizoweka link hapa",

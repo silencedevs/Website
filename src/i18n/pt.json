@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executores",
-    "pageAbout": "Executores de Roblox que rodam os scripts do Silence em {systems}: {executors}",
+    "pageAbout": "Executores que nosso time já testou: {executors}",
     "intro": "Os programas que rodam nossos scripts, separados por dispositivo",
     "warning": "Use por sua conta e risco",
     "risk": "Nós mesmos já usamos todos eles, mas são feitos por outras pessoas e não podemos garantir que sejam seguros. Muitos são acusados por antivírus, e o Roblox pode banir você por usar um deles. Jogue em uma conta secundária e baixe somente pelas páginas linkadas aqui",

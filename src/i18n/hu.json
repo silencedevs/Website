@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executorok",
-    "pageAbout": "Roblox executorok {systems} rendszerre, amelyek futtatják a Silence scripteket: {executors}",
+    "pageAbout": "Executorok, amelyeket a csapatunk már tesztelt: {executors}",
     "intro": "A programok, amelyek futtatják a scriptjeinket, eszköz szerint csoportosítva",
     "warning": "Csak saját felelősségre",
     "risk": "Mindegyiket használtuk mi is, de mások készítik őket, és nem tudjuk megígérni, hogy biztonságosak. A vírusirtók sokat veszélyesnek jelölnek közülük, és a Roblox kitilthat, ha használod valamelyiket. Játssz egy második fiókon, és csak az itt linkelt oldalakról tölts le",

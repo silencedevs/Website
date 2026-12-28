@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executor",
-    "pageAbout": "Các executor Roblox chạy được script Silence trên {systems}: {executors}",
+    "pageAbout": "Các executor mà đội ngũ của chúng tôi đã thử: {executors}",
     "intro": "Các chương trình chạy được script của tụi mình, chia theo thiết bị",
     "warning": "Tự chịu rủi ro khi sử dụng",
     "risk": "Tụi mình đã tự dùng hết các executor này, nhưng chúng do người khác làm nên tụi mình không thể hứa là an toàn. Nhiều cái bị phần mềm diệt virus cảnh báo, và bạn có thể bị Roblox ban vì dùng chúng. Hãy chơi bằng acc phụ và chỉ tải từ các trang được dẫn link ở đây",

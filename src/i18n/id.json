@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executor",
-    "pageAbout": "Executor Roblox yang bisa menjalankan script Silence di {systems}: {executors}",
+    "pageAbout": "Executor yang sudah pernah dites tim kami: {executors}",
     "intro": "Program untuk menjalankan script kami, diurutkan per perangkat",
     "warning": "Risiko ditanggung sendiri",
     "risk": "Kami sendiri sudah pernah memakai semuanya, tapi pembuatnya orang lain, jadi kami tidak bisa menjamin keamanannya. Banyak yang ditandai berbahaya oleh antivirus, dan kamu bisa diban Roblox karena memakainya. Mainlah pakai akun kedua dan download hanya dari halaman yang ditautkan di sini",

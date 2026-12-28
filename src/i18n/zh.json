@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "执行器",
-    "pageAbout": "可在 {systems} 上运行 Silence 脚本的 Roblox 执行器：{executors}",
+    "pageAbout": "我们团队测试过的执行器：{executors}",
     "intro": "能运行我们脚本的程序，按设备分类",
     "warning": "使用风险自负",
     "risk": "这些我们都亲自用过，但它们是别人做的，我们无法保证安全。很多会被杀毒软件报毒，使用执行器还可能被 Roblox 封号。请用小号玩，并且只从这里链接的页面下载",

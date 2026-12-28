@@ -22,7 +22,7 @@ const names = [...new Set(systems.flatMap(({ executors }) => executors.map(({ na
 const page = {
   path: 'executors/',
   title: texts.title,
-  description: texts.pageAbout.replace('{systems}', systems.map(({ name }) => name).join(', ')).replace('{executors}', names.join(', ')),
+  description: texts.pageAbout.replace('{executors}', names.join(', ')),
   picture: preview('executors', texts.title),
   schema: [breadcrumbs(Astro.site!, language, { name: texts.title, path: pageAddress(language, 'executors/') })],
 };

@@ -69,7 +69,7 @@
   },
   "executors": {
     "title": "Executors",
-    "pageAbout": "{systems} වල Silence scripts run කරන Roblox executors: {executors}",
+    "pageAbout": "අපේ team එක කලින් test කරලා තියෙන executors: {executors}",
     "intro": "අපේ scripts run කරන programs, උපාංගය අනුව",
     "warning": "ඔයාගේම අවදානමින් පාවිච්චි කරන්න",
     "risk": "අපි මේවා ඔක්කොම පාවිච්චි කරලා තියෙනවා, ඒත් මේවා හදන්නේ වෙන අය නිසා මේවා ආරක්ෂිතයි කියලා අපිට පොරොන්දු වෙන්න බැහැ. Antivirus programs මේවායින් ගොඩක් අනතුරුදායකයි කියලා පෙන්වනවා, මේවා පාවිච්චි කළොත් Roblox ඔයාව ban කරන්නත් පුළුවන්. වෙනම account එකකින් play කරන්න, මෙතන link කරලා තියෙන පිටු වලින් විතරක් download කරන්න",
