@@ -112,38 +112,40 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/*
- * The picture belongs to the page and only sticks to the window. Safari on iPhones does not draw fixed elements
- * below its bar, which left a black area there that jumped whenever the bar changed its size.
- */
 .backdrop {
-  --below: 0px;
   position: absolute;
   inset: 0;
   z-index: -1;
-  overflow: clip;
   pointer-events: none;
 }
 
-/* Longer than the page, so that the picture does not move at the end of it. */
-.backdrop > div {
-  position: absolute;
-  inset: 0 0 calc(-2 * var(--below));
-}
-
-.backdrop > div::before {
+.backdrop::before {
   content: '';
   position: sticky;
   top: 0;
   display: block;
-  height: calc(100vh + var(--below));
-  height: calc(100lvh + var(--below));
+  height: 100vh;
   background: url('../assets/background.webp') center / cover no-repeat;
 }
 
+/*
+ * Safari on iPhones paints a black box behind its bar as soon as something sticks to the bottom of the window.
+ * On phones the picture scrolls with the page instead. It is mirrored below itself, so it repeats without an edge.
+ */
 @media (hover: none) {
   .backdrop {
-    --below: 160px;
+    background: url('../assets/background-tall.webp') top center / auto 200vh repeat-y;
+    background-size: auto 200lvh;
+  }
+
+  .backdrop::before {
+    content: none;
+  }
+}
+
+@media (hover: none) and (min-aspect-ratio: 1920 / 1080) {
+  .backdrop {
+    background-size: 100% auto;
   }
 }
 

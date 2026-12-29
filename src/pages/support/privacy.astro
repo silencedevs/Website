@@ -8,6 +8,12 @@ import { operator } from '../../lib/operator';
   <h2>Messages in the chat</h2>
   <p>The bot looks at messages on our server to find questions about our scripts. It does not save them. If a message looks like such a question, the bot sends it, together with up to six messages from just before it, to an AI from Groq that writes the answer. Your username is not sent along, but anything you write in a message is</p>
 
+  <h2>Turning it off</h2>
+  <p>With the command /privacy on our server you can turn off two things at any time. If you turn off your messages, the bot ignores what you write in the chat and never sends it to the AI, not even as context for somebody else's question. In tickets a staff member answers you directly, and an application goes to our team without the check by the AI. If you turn off your online status, the bot throws it away. For this it saves your Discord ID and what you turned off until you turn it on again</p>
+
+  <h2>Language</h2>
+  <p>When you use a button, a menu or a command of the bot, Discord tells it which language your Discord is set to. The bot uses this to reply in German or English and only saves it for tickets. In the chat it recognizes the language from your message</p>
+
   <h2>Tickets</h2>
   <p>For a ticket, the bot saves your Discord ID, the category, your language, when it was opened and closed, and who took care of it. This is deleted 30 days after the ticket is closed. The latest messages of the ticket are sent to the AI until a staff member takes over</p>
   <p>When a ticket is closed, the whole conversation is saved with the usernames in a Discord channel that only our team can see. It stays there until we no longer need it or you ask us to delete it</p>
@@ -19,7 +25,7 @@ import { operator } from '../../lib/operator';
   <p>An application you don't send is deleted within three days, or right away when you cancel it. After a decision the bot deletes your answers from its database and only keeps the result, the time and who decided for 90 days, so that everybody can only apply once every 7 days. The message in the team channel stays there until we no longer need it or you ask us to delete it</p>
 
   <h2>Limits and online status</h2>
-  <p>To stop spam, the bot remembers for up to one day how often you asked something. It also gets the member list and online status from Discord, but only uses them to find staff who are online. Both are only kept in memory and never saved</p>
+  <p>To stop spam, the bot remembers for up to one day how often you asked something. It also gets the member list and online status from Discord, but only uses them to find staff who are online. Both are only kept in memory and never saved. You can turn off the use of your online status with /privacy</p>
 
   <h2>Why we may do this</h2>
   <p>We want to answer questions quickly and keep spam away. That is our legitimate interest (Art. 6(1)(f) GDPR). We use applications to decide whether you can join our team, which you ask us to do by applying (Art. 6(1)(b) GDPR)</p>

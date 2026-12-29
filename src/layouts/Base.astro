@@ -87,7 +87,7 @@ const schema = JSON.stringify([
     <slot name="head" />
   </head>
   <body>
-    <div class="backdrop" aria-hidden="true"><div></div></div>
+    <div class="backdrop" aria-hidden="true"></div>
     <a class="skip" href="#main">{texts.skip}</a>
     {!page?.hidden && <LanguageHint language={language} page={page?.path} />}
     <Header single={page?.single} language={language} page={page && (page.hidden ? '' : page.path)} hasLoader={hasLoader} />
