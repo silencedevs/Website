@@ -219,7 +219,8 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
     inset: 0;
     border-radius: calc(33 * var(--u));
     background: var(--menu-window);
-    box-shadow: 0 34px 90px var(--shadow);
+    /* Has to end before the window is cut off. */
+    box-shadow: 0 calc(14 * var(--u)) calc(50 * var(--u)) rgb(0 0 0 / 0.4);
   }
 
   menu-window :global(.page) {

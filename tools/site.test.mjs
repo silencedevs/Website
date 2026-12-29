@@ -19,6 +19,9 @@ test('official Roblox promotional decorations do not introduce emoji into titles
 const plain = (html) => html.replace(/<[^>]+>/g, '').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&');
 const languages = (await readdir(new URL('../src/i18n', import.meta.url))).filter((name) => name.endsWith('.json')).map((name) => name.slice(0, -5));
 
+// support/privacy and support/terms
+const SINGLE_PAGES = 2;
+
 for (const url of ['https://silencedevs.github.io/Website/', 'https://silencedevs.github.io/', 'https://silence.example/']) {
   test(`all generated links, images, previews and sitemap resolve for ${url}`, async () => {
     const output = await mkdtemp(join(tmpdir(), 'silence-test-'));
@@ -27,7 +30,7 @@ for (const url of ['https://silencedevs.github.io/Website/', 'https://silencedev
       const files = [];
       const walk = async (directory) => { for (const entry of await readdir(directory, { withFileTypes: true })) { const path = join(directory, entry.name); if (entry.isDirectory()) await walk(path); else if (path.endsWith('.html')) files.push(path); } };
       await walk(out);
-      assert.equal(files.length, 2 + languages.length * (games.length + projects.length + 4) + languages.length + games.length + projects.length + 4);
+      assert.equal(files.length, SINGLE_PAGES + 2 + languages.length * (games.length + projects.length + 4) + languages.length + games.length + projects.length + 4);
       const home = await readFile(resolve(out, 'index.html'), 'utf8');
       assert.match(home, /<title>Silence Scripts · /);
       const homeKeywords = home.match(/<meta name="keywords" content="([^"]+)"/)[1].split(', ');

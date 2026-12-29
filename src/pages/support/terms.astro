@@ -1,0 +1,21 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { linkProps, links, path } from '../../lib/links';
+---
+
+<Legal title="Terms" description="The rules for using the Silence support bot. If you use it, you agree to them">
+  <h2>What the bot does</h2>
+  <p>It answers questions about our scripts on our Discord server and opens tickets. Many answers are written by an AI. They can be wrong, so ask for a staff member in your ticket if something seems off</p>
+
+  <h2>Not allowed</h2>
+  <p>Do not spam the bot, open tickets for no reason, get around its limits or try to make it write insults or anything illegal. If you do, we can close your tickets and block you</p>
+
+  <h2>No guarantees</h2>
+  <p>The bot is free. We cannot promise that it is always online or that it can solve every problem, and we can change it or turn it off at any time</p>
+
+  <h2>Liability</h2>
+  <p>We are liable without limit if we cause damage on purpose or through gross negligence, if somebody is injured, and wherever the law does not allow a limit. If we break one of our essential duties through simple negligence, we are only liable for the typical damage that could be expected. Otherwise we are not liable</p>
+
+  <h2>Everything else</h2>
+  <p>The bot does not belong to Discord or Roblox, and their rules still apply to you. If these terms change, you find the new version here. What happens with your data is on the <a class="text-link" href={path('support/privacy/')}>privacy page</a>, and for questions you can <a class="text-link" {...linkProps(links.tickets)}>create a ticket</a></p>
+</Legal>

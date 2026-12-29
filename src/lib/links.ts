@@ -7,6 +7,8 @@ export const links = {
   repository: site.repository,
   organization: site.repository.replace(/\/[^/]+$/, ''),
   tickets: site.tickets,
+  email: site.email,
+  silencium: site.silencium,
 };
 
 export const loadstring = site.loader;

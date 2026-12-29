@@ -1,0 +1,57 @@
+---
+import PageTitle from '../components/PageTitle.astro';
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Base language="en" page={{ path: 'support/', title: `Support Bot ${title}`, description, hidden: true, single: true }}>
+  <div class="wrap page">
+    <PageTitle title={title}>{description}</PageTitle>
+    <div class="text"><slot /></div>
+    <p class="date">Last updated: December 29, 2026</p>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: 72px 96px;
+  }
+
+  .text {
+    display: grid;
+    gap: 14px;
+    max-width: 42em;
+    margin-top: 20px;
+    color: var(--soft);
+  }
+
+  .text :global(h2) {
+    margin-top: 26px;
+    color: var(--ink);
+    font-size: 26px;
+    letter-spacing: -0.03em;
+  }
+
+  .text :global(address) {
+    font-style: normal;
+    white-space: pre-line;
+  }
+
+  .date {
+    margin-top: 44px;
+    color: var(--dim);
+    font-size: 15px;
+  }
+
+  @media (max-width: 640px) {
+    .page {
+      padding-block: 48px 72px;
+    }
+  }
+</style>

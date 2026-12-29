@@ -1,0 +1,35 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { linkProps, links } from '../../lib/links';
+import { operator } from '../../lib/operator';
+---
+
+<Legal title="Privacy" description="What the Silence support bot does with your data on our Discord server">
+  <h2>Messages in the chat</h2>
+  <p>The bot looks at messages on our server to find questions about our scripts. It does not save them. If a message looks like such a question, the bot sends it, together with up to six messages from just before it, to an AI from Groq that writes the answer. Your username is not sent along, but anything you write in a message is</p>
+
+  <h2>Tickets</h2>
+  <p>For a ticket, the bot saves your Discord ID, the category, your language, when it was opened and closed, and who took care of it. This is deleted 30 days after the ticket is closed. The latest messages of the ticket are sent to the AI until a staff member takes over</p>
+  <p>When a ticket is closed, the whole conversation is saved with the usernames in a Discord channel that only our team can see. It stays there until we no longer need it or you ask us to delete it</p>
+  <p>Please never write passwords or other private things in a ticket</p>
+
+  <h2>Applications</h2>
+  <p>If you apply for our team, the bot saves your Discord ID, your answers and the time. When you send the application, it appears with your username and the dates you joined Discord and our server in a channel that only our team can see</p>
+  <p>Before that, the AI from Groq checks once whether it is written in full sentences and serious English. It gets your answers, but not your username. If you clearly made no effort, the application is cancelled automatically and the bot deletes your answers right away. If you think that was a mistake, create a ticket and a person will look at it</p>
+  <p>An application you don't send is deleted within three days, or right away when you cancel it. After a decision the bot deletes your answers from its database and only keeps the result, the time and who decided for 90 days, so that everybody can only apply once every 7 days. The message in the team channel stays there until we no longer need it or you ask us to delete it</p>
+
+  <h2>Limits and online status</h2>
+  <p>To stop spam, the bot remembers for up to one day how often you asked something. It also gets the member list and online status from Discord, but only uses them to find staff who are online. Both are only kept in memory and never saved</p>
+
+  <h2>Why we may do this</h2>
+  <p>We want to answer questions quickly and keep spam away. That is our legitimate interest (Art. 6(1)(f) GDPR). We use applications to decide whether you can join our team, which you ask us to do by applying (Art. 6(1)(b) GDPR)</p>
+
+  <h2>Who else gets data</h2>
+  <p>Groq answers the questions and does not train its AI with them. It normally does not keep them, but can store them for up to 30 days to fix errors or investigate abuse. The bot itself runs on a server from Contabo. Discord and Groq also process data in the USA, and their own rules apply: <a class="text-link" {...linkProps('https://discord.com/privacy')}>Discord</a> and <a class="text-link" {...linkProps('https://console.groq.com/docs/your-data')}>Groq</a>. We never sell your data</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask us what we saved about you, get a copy, have it corrected or deleted, limit its use or object to it. <a class="text-link" {...linkProps(links.tickets)}>Create a ticket</a> on Discord or write an email for that. You can also complain to a data protection authority</p>
+
+  <h2>Who is responsible</h2>
+  {operator && <address>{operator.name}{'\n'}{operator.address}{'\n'}<a class="text-link" href={`mailto:${operator.email}`}>{operator.email}</a></address>}
+</Legal>

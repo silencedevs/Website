@@ -24,6 +24,8 @@ interface Props {
     picture?: { path: string; width: number; height: number; alt: string };
     schema?: object[];
     hidden?: boolean;
+    /** The page exists only once, without a folder for its language. */
+    single?: boolean;
   };
   /** Whether the page has its own "Get the script" section. */
   hasLoader?: boolean;
@@ -85,9 +87,10 @@ const schema = JSON.stringify([
     <slot name="head" />
   </head>
   <body>
+    <div class="backdrop" aria-hidden="true"><div></div></div>
     <a class="skip" href="#main">{texts.skip}</a>
     {!page?.hidden && <LanguageHint language={language} page={page?.path} />}
-    <Header language={language} page={page && (page.hidden ? '' : page.path)} hasLoader={hasLoader} />
+    <Header single={page?.single} language={language} page={page && (page.hidden ? '' : page.path)} hasLoader={hasLoader} />
     <main id="main"><slot /></main>
     <Footer language={language} />
   </body>

@@ -13,9 +13,10 @@ interface Props {
   /** The address of the page without its language. The start page has none. */
   page?: string;
   hasLoader: boolean;
+  single?: boolean;
 }
 
-const { language, page, hasLoader } = Astro.props;
+const { language, page, hasLoader, single } = Astro.props;
 const isHome = page === undefined;
 const home = homePath(language);
 const texts = getTexts(language);
@@ -40,7 +41,7 @@ const social: typeof sections = [
     </nav>
     <div class="buttons">
       <ThemeSwitch label={texts.theme} />
-      {languages.length > 1 && <LanguageMenu language={language} page={page} />}
+      {!single && languages.length > 1 && <LanguageMenu language={language} page={page} />}
       <div class="social">
         {social.map(({ label, href, icon }) => <Button href={href} icon={icon} compact>{label}</Button>)}
       </div>
@@ -71,13 +72,19 @@ const social: typeof sections = [
     top: 0;
     z-index: 10;
     border-bottom: 1px solid var(--edge);
+    transition: border-color 0.3s;
   }
 
-  /* A layer of its own, so that the language menu can blur the page as well. */
+  /* The bar and the open menu are one surface. */
+  header:has(:global(.menu[open])) {
+    border-color: transparent;
+  }
+
+  /* A layer of its own, so that the language menu can blur the page as well. Also lies below the line at the bottom. */
   header::before {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: 0 0 -1px;
     z-index: -1;
     background: var(--glass);
     backdrop-filter: blur(20px);

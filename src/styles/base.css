@@ -73,7 +73,8 @@
 }
 
 html {
-  background: #000;
+  /* Shows up when somebody pulls the page past its end, so it continues the footer. */
+  background: var(--footer);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -104,21 +105,46 @@ html {
 }
 
 body {
+  position: relative;
   color: var(--ink);
   font: 400 18px/1.55 Inter, system-ui, sans-serif;
   letter-spacing: -0.006em;
   -webkit-font-smoothing: antialiased;
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0 0 auto;
-  /* The height of the window without Safari's bars, so that the picture stays still while they slide in and out. */
-  height: 100vh;
-  height: 100lvh;
+/*
+ * The picture belongs to the page and only sticks to the window. Safari on iPhones does not draw fixed elements
+ * below its bar, which left a black area there that jumped whenever the bar changed its size.
+ */
+.backdrop {
+  --below: 0px;
+  position: absolute;
+  inset: 0;
   z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* Longer than the page, so that the picture does not move at the end of it. */
+.backdrop > div {
+  position: absolute;
+  inset: 0 0 calc(-2 * var(--below));
+}
+
+.backdrop > div::before {
+  content: '';
+  position: sticky;
+  top: 0;
+  display: block;
+  height: calc(100vh + var(--below));
+  height: calc(100lvh + var(--below));
   background: url('../assets/background.webp') center / cover no-repeat;
+}
+
+@media (hover: none) {
+  .backdrop {
+    --below: 160px;
+  }
 }
 
 a {
