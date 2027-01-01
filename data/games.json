@@ -3,7 +3,7 @@
     "gameId": 3623096087,
     "status": "available",
     "top": true,
-    "version": "5.0.0",
+    "version": "5.2.1",
     "summary": "Train, rebirth and fight bosses on autopilot, even while you are away",
     "features": [
       "Fast Rebirth",
@@ -14,8 +14,47 @@
     "benchmark": 1
   },
   {
-    "gameId": 75992362647444,
+    "gameId": 86473586185495,
     "status": "available",
+    "top": true,
+    "version": "1.0.0",
+    "summary": "Chops trees, hatches eggs and trains for you, just by walking like a real player",
+    "features": [
+      "Full Auto",
+      "Auto Chop",
+      "Auto Train"
+    ],
+    "source": "Scripts/ChopATree/ChopATree.luau"
+  },
+  {
+    "gameId": 127888232241302,
+    "status": "available",
+    "top": true,
+    "version": "1.0.0",
+    "summary": "Clears story and raids, summons heroes and builds your strongest team on its own",
+    "features": [
+      "Full Auto",
+      "Auto Story",
+      "Auto Raid"
+    ],
+    "source": "Scripts/AnimePixelLegends/AnimePixelLegends.luau"
+  },
+  {
+    "gameId": 134649509355224,
+    "status": "available",
+    "top": true,
+    "version": "1.0.0",
+    "summary": "Hunts animals, trains your range and upgrades your farm on its own",
+    "features": [
+      "Full Auto",
+      "Auto Hunt",
+      "Auto Train"
+    ],
+    "source": "Scripts/SnipeForAnimals/SnipeForAnimals.luau"
+  },
+  {
+    "gameId": 75992362647444,
+    "status": "outdated",
     "top": true,
     "version": "1.0.0",
     "summary": "Clicks, rebirths, hatches and crafts pets for you",
@@ -30,27 +69,69 @@
     "gameId": 107778070777162,
     "status": "available",
     "top": true,
-    "version": "1.0.0",
-    "summary": "Collects and hatches eggs, looks after your pets and shows you where the rare ones are",
+    "version": "3.0.0",
+    "summary": "Steals the best eggs, hatches them and trains for you, just by walking like a real player",
     "features": [
-      "Auto Collect",
-      "Auto Hatch",
-      "ESP"
+      "Full Auto",
+      "Auto Steal",
+      "Auto Train"
     ],
-    "source": "Scripts/StealAnEgg/Main.luau"
+    "source": "Scripts/StealAnEgg/StealAnEgg.luau"
   },
   {
     "gameId": 72858262610964,
     "status": "available",
     "top": true,
-    "version": "1.0.0",
-    "summary": "Taps, hatches, crafts and enchants for you, minigames included",
+    "version": "2.0.0",
+    "summary": "Taps, rebirths, hatches and unlocks every island for you, minigames included",
     "features": [
+      "Full Auto",
       "Auto Hatch",
-      "Auto Craft",
-      "Auto Enchant"
+      "Auto Unlock Islands"
     ],
-    "source": "Scripts/TapSimulatorReborn/Main.luau",
+    "source": "Scripts/TapSimulatorReborn/TapSimulatorReborn.luau",
     "displayName": "Tap Simulator Reborn"
+  },
+  {
+    "gameId": 133151378618377,
+    "status": "available",
+    "top": true,
+    "version": "1.0.0",
+    "summary": "Steals packs from the guards, opens them and trains for you, just by walking like a real player",
+    "features": [
+      "Full Auto",
+      "Auto Steal",
+      "Auto Open"
+    ],
+    "source": "Scripts/StealAnAnimePack/StealAnAnimePack.luau",
+    "displayName": "Steal an Anime Pack"
+  },
+  {
+    "gameId": 128516664027669,
+    "status": "available",
+    "top": true,
+    "version": "1.0.0",
+    "summary": "Lifts, throws eggs into space and collects the best pets on its own",
+    "features": [
+      "Full Auto",
+      "Auto Throw",
+      "Auto Lift"
+    ],
+    "source": "Scripts/ThrowAnEgg/ThrowAnEgg.luau",
+    "displayName": "Throw An Egg Into Space"
+  },
+  {
+    "gameId": 110001648522881,
+    "status": "available",
+    "top": true,
+    "version": "1.0.0",
+    "summary": "Throws spears, hatches animals and unlocks new worlds on its own",
+    "features": [
+      "Full Auto",
+      "Auto Throw",
+      "Auto Train"
+    ],
+    "source": "Scripts/SpearAndHatch/SpearAndHatch.luau",
+    "displayName": "Spear and Hatch"
   }
 ]

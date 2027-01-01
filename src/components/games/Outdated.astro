@@ -1,0 +1,39 @@
+---
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+
+// Wide signs need about twice the room of latin letters.
+const width = [...label].reduce((sum, sign) => sum + (/[\u3000-\u9fff\uac00-\ud7af]/.test(sign) ? 1.05 : 0.72), 0);
+---
+
+<div class="outdated"><strong style={`--width: ${width.toFixed(2)}`}>{label}</strong></div>
+
+<style>
+  .outdated {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    container-type: inline-size;
+    background: rgb(0 0 0 / 0.58);
+    pointer-events: none;
+  }
+
+  strong {
+    color: #ff2b32;
+    font-size: min(17cqi, 84cqi / var(--width));
+    font-weight: 900;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+    rotate: -8deg;
+  }
+
+  /* The fonts of most devices have no Georgian capitals. */
+  strong:lang(ka) {
+    text-transform: none;
+  }
+</style>

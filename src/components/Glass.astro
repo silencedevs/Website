@@ -1,0 +1,207 @@
+---
+// The glass of the menu. It grows while it is pressed and can be pulled, with the numbers of SilenceUI.
+// Needs --u, the size of one point of the menu, on an element around it.
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  as?: 'a' | 'button' | 'div' | 'label' | 'span';
+  red?: boolean;
+  /** Does not react to being pressed. */
+  still?: boolean;
+  type?: 'button' | 'submit';
+}
+
+const { as: Tag = 'button', red = false, still = false, class: className, ...rest } = Astro.props;
+const attributes = { ...(Tag === 'button' && { type: 'button' }), ...(Tag === 'a' && { draggable: 'false' }), ...rest } as Record<string, unknown>;
+---
+
+<Tag class:list={['glass', { red }, className]} data-glass={still ? undefined : true} {...attributes}>
+  <span class="lens"><i></i></span>
+  <span class="inside"><slot /></span>
+</Tag>
+
+<script>
+  import { Spring, follow } from '../lib/spring';
+
+  const PRESS = { growth: 16, most: 0.36, reach: 280, shift: 0.24, stretch: 0.165, sideways: 1.6 };
+  const pulled = (distance: number) => Math.sign(distance) * (1 - Math.exp(-Math.abs(distance)));
+
+  function elastic(glass: HTMLElement) {
+    const light = glass.querySelector<HTMLElement>('.lens i')!;
+    let [width, height, unit, slim, sideways, growth, sideX, sideY] = [1, 1, 1, 1, 1, 0, 1, 1];
+    let held = false;
+
+    const measure = () => {
+      [width, height] = [glass.offsetWidth, glass.offsetHeight];
+      unit = parseFloat(getComputedStyle(light).width) || 1;
+      const long = Math.max(width, height);
+      slim = (Math.min(width, height) / long) ** 0.4;
+      sideways = Math.min((PRESS.sideways * height) / width, 1);
+      growth = Math.min((PRESS.growth * unit) / long, PRESS.most);
+    };
+
+    const draw = () => {
+      const [x, y] = [pullX.value * sideways, pullY.value];
+      const zoom = 1 + growth * press.value;
+      const stretch = Math.exp(PRESS.stretch * Math.sqrt(slim) * (x * sideX - y * sideY));
+      glass.classList.toggle('moving', held || press.moving || pullX.moving || pullY.moving);
+      glass.style.setProperty('--move', `${PRESS.shift * slim * x * width}px ${PRESS.shift * slim * y * height}px`);
+      glass.style.setProperty('--zoom', String(zoom));
+      glass.style.setProperty('--wide', String(stretch));
+      glass.style.setProperty('--high', String(1 / stretch));
+      glass.style.setProperty('--shape', `${zoom * stretch} ${zoom / stretch}`);
+    };
+
+    const press = new Spring(0, 0.2, 0.7, draw, 0.004);
+    const pullX = new Spring(0, 0.12, 1, draw, 0.004);
+    const pullY = new Spring(0, 0.12, 1, draw, 0.004);
+    const glow = new Spring(0, 0.18, 1, () => glass.style.setProperty('--glow', String(Math.min(Math.max(glow.value, 0), 1))));
+
+    const aim = ({ clientX, clientY }: PointerEvent) => {
+      const box = glass.getBoundingClientRect();
+      const [x, y] = [clientX - box.left - box.width / 2, clientY - box.top - box.height / 2];
+      const outside = Math.hypot(Math.max(Math.abs(x) - box.width / 2, 0), Math.max(Math.abs(y) - box.height / 2, 0));
+      const lean = Math.min(Math.hypot(x, y) / (box.height / 2), 1);
+      glass.style.setProperty('--away', String(Math.min(outside / (150 * unit), 1)));
+      glass.style.setProperty('--lean', String(lean));
+      glass.style.setProperty('--angle', `${(Math.atan2(y, x) * 180) / Math.PI + 90}deg`);
+    };
+
+    // Otherwise the browser would pull selected text out of a field.
+    glass.addEventListener('dragstart', (event) => event.preventDefault());
+    glass.addEventListener('pointerdown', (event) => {
+      if (held || event.button || event.ctrlKey) return;
+      held = true;
+      measure();
+      aim(event);
+      press.to(1, 0.2, 0.7);
+      glow.to(1, 0.18);
+      const turn = () => { [sideX, sideY] = [pullX.value < 0 ? -1 : 1, pullY.value < 0 ? -1 : 1]; };
+      follow(event, (x, y, moved) => {
+        pullX.to(pulled(x / (PRESS.reach * unit)), 0.12, 1);
+        pullY.to(pulled(y / (PRESS.reach * unit)), 0.12, 1);
+        turn();
+        aim(moved);
+      }, () => {
+        held = false;
+        // Kept from here on, so springing back past the middle also makes it a little thinner.
+        turn();
+        [press, pullX, pullY].forEach((spring) => spring.to(0, 0.38, 0.375));
+        glow.to(0, 0.45);
+      });
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-glass]').forEach(elastic);
+</script>
+
+<style>
+  .glass {
+    position: absolute;
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--ui-label);
+    font: inherit;
+    cursor: pointer;
+    user-select: none;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .moving {
+    z-index: 45;
+  }
+
+  .lens {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--ui-glass);
+    box-shadow: 0 calc(7 * var(--u)) calc(24 * var(--u)) rgb(0 0 0 / 0.1);
+    translate: var(--move, 0);
+    scale: var(--shape, 1);
+  }
+
+  /* The light edge lies inside, the dark one outside. */
+  .lens::before,
+  .lens::after {
+    --line: max(0.75px, calc(0.7 * var(--u)));
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: var(--line);
+    background: var(--ui-edge);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  .lens::after {
+    inset: calc(var(--line) * -1);
+    background: var(--ui-edge-outside);
+  }
+
+  /* Its width is one point, which the script reads. */
+  i {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: var(--u);
+    height: 0;
+  }
+
+  /* Gets as wide as the glass without stretching its text, so that everything keeps its distance to the edge. */
+  .inside {
+    position: absolute;
+    inset: calc((1 - var(--high, 1)) * 50%) calc((1 - var(--wide, 1)) * 50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(9 * var(--u));
+    border-radius: inherit;
+    translate: var(--move, 0);
+    scale: var(--zoom, 1);
+  }
+
+  .inside::before {
+    --strength: calc(var(--ui-light) - var(--ui-light-fade) * var(--away, 0));
+    --difference: calc(var(--ui-light-lean) * var(--lean, 0));
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: linear-gradient(var(--angle, 0deg), rgb(255 255 255 / calc(var(--strength) - var(--difference))), rgb(255 255 255 / calc(var(--strength) + var(--difference))));
+    opacity: var(--glow, 0);
+    pointer-events: none;
+  }
+
+  .inside :global(svg) {
+    position: relative;
+    scale: var(--wide, 1) var(--high, 1);
+  }
+
+  /* Coloured glass does not turn white, its own colour gets stronger. */
+  .red {
+    color: #fff;
+  }
+
+  .red .lens {
+    background: var(--red);
+    filter: brightness(calc(1 + 0.65 * (1 - 0.55 * var(--away, 0)) * var(--glow, 0)));
+  }
+
+  .red .lens::before {
+    background: linear-gradient(rgb(245 168 170 / 0.5), rgb(245 168 170 / 0.2) 30% 70%, rgb(245 168 170 / 0.5));
+  }
+
+  .red .lens::after {
+    background: linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.35) 30% 70%, rgb(0 0 0 / 0.2));
+  }
+
+  .red .inside::before {
+    content: none;
+  }
+</style>

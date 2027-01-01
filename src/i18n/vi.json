@@ -16,11 +16,10 @@
   "team": "Đội ngũ",
   "hero": {
     "worksIn": "Game hỗ trợ",
-    "picture": "Menu Silence đang mở ở tab Tùy chỉnh"
+    "picture": "Menu Silence"
   },
   "script": {
     "loader": "Loader",
-    "picture": "Loader Silence đang chờ nhập key",
     "open": "Vào một trong các game được hỗ trợ",
     "run": "Chạy đoạn này trong executor của bạn",
     "key": "Lấy key trên {link} của tụi mình",
@@ -65,7 +64,11 @@
     "code": "Xem mã nguồn",
     "changelog": "Lịch sử cập nhật",
     "version": "Phiên bản",
-    "all": "Tất cả game"
+    "outdated": "Lỗi thời",
+    "all": "Tất cả game",
+    "search": "Tìm kiếm",
+    "none": "Không tìm thấy game",
+    "request": "Yêu cầu game"
   },
   "executors": {
     "title": "Executor",
@@ -85,11 +88,23 @@
     "pageAbout": "Các dự án Roblox mã nguồn mở của Silence: {projects}",
     "intro": "Những thứ tụi mình làm ngoài script, tất cả đều mã nguồn mở",
     "code": "Xem trên GitHub",
-    "all": "Tất cả dự án"
+    "all": "Tất cả dự án",
+    "none": "Không tìm thấy dự án nào"
   },
   "missing": {
     "title": "Không tìm thấy trang",
     "text": "Trang này không tồn tại hoặc đã được chuyển đi",
     "home": "Về trang chủ"
+  },
+  "questions": {
+    "title": "Câu hỏi thường gặp",
+    "what": "Script {game} của Silence làm được gì?",
+    "whatAnswer": "{summary}. Các tính năng chính gồm {features}.",
+    "free": "Script {game} có miễn phí không?",
+    "freeAnswer": "Có, bạn không phải trả đồng nào. Script là mã nguồn mở nên ai cũng có thể xem code trên GitHub.",
+    "key": "Script {game} có cần key không?",
+    "keyAnswer": "Có. Bạn lấy key miễn phí trên {link} của tụi mình.",
+    "phone": "Có dùng được trên điện thoại không?",
+    "phoneAnswer": "Được. Menu hiển thị vừa cả trên màn hình nhỏ. Bạn cần một executor chạy được trên thiết bị của mình, xem các lựa chọn ở trang {executors}."
   }
 }

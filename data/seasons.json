@@ -1,0 +1,17 @@
+[
+  { "logo": "new-year", "from": "12-31", "to": "12-31" },
+  { "logo": "new-year", "from": "01-01", "to": "01-02" },
+  { "logo": "valentines-day", "from": "02-14", "to": "02-14" },
+  { "logo": "lunar-new-year", "from": "2027-02-06", "to": "2027-02-07" },
+  { "logo": "ramadan", "from": "2027-02-08", "to": "2027-03-10" },
+  { "logo": "st-patricks-day", "from": "03-17", "to": "03-17" },
+  { "logo": "easter", "from": "2027-03-26", "to": "2027-03-29" },
+  { "logo": "april-fools", "from": "04-01", "to": "04-01" },
+  { "logo": "birthday", "from": "05-28", "to": "05-28" },
+  { "logo": "pride", "from": "06-01", "to": "06-30" },
+  { "logo": "independence-day", "from": "07-04", "to": "07-04" },
+  { "logo": "diwali", "from": "2027-10-29", "to": "2027-10-29" },
+  { "logo": "halloween", "from": "10-01", "to": "10-31" },
+  { "logo": "thanksgiving", "from": "2027-11-25", "to": "2027-11-25" },
+  { "logo": "christmas", "from": "12-01", "to": "12-30" }
+]

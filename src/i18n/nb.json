@@ -16,11 +16,10 @@
   "team": "Teamet",
   "hero": {
     "worksIn": "Funker med",
-    "picture": "Silence-menyen åpen på fanen Innstillinger"
+    "picture": "Silence-menyen"
   },
   "script": {
     "loader": "Loaderen",
-    "picture": "Silence-loaderen som venter på en nøkkel",
     "open": "Bli med i et av spillene vi støtter",
     "run": "Kjør dette i executoren din",
     "key": "Hent nøkkelen på vår {link}",
@@ -65,7 +64,11 @@
     "code": "Se koden",
     "changelog": "Endringslogg",
     "version": "Versjon",
-    "all": "Alle spill"
+    "outdated": "Utdatert",
+    "all": "Alle spill",
+    "search": "Søk",
+    "none": "Fant ingen spill",
+    "request": "Ønsk deg et spill"
   },
   "executors": {
     "title": "Executorer",
@@ -85,11 +88,23 @@
     "pageAbout": "Roblox-prosjekter med åpen kildekode fra Silence: {projects}",
     "intro": "Det vi lager ved siden av scriptene våre, alt med åpen kildekode",
     "code": "Se på GitHub",
-    "all": "Alle prosjekter"
+    "all": "Alle prosjekter",
+    "none": "Ingen prosjekter funnet"
   },
   "missing": {
     "title": "Fant ikke siden",
     "text": "Denne siden finnes ikke, eller så er den flyttet",
     "home": "Gå til forsiden"
+  },
+  "questions": {
+    "title": "Spørsmål",
+    "what": "Hva kan Silence-scriptet til {game} gjøre?",
+    "whatAnswer": "{summary}. De viktigste funksjonene er {features}.",
+    "free": "Er {game}-scriptet gratis?",
+    "freeAnswer": "Ja, det koster ingenting. Det har åpen kildekode, så alle kan lese koden på GitHub.",
+    "key": "Trenger man en nøkkel til {game}-scriptet?",
+    "keyAnswer": "Ja. Du får nøkkelen gratis på vår {link}.",
+    "phone": "Fungerer scriptet på mobil?",
+    "phoneAnswer": "Ja. Menyen passer også på små skjermer. Du trenger en executor til enheten din, og du finner et utvalg under {executors}."
   }
 }

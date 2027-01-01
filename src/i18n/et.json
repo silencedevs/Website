@@ -16,11 +16,10 @@
   "team": "Tiim",
   "hero": {
     "worksIn": "Töötab mängudes",
-    "picture": "Silence'i menüü, avatud on vahekaart Seaded"
+    "picture": "Silence'i menüü"
   },
   "script": {
     "loader": "Loader",
-    "picture": "Silence'i loader ootab võtit",
     "open": "Liitu mõne toetatud mänguga",
     "run": "Käivita see oma executoris",
     "key": "Võtme saad meie {link}ist",
@@ -65,7 +64,11 @@
     "code": "Vaata koodi",
     "changelog": "Muudatused",
     "version": "Versioon",
-    "all": "Kõik mängud"
+    "outdated": "Aegunud",
+    "all": "Kõik mängud",
+    "search": "Otsi",
+    "none": "Mängu ei leitud",
+    "request": "Soovi mängu"
   },
   "executors": {
     "title": "Executorid",
@@ -85,11 +88,23 @@
     "pageAbout": "Silence'i avatud lähtekoodiga Robloxi projektid: {projects}",
     "intro": "Mida me peale skriptide veel teeme, kõik avatud lähtekoodiga",
     "code": "Vaata GitHubis",
-    "all": "Kõik projektid"
+    "all": "Kõik projektid",
+    "none": "Projekti ei leitud"
   },
   "missing": {
     "title": "Lehte ei leitud",
     "text": "Seda lehte pole olemas või see on mujale kolinud",
     "home": "Mine avalehele"
+  },
+  "questions": {
+    "title": "Küsimused",
+    "what": "Mida Silence'i {game} skript teeb?",
+    "whatAnswer": "{summary}. Kõige tähtsamad funktsioonid: {features}.",
+    "free": "Kas {game} skript on tasuta?",
+    "freeAnswer": "Jah, see ei maksa midagi. See on avatud lähtekoodiga, nii et igaüks saab koodi GitHubis lugeda.",
+    "key": "Kas {game} skripti jaoks on võtit vaja?",
+    "keyAnswer": "Jah. Võtme saad tasuta meie {link}ist.",
+    "phone": "Kas skript töötab telefonis?",
+    "phoneAnswer": "Jah. Menüü mahub ka väikesele ekraanile. Sul on vaja oma seadmele sobivat executorit, valiku leiad siit: {executors}."
   }
 }

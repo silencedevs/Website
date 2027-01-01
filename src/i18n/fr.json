@@ -16,11 +16,10 @@
   "team": "Équipe",
   "hero": {
     "worksIn": "Compatible avec",
-    "picture": "Le menu Silence, ouvert sur l’onglet Préférences"
+    "picture": "Le menu Silence"
   },
   "script": {
     "loader": "Le loader",
-    "picture": "Le loader Silence qui attend une clé",
     "open": "Rejoins un des jeux compatibles",
     "run": "Exécute ça dans ton executor",
     "key": "Récupère la clé sur notre {link}",
@@ -65,7 +64,11 @@
     "code": "Voir le code",
     "changelog": "Journal des modifications",
     "version": "Version",
-    "all": "Tous les jeux"
+    "outdated": "Obsolète",
+    "all": "Tous les jeux",
+    "search": "Rechercher",
+    "none": "Aucun jeu trouvé",
+    "request": "Demander un jeu"
   },
   "executors": {
     "title": "Executors",
@@ -85,11 +88,23 @@
     "pageAbout": "Les projets Roblox open source de Silence : {projects}",
     "intro": "Ce qu’on crée en plus de nos scripts, le tout en open source",
     "code": "Voir sur GitHub",
-    "all": "Tous les projets"
+    "all": "Tous les projets",
+    "none": "Aucun projet trouvé"
   },
   "missing": {
     "title": "Page introuvable",
     "text": "Cette page n’existe pas ou a été déplacée",
     "home": "Retour à l’accueil"
+  },
+  "questions": {
+    "title": "Questions",
+    "what": "Que peut faire le script Silence pour {game} ?",
+    "whatAnswer": "{summary}. Les fonctionnalités les plus importantes sont : {features}.",
+    "free": "Le script {game} est-il gratuit ?",
+    "freeAnswer": "Oui, il ne coûte rien. Il est open source, donc tout le monde peut lire le code sur GitHub.",
+    "key": "Faut-il une clé pour le script {game} ?",
+    "keyAnswer": "Oui. Tu obtiens la clé gratuitement sur notre {link}.",
+    "phone": "Est-ce que ça marche sur téléphone ?",
+    "phoneAnswer": "Oui. Le menu s'adapte aussi aux petits écrans. Il te faut un executor pour ton appareil, et la page {executors} en présente une sélection."
   }
 }

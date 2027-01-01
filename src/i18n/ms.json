@@ -16,11 +16,10 @@
   "team": "Pasukan",
   "hero": {
     "worksIn": "Boleh guna di",
-    "picture": "Menu Silence dibuka pada tab Keutamaan"
+    "picture": "Menu Silence"
   },
   "script": {
     "loader": "Loader",
-    "picture": "Loader Silence sedang menunggu kunci",
     "open": "Masuk ke salah satu game yang disokong",
     "run": "Jalankan kod ini dalam executor anda",
     "key": "Dapatkan kunci di {link} kami",
@@ -65,7 +64,11 @@
     "code": "Lihat kod",
     "changelog": "Log perubahan",
     "version": "Versi",
-    "all": "Semua game"
+    "outdated": "Lapuk",
+    "all": "Semua game",
+    "search": "Cari",
+    "none": "Game tidak dijumpai",
+    "request": "Minta game"
   },
   "executors": {
     "title": "Executor",
@@ -85,11 +88,23 @@
     "pageAbout": "Projek Roblox open source oleh Silence: {projects}",
     "intro": "Projek lain yang kami bina selain skrip, semuanya open source",
     "code": "Lihat di GitHub",
-    "all": "Semua projek"
+    "all": "Semua projek",
+    "none": "Tiada projek dijumpai"
   },
   "missing": {
     "title": "Halaman tidak dijumpai",
     "text": "Halaman ini tidak wujud, atau sudah dipindahkan",
     "home": "Pergi ke halaman utama"
+  },
+  "questions": {
+    "title": "Soalan lazim",
+    "what": "Apa yang skrip Silence untuk {game} boleh buat?",
+    "whatAnswer": "{summary}. Ciri-ciri utamanya ialah {features}.",
+    "free": "Adakah skrip {game} percuma?",
+    "freeAnswer": "Ya, percuma sepenuhnya. Skrip ini open source, jadi sesiapa sahaja boleh lihat kodnya di GitHub.",
+    "key": "Adakah skrip {game} perlukan key?",
+    "keyAnswer": "Ya. Anda boleh dapatkan key secara percuma di {link} kami.",
+    "phone": "Boleh guna di telefon?",
+    "phoneAnswer": "Boleh. Menunya juga muat pada skrin kecil. Anda perlukan executor yang sesuai untuk peranti anda, dan pilihannya ada di halaman {executors}."
   }
 }

@@ -5,7 +5,6 @@ import { build as buildPages } from 'astro';
 import { validateProjects } from './projects.mjs';
 import { validateGames } from './games.mjs';
 import { writeNotices } from './notices.mjs';
-import { visitorLanguage } from '../src/lib/visitor-language.mjs';
 const robotsBanner = (await readFile(new URL('../data/robots-banner.txt', import.meta.url), 'utf8')).trimEnd().split(/\r?\n/).map((line) => `# ${line}`.trimEnd()).join('\n');
 
 export function deploymentUrl(input) {
@@ -15,21 +14,22 @@ export function deploymentUrl(input) {
   return url;
 }
 
-// Addresses without a language lead to the one of the visitor. Each has a copy of the English page, so that previews of a
-// link still find everything. A language on its own leads to its start page.
-async function addShortAddresses(out, base, languages, pages) {
-  const language = `(${visitorLanguage})(${JSON.stringify(languages)}, 'en')`;
-  const short = [
-    { from: '', page: 'home/', code: 'en', language },
-    ...pages.map((page) => ({ from: page, page, code: 'en', language })),
-    ...languages.map((code) => ({ from: `${code}/`, page: 'home/', code, language: JSON.stringify(code) })),
+// Addresses that only lead to another one: English used to have a folder too, and a language on its own leads to its start
+// page. Each has a copy of that page, so that previews of a link still find everything.
+async function addRedirects(out, base, languages, pages) {
+  const address = (page) => (page === 'home/' ? '' : page);
+  const moved = [
+    { from: 'home/', to: '' },
+    { from: 'en/', to: '' },
+    ...pages.map((page) => ({ from: `en/${page}`, to: address(page) })),
+    ...languages.filter((code) => code !== 'en').map((code) => ({ from: `${code}/`, to: `${code}/home/` })),
   ];
-  for (const { from, page, code, language } of short) {
-    const address = `${code}/${page}`;
-    const redirect = `<script>location.replace(${JSON.stringify(base)} + ${language} + ${JSON.stringify(`/${page}`)} + location.search + location.hash)</script><noscript><meta http-equiv="refresh" content="0; url=${base}${address}"></noscript>`;
-    const html = await readFile(resolve(out, address, 'index.html'), 'utf8');
+  for (const { from, to } of moved) {
+    const target = JSON.stringify(base + to);
+    const redirect = `<meta http-equiv="refresh" content="0; url=${base}${to}"><script>location.replace(${target} + location.search + location.hash)</script>`;
+    const html = await readFile(resolve(out, to, 'index.html'), 'utf8');
     await mkdir(resolve(out, from), { recursive: true });
-    await writeFile(resolve(out, from, 'index.html'), html.replace('<title>', () => `${redirect}<title>`));
+    await writeFile(resolve(out, from, 'index.html'), html.replace(/<script>\{\s*const language = [\s\S]*?<\/script>\s*<title>/, '<title>').replace('<title>', () => `${redirect}<title>`));
   }
 }
 
@@ -57,8 +57,8 @@ export async function build({ output = 'dist', siteUrl = process.env.SITE_URL } 
     ...projects.map((project) => `projects/${project.slug}/`),
     'executors/',
   ];
-  const paths = languages.flatMap((code) => pages.map((page) => `${code}/${page}`));
-  await addShortAddresses(out, base, languages, pages);
+  const paths = languages.flatMap((code) => pages.map((page) => (code !== 'en' ? `${code}/${page}` : page === 'home/' ? '' : page)));
+  await addRedirects(out, base, languages, pages);
   const entries = paths.map((path) => `<url><loc>${new URL(path, site.url).href}</loc></url>`).join('');
   await writeFile(resolve(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries}</urlset>\n`);
   await writeFile(resolve(out, 'robots.txt'), `${robotsBanner}\n\nUser-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);

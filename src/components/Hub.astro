@@ -1,0 +1,489 @@
+---
+// The script hub of the loader, built from our list of games, so new games are in it without new pictures.
+// Like in Menu.astro, all lengths are points of the real window.
+import Glass from './Glass.astro';
+import Icon from './Icon.astro';
+import Outdated from './games/Outdated.astro';
+import { getTexts } from '../i18n';
+import { getInterface } from '../lib/interface';
+import { games } from '../lib/games';
+import { linkProps, links, pagePath } from '../lib/links';
+
+interface Props {
+  language: string;
+}
+
+const { language } = Astro.props;
+const { games: texts } = getTexts(language);
+const words = getInterface(language);
+const list = [...games].sort((a, b) => Number(a.isOutdated) - Number(b.isOutdated));
+const [playing] = list;
+---
+
+<script-hub>
+  <div class="side playing">
+    <div class="stage">
+      <img {...playing.picture} sizes="(max-width: 940px) 92vw, 653px" alt="" draggable="false" loading="lazy" />
+      <div class="game">
+        <img src={playing.icon} alt="" draggable="false" loading="lazy" />
+        <div><b>{playing.name}</b><span>{words.supported}</span></div>
+      </div>
+      <Glass red class="view" data-page="games" tabindex="-1"><Icon name="projects" /><span>{words.view}</span></Glass>
+    </div>
+  </div>
+  <div class="side shelf">
+    <div class="list" tabindex="-1">
+      {list.map((game) => (
+        <a class="tile" href={pagePath(language, game.page)} tabindex="-1" draggable="false">
+          <span class="cover">
+            <img {...game.picture} sizes="(max-width: 940px) 30vw, 210px" alt="" draggable="false" loading="lazy" />
+            {game.isOutdated && <Outdated label={texts.outdated} />}
+            <span class="play"><i><Icon name="play" /></i></span>
+          </span>
+          <span class="caption"><img src={game.icon} alt="" draggable="false" loading="lazy" /><b>{game.name}</b></span>
+        </a>
+      ))}
+    </div>
+    <div class="nothing" hidden>
+      <b>{texts.none}</b>
+      <Glass red as="a" class="request" tabindex="-1" {...linkProps(links.discord)}><Icon name="discord" /><span>{texts.request}</span></Glass>
+    </div>
+  </div>
+  <Glass still as="div" class="tabs">
+    <span class="marker"></span>
+    <button type="button" data-page="playing" tabindex="-1">{words.playing}</button>
+    <button type="button" data-page="games" tabindex="-1">{words.games}</button>
+  </Glass>
+  <Glass as="label" class="search">
+    <Icon name="search" />
+    <input type="text" placeholder={words.search} tabindex="-1" autocomplete="off" autocapitalize="off" spellcheck="false" />
+    <button class="clear" type="button" tabindex="-1"><Icon name="close" /></button>
+  </Glass>
+  <Glass as="a" class="link github" tabindex="-1" {...linkProps(links.repository)}><Icon name="github" /></Glass>
+  <Glass as="a" class="link discord" tabindex="-1" {...linkProps(links.discord)}><Icon name="discord" /></Glass>
+  <Glass class="link mode" tabindex="-1" data-switch-theme><span class="sun"><Icon name="sun" /></span><span class="moon"><Icon name="moon" /></span></Glass>
+</script-hub>
+
+<script>
+  import { search } from '../lib/search';
+
+  class ScriptHub extends HTMLElement {
+    connectedCallback() {
+      const input = this.querySelector('input')!;
+      const list = this.querySelector('.list')!;
+      const nothing = this.querySelector<HTMLElement>('.nothing')!;
+      const tiles = [...this.querySelectorAll<HTMLElement>('.tile')];
+      const entries = tiles.map((tile) => ({ name: tile.querySelector('b')!.textContent, features: '' }));
+
+      const filter = () => {
+        const found = new Set(search(input.value, entries));
+        tiles.forEach((tile, index) => { tile.hidden = !found.has(index); });
+        nothing.hidden = found.size > 0;
+        list.scrollTop = 0;
+        this.classList.toggle('filled', input.value !== '');
+      };
+      const clear = () => {
+        input.value = '';
+        filter();
+      };
+
+      input.addEventListener('input', filter);
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') input.blur();
+        if (event.key !== 'Escape') return;
+        event.stopPropagation();
+        clear();
+        input.blur();
+      });
+      this.querySelector('.clear')!.addEventListener('click', clear);
+      this.querySelectorAll<HTMLElement>('[data-page]').forEach((button) => button.addEventListener('click', () => {
+        clear();
+        this.classList.toggle('elsewhere', button.dataset.page === 'playing');
+      }));
+      addEventListener('pageshow', filter);
+    }
+  }
+
+  customElements.define('script-hub', ScriptHub);
+</script>
+
+<style>
+  script-hub {
+    --slide: cubic-bezier(0.22, 1, 0.36, 1);
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: calc(32 * var(--u));
+    color: var(--ui-label);
+    font-size: calc(13.2 * var(--u));
+    font-weight: 600;
+    line-height: 1.21;
+    letter-spacing: 0;
+  }
+
+  .side {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+    transition: translate 0.45s var(--slide), visibility 0s;
+  }
+
+  .playing {
+    visibility: hidden;
+    translate: calc(-100% * var(--side));
+    transition-delay: 0s, 0.45s;
+  }
+
+  .elsewhere .playing {
+    visibility: visible;
+    translate: 0;
+    transition-delay: 0s;
+  }
+
+  .elsewhere .shelf {
+    visibility: hidden;
+    translate: calc(100% * var(--side));
+    transition-delay: 0s, 0.45s;
+  }
+
+  .stage {
+    position: absolute;
+    inset: calc(64 * var(--u)) calc(14 * var(--u)) calc(14 * var(--u));
+    border-radius: calc(24 * var(--u));
+    color: #fff;
+  }
+
+  .stage > img {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+
+  .stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.3) 45%, rgb(0 0 0 / 0.92));
+  }
+
+  .game {
+    position: absolute;
+    bottom: calc(24 * var(--u));
+    inset-inline-start: calc(24 * var(--u));
+    display: flex;
+    align-items: center;
+    gap: calc(18 * var(--u));
+    width: calc(100% - 248 * var(--u));
+  }
+
+  .game img {
+    width: calc(72 * var(--u));
+    height: calc(72 * var(--u));
+    border-radius: calc(18 * var(--u));
+  }
+
+  .game div {
+    display: grid;
+    gap: calc(4 * var(--u));
+    min-width: 0;
+  }
+
+  .game b {
+    overflow: hidden;
+    font-size: calc(23 * var(--u));
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .game span {
+    font-size: calc(14 * var(--u));
+    font-weight: 400;
+    opacity: 0.8;
+  }
+
+  .view {
+    inset-inline-end: calc(24 * var(--u));
+    bottom: calc(35 * var(--u));
+    width: calc(176 * var(--u));
+    height: calc(50 * var(--u));
+  }
+
+  .shelf {
+    top: calc(48 * var(--u));
+    bottom: calc(14 * var(--u));
+  }
+
+  .shelf::before,
+  .shelf::after {
+    content: '';
+    position: absolute;
+    inset: 0 calc(14 * var(--u)) auto;
+    z-index: 2;
+    height: calc(16 * var(--u));
+    background: linear-gradient(var(--ui-window), transparent);
+    pointer-events: none;
+  }
+
+  .shelf::after {
+    inset-block: auto -1px;
+    background: linear-gradient(transparent, var(--ui-window) 92%);
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    gap: calc(14 * var(--u));
+    height: 100%;
+    padding: calc(16 * var(--u)) calc(14 * var(--u)) calc(14 * var(--u));
+    overflow-y: auto;
+    outline: 0;
+    scrollbar-width: none;
+  }
+
+  .tile {
+    display: block;
+    border-radius: calc(22 * var(--u));
+    background: var(--ui-card);
+    color: inherit;
+    text-decoration: none;
+    transition: scale 0.35s var(--slide);
+  }
+
+  .tile[hidden],
+  .nothing[hidden] {
+    display: none;
+  }
+
+  .cover {
+    display: block;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: calc(22 * var(--u)) calc(22 * var(--u)) 0 0;
+    background: var(--ui-fill);
+  }
+
+  .cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgb(0 0 0 / 0.5);
+    opacity: 0;
+    transition: opacity 0.3s var(--slide);
+  }
+
+  .play i {
+    display: grid;
+    place-items: center;
+    width: calc(60 * var(--u));
+    height: calc(60 * var(--u));
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+  }
+
+  .play :global(svg) {
+    width: calc(30 * var(--u));
+    height: calc(30 * var(--u));
+    translate: 4%;
+  }
+
+  .caption {
+    display: flex;
+    align-items: center;
+    gap: calc(12 * var(--u));
+    height: calc(66 * var(--u));
+    padding: 0 calc(12 * var(--u));
+  }
+
+  .caption img {
+    flex-shrink: 0;
+    width: calc(42 * var(--u));
+    height: calc(42 * var(--u));
+    border-radius: calc(11 * var(--u));
+  }
+
+  .caption b {
+    font-weight: inherit;
+  }
+
+  @media (hover: hover) {
+    .tile:hover {
+      scale: 1.015;
+    }
+
+    .tile:hover .play {
+      opacity: 1;
+    }
+  }
+
+  .tile:active {
+    scale: 0.975;
+  }
+
+  .nothing {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: calc(18 * var(--u));
+    font-size: calc(16.5 * var(--u));
+  }
+
+  .request {
+    position: relative;
+    width: calc(240 * var(--u));
+    height: calc(50 * var(--u));
+    font-size: calc(13.2 * var(--u));
+  }
+
+  .tabs {
+    top: calc(11 * var(--u));
+    left: calc(50% - 125 * var(--u));
+    width: calc(250 * var(--u));
+    height: calc(40 * var(--u));
+    font-size: calc(12.4 * var(--u));
+  }
+
+  .tabs button {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    padding: 0 calc(8 * var(--u));
+    overflow: hidden;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .tabs :global(.inside) {
+    gap: 0;
+  }
+
+  .marker {
+    position: absolute;
+    inset-block: calc(3 * var(--u));
+    inset-inline-start: calc(3 * var(--u));
+    width: calc(50% - 6 * var(--u));
+    border-radius: 999px;
+    background: var(--ui-marker);
+    translate: calc(var(--side) * 125 * var(--u));
+    transition: translate 0.45s var(--slide);
+  }
+
+  .elsewhere .marker {
+    translate: 0;
+  }
+
+  .search {
+    top: calc(12 * var(--u));
+    inset-inline-end: calc(154 * var(--u));
+    width: calc(127 * var(--u));
+    height: calc(38 * var(--u));
+    font-weight: 400;
+    cursor: text;
+  }
+
+  .elsewhere .search {
+    visibility: hidden;
+  }
+
+  .search :global(.inside) {
+    justify-content: start;
+    gap: calc(7 * var(--u));
+    padding: 0 calc(10 * var(--u));
+  }
+
+  .search :global(svg) {
+    width: calc(18 * var(--u));
+    height: calc(18 * var(--u));
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-overflow: ellipsis;
+    user-select: text;
+  }
+
+  input::placeholder {
+    color: var(--ui-secondary);
+    opacity: 1;
+  }
+
+  .clear {
+    display: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ui-secondary);
+    cursor: pointer;
+  }
+
+  .filled .clear {
+    display: grid;
+  }
+
+  .search .clear :global(svg) {
+    width: calc(15 * var(--u));
+    height: calc(15 * var(--u));
+  }
+
+  .link {
+    top: calc(12 * var(--u));
+    inset-inline-end: calc(16 * var(--u));
+    width: calc(38 * var(--u));
+    height: calc(38 * var(--u));
+  }
+
+  .discord {
+    inset-inline-end: calc(62 * var(--u));
+  }
+
+  .github {
+    inset-inline-end: calc(108 * var(--u));
+  }
+
+  .link :global(svg) {
+    display: block;
+    width: calc(19 * var(--u));
+    height: calc(19 * var(--u));
+  }
+
+  .view :global(svg),
+  .request :global(svg) {
+    width: calc(20 * var(--u));
+    height: calc(20 * var(--u));
+  }
+
+  .sun {
+    display: var(--sun);
+  }
+
+  .moon {
+    display: var(--moon);
+  }
+</style>

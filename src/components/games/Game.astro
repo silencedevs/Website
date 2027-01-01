@@ -3,24 +3,22 @@ import Base from '../../layouts/Base.astro';
 import Button from '../Button.astro';
 import GetScript from '../GetScript.astro';
 import Markdown from '../Markdown.astro';
-import Menu from '../Menu.astro';
 import PageTitle from '../PageTitle.astro';
-import Tilt from '../Tilt.astro';
 import Benchmark from './Benchmark.astro';
+import Outdated from './Outdated.astro';
+import Questions from './Questions.astro';
 import Version from './Version.astro';
 import { getTexts } from '../../i18n';
 import { getWords } from '../../i18n/words';
 import type { Game } from '../../lib/games';
 import { pageAddress, pagePath, path } from '../../lib/links';
-import { breadcrumbs, gameKeywordContent } from '../../lib/seo';
+import { getQuestions } from '../../lib/questions';
+import { breadcrumbs, gameScript, questions } from '../../lib/seo';
 
 interface Props {
   language: string;
   game: Game;
 }
-
-// The working picture of the menu shows this game.
-const GAME_IN_MENU = '3623096087';
 
 const { language, game } = Astro.props;
 const texts = getTexts(language);
@@ -28,16 +26,20 @@ const word = getWords(language);
 const summary = word(game.summary);
 const title = texts.games.script.replace('{game}', game.name);
 const cover = game.cover.slice(path().length);
+const features = game.features.map(word);
+const description = texts.games.about.replace('{game}', game.name).replace('{summary}', summary).replace('{features}', features.join(', '));
 const page = {
   path: game.page,
   title,
-  description: texts.games.about.replace('{game}', game.name).replace('{summary}', summary).replace('{features}', game.features.map(word).join(', ')),
+  details: features.join(', '),
+  description,
   summary,
-  keywords: gameKeywordContent(game.name, game.features),
   picture: { path: cover, width: 768, height: 432, alt: game.name },
   schema: [
     breadcrumbs(Astro.site!, language, { name: texts.games.title, path: pageAddress(language, 'games/') }, { name: game.name, path: pageAddress(language, game.page) }),
     { '@context': 'https://schema.org', '@type': 'VideoGame', name: game.name, url: game.roblox, image: new URL(cover, Astro.site).href, author: { '@type': 'Organization', name: game.creator } },
+    gameScript(Astro.site!, language, game, description, features),
+    questions(getQuestions(language, game).map(({ question, answer }) => ({ question, answer: answer.map((part) => part.text).join('') }))),
   ],
 };
 ---
@@ -51,7 +53,7 @@ const page = {
         <Button href={game.roblox} icon="play">{texts.games.play}</Button>
       </div>
     </div>
-    {game.id === GAME_IN_MENU ? <Menu language={language} alt={texts.hero.picture} /> : <Tilt><img class="cover" src={game.cover} alt="" width="768" height="432" /></Tilt>}
+    <div class="cover"><img {...game.picture} sizes="(max-width: 940px) 92vw, 600px" alt={game.name} width="768" height="432" />{game.isOutdated && <Outdated label={texts.games.outdated} />}</div>
   </div>
   <section class="section">
     <div class="wrap features">
@@ -70,6 +72,7 @@ const page = {
     </div>
   </section>
   <GetScript language={language} />
+  <Questions language={language} game={game} />
 </Base>
 
 <style>
@@ -89,11 +92,16 @@ const page = {
   }
 
   .cover {
+    position: relative;
+    overflow: hidden;
+    border-radius: 32px;
+    box-shadow: 0 34px 90px var(--shadow);
+  }
+
+  .cover img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 32px;
-    box-shadow: 0 34px 90px var(--shadow);
   }
 
   .features {

@@ -2,10 +2,22 @@
 html:root {
   --note-tip: #0b0909;
   --menu-window: #f2f2f7;
-  --menu-glass: #f8f8fa;
-  --menu-rim: linear-gradient(#fff, #fff);
   --menu-label: #000;
   --menu-soft: #85858b;
+  --ui-window: #f2f2f7;
+  --ui-card: #fff;
+  --ui-marker: #dedee3;
+  --ui-fill: #dedee3;
+  --ui-label: #000;
+  --ui-secondary: #85858b;
+  --ui-tertiary: #bfbfc4;
+  --ui-green: #34c759;
+  --ui-glass: linear-gradient(#f7f7f9, #f2f2f5 20%, #f5f5f7 50%, #f7f7f9);
+  --ui-edge: linear-gradient(#fff, rgb(255 255 255 / 0.1) 30% 70%, #fff);
+  --ui-edge-outside: linear-gradient(rgb(0 0 0 / 0.11), rgb(0 0 0 / 0.24) 30% 70%, rgb(0 0 0 / 0.11));
+  --ui-light: 0.45;
+  --ui-light-fade: 0;
+  --ui-light-lean: 0;
   --sun: none;
   --moon: grid;
 }

@@ -16,11 +16,10 @@
   "team": "Tiimi",
   "hero": {
     "worksIn": "Toimii näissä",
-    "picture": "Silence-valikko, jossa Asetukset-välilehti on auki"
+    "picture": "Silence-valikko"
   },
   "script": {
     "loader": "Loader",
-    "picture": "Silencen loader odottamassa avainta",
     "open": "Liity johonkin tuettuun peliin",
     "run": "Aja tämä executorissasi",
     "key": "Nappaa avain meidän {link}ista",
@@ -65,7 +64,11 @@
     "code": "Katso koodi",
     "changelog": "Muutosloki",
     "version": "Versio",
-    "all": "Kaikki pelit"
+    "outdated": "Vanhentunut",
+    "all": "Kaikki pelit",
+    "search": "Hae",
+    "none": "Peliä ei löytynyt",
+    "request": "Toivo peliä"
   },
   "executors": {
     "title": "Executorit",
@@ -85,11 +88,23 @@
     "pageAbout": "Silencen avoimen lähdekoodin Roblox-projektit: {projects}",
     "intro": "Mitä muuta teemme scriptien lisäksi, kaikki avointa lähdekoodia",
     "code": "Katso GitHubissa",
-    "all": "Kaikki projektit"
+    "all": "Kaikki projektit",
+    "none": "Projektia ei löytynyt"
   },
   "missing": {
     "title": "Sivua ei löytynyt",
     "text": "Tätä sivua ei ole, tai se on siirretty",
     "home": "Siirry etusivulle"
+  },
+  "questions": {
+    "title": "Kysymyksiä",
+    "what": "Mitä Silencen {game} -scripti osaa?",
+    "whatAnswer": "{summary}. Tärkeimmät ominaisuudet: {features}.",
+    "free": "Onko {game} -scripti ilmainen?",
+    "freeAnswer": "Kyllä, se ei maksa mitään. Se on avointa lähdekoodia, joten kuka tahansa voi lukea koodin GitHubissa.",
+    "key": "Tarvitseeko {game} -scripti avaimen?",
+    "keyAnswer": "Kyllä. Saat avaimen ilmaiseksi meidän {link}ista.",
+    "phone": "Toimiiko scripti puhelimella?",
+    "phoneAnswer": "Kyllä. Valikko mahtuu myös pienille näytöille. Tarvitset laitteellesi sopivan executorin, ja vaihtoehtoja löydät täältä: {executors}."
   }
 }

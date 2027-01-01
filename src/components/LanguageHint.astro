@@ -11,9 +11,9 @@ interface Props {
 
 const { language, page = HOME } = Astro.props;
 const texts = Object.fromEntries(languages.map((code) => [code, Object.values(getTexts(code).languageHint)]));
-const settings = JSON.stringify({ texts, language, page, base: path(), fallback: DEFAULT_LANGUAGE }).replaceAll('<', '\\u003c');
+const settings = JSON.stringify({ texts, language, page, home: HOME, base: path(), fallback: DEFAULT_LANGUAGE }).replaceAll('<', '\\u003c');
 const script = `{
-  const { texts, language, page, base, fallback } = ${settings};
+  const { texts, language, page, home, base, fallback } = ${settings};
   const wanted = (${visitorLanguage})(Object.keys(texts), fallback);
   const load = (key) => { try { return localStorage.getItem(key); } catch {} };
   const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
@@ -24,7 +24,7 @@ const script = `{
     const [before, name, after] = text.split(/<\\/?1>/);
     const link = hint.querySelector('a');
     link.textContent = name;
-    link.href = base + wanted + '/' + page;
+    link.href = base + (wanted !== fallback ? wanted + '/' + page : page === home ? '' : page);
     link.hreflang = wanted;
     link.before(before);
     link.after(after);

@@ -16,11 +16,10 @@
   "team": "Team",
   "hero": {
     "worksIn": "Works with",
-    "picture": "The Silence menu, open on the Preferences tab"
+    "picture": "The Silence menu"
   },
   "script": {
     "loader": "The loader",
-    "picture": "The Silence loader, waiting for a key",
     "open": "Join one of our supported games",
     "run": "Run this in your executor",
     "key": "Grab the key from our {link}",
@@ -65,7 +64,11 @@
     "code": "View the code",
     "changelog": "Changelog",
     "version": "Version",
-    "all": "All games"
+    "outdated": "Outdated",
+    "all": "All games",
+    "search": "Search",
+    "none": "No game found",
+    "request": "Request a game"
   },
   "executors": {
     "title": "Executors",
@@ -85,11 +88,23 @@
     "pageAbout": "Open-source Roblox projects by Silence: {projects}",
     "intro": "What we build besides our scripts, all open source",
     "code": "View on GitHub",
-    "all": "All projects"
+    "all": "All projects",
+    "none": "No project found"
   },
   "missing": {
     "title": "Page not found",
     "text": "This page does not exist, or it has moved",
     "home": "Go to the start page"
+  },
+  "questions": {
+    "title": "Questions",
+    "what": "What can the Silence script for {game} do?",
+    "whatAnswer": "{summary}. The most important features are {features}.",
+    "free": "Is the {game} script free?",
+    "freeAnswer": "Yes, it costs nothing. It is open source, so everyone can read the code on GitHub.",
+    "key": "Does the {game} script need a key?",
+    "keyAnswer": "Yes. You get the key for free on our {link}.",
+    "phone": "Does it work on a phone?",
+    "phoneAnswer": "Yes. The menu also fits on small screens. You need an executor for your device, and {executors} shows a selection."
   }
 }

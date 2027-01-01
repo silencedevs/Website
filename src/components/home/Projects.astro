@@ -21,7 +21,7 @@ const { projects, work } = getTexts(language);
     <div class="cards">
       <a class="card" href={pagePath(language, 'games/')}>
         <div class="picture covers">
-          {games.slice(0, 4).map((game) => <img src={game.cover} alt={game.name} width="768" height="432" loading="lazy" />)}
+          {games.slice(0, 4).map((game) => <img {...game.picture} sizes="(max-width: 640px) 46vw, 300px" alt={game.name} width="768" height="432" loading="lazy" />)}
         </div>
         <div class="text">
           <h3>Silence Scripts</h3>
@@ -31,7 +31,7 @@ const { projects, work } = getTexts(language);
       <a class="card" href={pagePath(language, 'projects/')}>
         <div class="picture windows">
           <Image src={elerium} alt="" widths={[400, 717]} sizes="370px" />
-          <Screenshot name="window" language={language} alt="" widths={[640, 960]} sizes="(max-width: 640px) 72vw, 420px" />
+          <Screenshot name="silenceui/window" language={language} alt="" widths={[640, 960]} sizes="(max-width: 640px) 72vw, 420px" />
         </div>
         <div class="text">
           <h3>{work.others}</h3>

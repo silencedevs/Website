@@ -1,0 +1,295 @@
+---
+// The loader with a key field. Every key is invalid here, because the real one is on our Discord. All lengths are points of the real one, which is 380 x 432 of them.
+import Glass from './Glass.astro';
+import Icon from './Icon.astro';
+import SeasonalLogo from './SeasonalLogo.astro';
+import { getTexts } from '../i18n';
+import { getInterface } from '../lib/interface';
+import { linkProps, links } from '../lib/links';
+
+interface Props {
+  language: string;
+}
+
+const { language } = Astro.props;
+const { theme, languageHint } = getTexts(language);
+const words = getInterface(language);
+const [beforeHeart, afterHeart] = words.made.split('{heart}');
+---
+
+<silence-loader class="loader" data-empty={words.empty} data-wrong={words.wrong} data-fast={words.fast} data-checking={words.checking}>
+  <form class="card" novalidate>
+    <SeasonalLogo class="logo" />
+    <b class="title">Silence</b>
+    <p class="text">{words.enter}</p>
+    <Glass as="label" class="field wide">
+      <Icon name="key" />
+      <input type="text" placeholder={words.key} aria-label={words.key} enterkeyhint="go" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64" />
+    </Glass>
+    <p class="status" role="status"></p>
+    <Glass red type="submit" class="start wide"><span>{words.start}</span></Glass>
+    <Glass as="a" class="get wide" {...linkProps(links.discord)}><Icon name="discord" /><span>{words.get}</span></Glass>
+    <p class="made" aria-hidden="true">{beforeHeart}<svg viewBox="0 0 24 24"><path d="M12 21.5 3 12.3a6 6 0 0 1 0-8.500 6 6 0 0 1 8.500 0l.5.6.5-.6a6 6 0 0 1 8.500 0 6 6 0 0 1 0 8.500z" /></svg>{afterHeart}</p>
+    <Glass class="round mode" data-switch-theme aria-label={theme}><span class="sun"><Icon name="sun" /></span><span class="moon"><Icon name="moon" /></span></Glass>
+    <Glass as="a" class="round github" aria-label="GitHub" {...linkProps(links.repository)}><Icon name="github" /></Glass>
+    <Glass class="round close" aria-label={languageHint.close}><Icon name="close" /></Glass>
+  </form>
+</silence-loader>
+
+<script>
+  import { Spring } from '../lib/spring';
+
+  const RETURN_AFTER = 4000;
+  const MESSAGE_FOR = 3000;
+  const PAUSE = 1000;
+  const CHECK_FOR = 450;
+
+  class SilenceLoader extends HTMLElement {
+    #last = -Infinity;
+    #message = 0;
+    #busy = false;
+    #shake = new Spring(0, 0.17, 0.28, () => { this.style.translate = this.#shake.value ? `${this.#shake.value}px` : ''; }, 0.05);
+
+    connectedCallback() {
+      this.querySelector('form')!.addEventListener('submit', (event) => {
+        event.preventDefault();
+        this.submit();
+      });
+      this.querySelector('.close')!.addEventListener('click', () => this.close());
+    }
+
+    say(text: string, failed = false) {
+      const status = this.querySelector('.status')!;
+      clearTimeout(this.#message);
+      status.textContent = text;
+      status.classList.toggle('failed', failed);
+      if (!failed) return;
+      this.#shake.velocity = 900;
+      this.#shake.to(0);
+      this.#message = window.setTimeout(() => this.say(''), MESSAGE_FOR);
+    }
+
+    submit() {
+      const input = this.querySelector('input')!;
+      const { empty, wrong, fast, checking } = this.dataset;
+      if (this.#busy) return;
+      if (performance.now() - this.#last < PAUSE) return this.say(fast!, true);
+      this.#last = performance.now();
+      if (!input.value.trim()) return this.say(empty!, true);
+      this.#busy = true;
+      this.say(checking!);
+      setTimeout(() => {
+        input.value = '';
+        this.#busy = false;
+        this.say(wrong!, true);
+      }, CHECK_FOR);
+    }
+
+    // The loader comes back after a while.
+    close() {
+      const isFocused = this.contains(document.activeElement);
+      this.#busy = true;
+      this.classList.add('closed');
+      setTimeout(() => {
+        this.#busy = false;
+        this.say('');
+        this.classList.remove('closed');
+        // Only something visible can be focused, and the card needs a frame for that.
+        setTimeout(() => {
+          if (isFocused && document.activeElement === document.body) this.querySelector<HTMLElement>('.close')!.focus({ preventScroll: true });
+        }, 50);
+      }, RETURN_AFTER);
+    }
+  }
+
+  customElements.define('silence-loader', SilenceLoader);
+</script>
+
+<style>
+  .loader {
+    --u: calc(100cqw / 380);
+    display: block;
+    position: relative;
+    aspect-ratio: 380 / 432;
+  }
+
+  .card {
+    position: absolute;
+    inset: 0;
+    border-radius: calc(32 * var(--u));
+    background: var(--ui-window);
+    box-shadow: 0 34px 90px var(--shadow);
+    color: var(--ui-label);
+    line-height: 1.21;
+    letter-spacing: 0;
+    text-align: center;
+    transition: scale 0.5s var(--spring), visibility 0.5s;
+  }
+
+  .closed .card {
+    visibility: hidden;
+    scale: 0;
+    transition: scale 0.28s cubic-bezier(0.3, 0, 0.1, 1), visibility 0.28s;
+  }
+
+  .logo {
+    position: absolute;
+    top: calc(34 * var(--u));
+    left: calc(50% - 38 * var(--u));
+    width: calc(76 * var(--u));
+    height: calc(76 * var(--u));
+    border-radius: calc(19 * var(--u));
+  }
+
+  .title,
+  .text,
+  .status,
+  .made {
+    position: absolute;
+    inset-inline: calc(24 * var(--u));
+    /* Letters of some languages reach further up and down than a line. */
+    margin-block: -0.3em;
+    padding-block: 0.3em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .title {
+    top: calc(128 * var(--u));
+    font-size: calc(19.8 * var(--u));
+    font-weight: 600;
+  }
+
+  .text {
+    top: calc(158.5 * var(--u));
+    color: var(--ui-secondary);
+    font-size: calc(12.4 * var(--u));
+  }
+
+  .wide {
+    inset-inline: calc(24 * var(--u));
+    height: calc(50 * var(--u));
+    font-size: calc(13.2 * var(--u));
+    font-weight: 600;
+  }
+
+  .field {
+    top: calc(196 * var(--u));
+    font-weight: 400;
+    text-align: start;
+    cursor: text;
+  }
+
+  .field :global(.inside) {
+    gap: calc(11 * var(--u));
+    padding-inline: calc(19 * var(--u));
+  }
+
+  .field :global(svg) {
+    width: calc(18 * var(--u));
+    height: calc(18 * var(--u));
+    color: var(--ui-tertiary);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    user-select: text;
+  }
+
+  input::placeholder {
+    color: var(--ui-tertiary);
+    opacity: 1;
+  }
+
+  /* With smaller text, an iPhone would zoom into the page. */
+  @media (hover: none) {
+    input {
+      font-size: max(16px, 13.2 * var(--u));
+    }
+  }
+
+  .status {
+    top: calc(255 * var(--u));
+    color: var(--ui-secondary);
+    font-size: calc(10.8 * var(--u));
+  }
+
+  .failed {
+    color: #ff383c;
+  }
+
+  .start {
+    top: calc(280 * var(--u));
+  }
+
+  .get {
+    top: calc(340 * var(--u));
+  }
+
+  .get :global(svg) {
+    width: calc(20 * var(--u));
+    height: calc(20 * var(--u));
+  }
+
+  .made {
+    top: calc(404 * var(--u));
+    color: var(--ui-tertiary);
+    font-size: calc(9.9 * var(--u));
+  }
+
+  .made svg {
+    width: 0.95em;
+    height: 0.95em;
+    fill: currentColor;
+    vertical-align: -0.1em;
+  }
+
+  .round {
+    top: calc(16 * var(--u));
+    width: calc(34 * var(--u));
+    height: calc(34 * var(--u));
+    color: var(--ui-secondary);
+  }
+
+  .close {
+    inset-inline-end: calc(16 * var(--u));
+  }
+
+  .github {
+    inset-inline-end: calc(58 * var(--u));
+  }
+
+  .mode {
+    inset-inline-end: calc(100 * var(--u));
+  }
+
+  .round :global(svg) {
+    display: block;
+    width: calc(16 * var(--u));
+    height: calc(16 * var(--u));
+  }
+
+  .sun {
+    display: var(--sun);
+  }
+
+  .moon {
+    display: var(--moon);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .closed .card {
+      transition-duration: 0s;
+    }
+  }
+</style>

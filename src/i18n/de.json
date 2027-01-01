@@ -2,7 +2,7 @@
   "name": "Deutsch",
   "locale": "de_DE",
   "title": "Silence Scripts · Open-Source-Scripts für Roblox",
-  "description": "Wir machen Open-Source-Scripts für Roblox. Der Loader erkennt dein Spiel und startet das passende",
+  "description": "Wir machen Open-Source-Scripts für Roblox. Der Loader erkennt dein Spiel und startet das passende Script",
   "skip": "Zum Inhalt springen",
   "menu": "Hauptmenü",
   "language": "Sprache",
@@ -16,11 +16,10 @@
   "team": "Team",
   "hero": {
     "worksIn": "Läuft in",
-    "picture": "Das Silence-Menü mit geöffnetem Tab „Optionen“"
+    "picture": "Das Silence-Menü"
   },
   "script": {
     "loader": "Der Loader",
-    "picture": "Der Silence-Loader wartet auf einen Key",
     "open": "Starte eins der unterstützten Spiele",
     "run": "Führ das in deinem Executor aus",
     "key": "Hol dir den Key auf unserem {link}",
@@ -65,7 +64,11 @@
     "code": "Code ansehen",
     "changelog": "Changelog",
     "version": "Version",
-    "all": "Alle Spiele"
+    "outdated": "Veraltet",
+    "all": "Alle Spiele",
+    "search": "Suchen",
+    "none": "Kein Spiel gefunden",
+    "request": "Spiel wünschen"
   },
   "executors": {
     "title": "Executors",
@@ -85,11 +88,23 @@
     "pageAbout": "Open-Source-Projekte für Roblox von Silence: {projects}",
     "intro": "Was wir neben unseren Scripts noch bauen, alles Open Source",
     "code": "Auf GitHub ansehen",
-    "all": "Alle Projekte"
+    "all": "Alle Projekte",
+    "none": "Kein Projekt gefunden"
   },
   "missing": {
     "title": "Seite nicht gefunden",
     "text": "Diese Seite gibt es nicht oder sie wurde verschoben",
     "home": "Zur Startseite"
+  },
+  "questions": {
+    "title": "Fragen",
+    "what": "Was kann das Silence-Script für {game}?",
+    "whatAnswer": "{summary}. Die wichtigsten Funktionen sind {features}.",
+    "free": "Ist das {game} Script kostenlos?",
+    "freeAnswer": "Ja, es kostet nichts. Es ist Open Source, also kann jeder den Code auf GitHub lesen.",
+    "key": "Braucht man für das {game} Script einen Key?",
+    "keyAnswer": "Ja. Den Key bekommst du kostenlos auf unserem {link}.",
+    "phone": "Läuft das Script auch auf dem Handy?",
+    "phoneAnswer": "Ja. Das Menü passt auch auf kleine Bildschirme. Du brauchst einen Executor für dein Gerät, eine Auswahl findest du unter {executors}."
   }
 }

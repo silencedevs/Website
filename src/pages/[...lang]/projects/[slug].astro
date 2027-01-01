@@ -1,0 +1,11 @@
+---
+import Project from '../../../components/projects/Project.astro';
+import { DEFAULT_LANGUAGE, languagePaths } from '../../../i18n';
+import { projects } from '../../../lib/projects';
+
+export function getStaticPaths() {
+  return languagePaths().flatMap(({ params }) => projects.map((project) => ({ params: { ...params, slug: project.slug }, props: { project } })));
+}
+---
+
+<Project language={Astro.params.lang ?? DEFAULT_LANGUAGE} project={Astro.props.project} />

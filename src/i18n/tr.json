@@ -16,11 +16,10 @@
   "team": "Ekip",
   "hero": {
     "worksIn": "Desteklenen oyunlar",
-    "picture": "Silence menüsü, Tercihler sekmesi açık"
+    "picture": "Silence menüsü"
   },
   "script": {
     "loader": "Loader",
-    "picture": "Anahtar bekleyen Silence loader",
     "open": "Desteklediğimiz oyunlardan birine gir",
     "run": "Bunu executor'ında çalıştır",
     "key": "Anahtarı {link} sunucumuzdan al",
@@ -65,7 +64,11 @@
     "code": "Kodu gör",
     "changelog": "Değişiklikler",
     "version": "Sürüm",
-    "all": "Tüm oyunlar"
+    "outdated": "Güncel değil",
+    "all": "Tüm oyunlar",
+    "search": "Ara",
+    "none": "Oyun bulunamadı",
+    "request": "Oyun iste"
   },
   "executors": {
     "title": "Executor'lar",
@@ -85,11 +88,23 @@
     "pageAbout": "Silence'in açık kaynak Roblox projeleri: {projects}",
     "intro": "Scriptlerimiz dışında yaptıklarımız, hepsi açık kaynak",
     "code": "GitHub'da gör",
-    "all": "Tüm projeler"
+    "all": "Tüm projeler",
+    "none": "Proje bulunamadı"
   },
   "missing": {
     "title": "Sayfa bulunamadı",
     "text": "Bu sayfa yok ya da taşınmış",
     "home": "Ana sayfaya git"
+  },
+  "questions": {
+    "title": "Sorular",
+    "what": "Silence'in {game} scripti neler yapabilir?",
+    "whatAnswer": "{summary}. En önemli özellikler: {features}.",
+    "free": "{game} scripti ücretsiz mi?",
+    "freeAnswer": "Evet, tamamen ücretsiz. Açık kaynak olduğu için kodu herkes GitHub'da okuyabilir.",
+    "key": "{game} scripti için anahtar gerekiyor mu?",
+    "keyAnswer": "Evet. Anahtarı {link} sunucumuzdan ücretsiz alabilirsin.",
+    "phone": "Telefonda çalışıyor mu?",
+    "phoneAnswer": "Evet. Menü küçük ekranlara da sığar. Cihazına uygun bir executor gerekiyor, {executors} sayfasında birkaç seçenek bulabilirsin."
   }
 }

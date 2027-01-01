@@ -1,9 +1,9 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../../assets/logo.png';
+import SeasonalLogo from '../SeasonalLogo.astro';
 import Button from '../Button.astro';
 import DiscordInvite from '../DiscordInvite.astro';
 import GameList from '../GameList.astro';
+import Hub from '../Hub.astro';
 import Menu from '../Menu.astro';
 import { getTexts } from '../../i18n';
 import { links } from '../../lib/links';
@@ -18,7 +18,7 @@ const texts = getTexts(language);
 
 <div class="wrap hero">
   <div class="intro">
-    <h1><Image src={logo} alt="" width={176} height={176} loading="eager" />Silence</h1>
+    <h1><SeasonalLogo />Silence</h1>
     <p>{texts.description}</p>
     <div class="actions">
       <Button href="#loader" icon="terminal" primary>{texts.getScript}</Button>
@@ -27,8 +27,8 @@ const texts = getTexts(language);
     <GameList language={language} />
   </div>
   <div class="picture">
-    <Menu language={language} alt={texts.hero.picture} still />
-    <div class="invite"><DiscordInvite language={language} /></div>
+    <Menu language={language} title="Script Hub" alt={texts.hero.picture}><Hub language={language} /></Menu>
+    <div class="invite" data-before-menu><DiscordInvite language={language} /></div>
   </div>
 </div>
 
@@ -76,9 +76,18 @@ const texts = getTexts(language);
     position: absolute;
     bottom: -11cqw;
     left: -7.5cqw;
-    z-index: 1;
+    z-index: 6;
     width: 39cqw;
     font-size: 1.85cqw;
+    transition: opacity 0.35s, translate 0.5s var(--settle), visibility 0s;
+  }
+
+  /* Makes room for the large menu and comes back when that is small again. */
+  .picture:has(:global(.maximised:not(.minimised, .closed)), :global(.resizing)) .invite {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 10px;
+    transition: opacity 0.15s, translate 0.2s, visibility 0s 0.15s;
   }
 
   /* Here the menu is at the edge of the page. */
@@ -123,7 +132,7 @@ const texts = getTexts(language);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .intro > * {
+    :global(html:not(.turned)) .intro > * {
       animation: rise 0.9s var(--spring) backwards;
     }
 
@@ -139,7 +148,7 @@ const texts = getTexts(language);
       animation-delay: 0.15s;
     }
 
-    .picture {
+    :global(html:not(.turned)) .picture {
       animation: open 1s var(--spring) 0.1s backwards;
     }
   }

@@ -62,7 +62,7 @@ async function draw(...pieces: Piece[]) {
   return { picture, version };
 }
 
-const window = asset('shots/window-en-dark.webp');
+const window = asset('shots/silenceui/window-en-dark.webp');
 
 function covers(): Piece[] {
   const [width, height, gap] = [480, 270, 24];
@@ -98,7 +98,7 @@ async function projectPictures() {
 }
 
 const pictures: Record<string, Awaited<ReturnType<typeof draw>>> = {
-  home: await draw({ path: window, width: 850, x: 175, y: 28 }, { path: asset('shots/loader-en-dark.webp'), width: 440, x: 380, y: 65 }),
+  home: await draw({ path: asset('shots/hub/window-en-dark.webp'), width: 850, x: 175, y: 28 }, { path: asset('shots/loader-en-dark.webp'), width: 440, x: 380, y: 65 }),
   games: await draw(...covers()),
   projects: await draw({ path: window, width: 740, x: 50, y: 40 }, { path: asset('projects/eleriumv2.png'), width: 640, x: 510, y: 242 }),
   executors: await draw(...logos()),

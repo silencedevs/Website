@@ -16,11 +16,10 @@
   "team": "Echipa",
   "hero": {
     "worksIn": "Merge în",
-    "picture": "Meniul Silence, deschis la fila Preferințe"
+    "picture": "Meniul Silence"
   },
   "script": {
     "loader": "Loaderul",
-    "picture": "Loaderul Silence, în așteptarea unei chei",
     "open": "Intră într-unul dintre jocurile compatibile",
     "run": "Rulează asta în executorul tău",
     "key": "Ia cheia de pe serverul nostru de {link}",
@@ -65,7 +64,11 @@
     "code": "Vezi codul",
     "changelog": "Istoricul modificărilor",
     "version": "Versiunea",
-    "all": "Toate jocurile"
+    "outdated": "Învechit",
+    "all": "Toate jocurile",
+    "search": "Caută",
+    "none": "Niciun joc găsit",
+    "request": "Cere un joc"
   },
   "executors": {
     "title": "Executoare",
@@ -85,11 +88,23 @@
     "pageAbout": "Proiecte Roblox open source făcute de Silence: {projects}",
     "intro": "Ce mai construim pe lângă scripturi, totul open source",
     "code": "Vezi pe GitHub",
-    "all": "Toate proiectele"
+    "all": "Toate proiectele",
+    "none": "Niciun proiect găsit"
   },
   "missing": {
     "title": "Pagina nu a fost găsită",
     "text": "Pagina asta nu există sau a fost mutată",
     "home": "Mergi la pagina principală"
+  },
+  "questions": {
+    "title": "Întrebări",
+    "what": "Ce poate face scriptul Silence pentru {game}?",
+    "whatAnswer": "{summary}. Cele mai importante funcții sunt: {features}.",
+    "free": "Scriptul pentru {game} este gratuit?",
+    "freeAnswer": "Da, nu costă nimic. Este open source, așa că oricine poate citi codul pe GitHub.",
+    "key": "Scriptul pentru {game} are nevoie de cheie?",
+    "keyAnswer": "Da. Iei cheia gratuit de pe serverul nostru de {link}.",
+    "phone": "Merge pe telefon?",
+    "phoneAnswer": "Da. Meniul încape și pe ecrane mici. Ai nevoie de un executor pentru dispozitivul tău, iar pe pagina {executors} găsești o selecție."
   }
 }

@@ -28,7 +28,7 @@ const hidden = games.length - shown.length;
         </li>
       ))
     }
-    {hidden > 0 && <li><a class="more" href={pagePath(language, 'games/')}>+{hidden}</a></li>}
+    {hidden > 0 && <li><a class="more" href={pagePath(language, 'games/')}><span>+</span>{hidden}</a></li>}
   </ul>
 </div>
 
@@ -45,28 +45,34 @@ const hidden = games.length - shown.length;
 
   ul {
     display: flex;
+    align-items: center;
     gap: 10px;
   }
 
-  img,
-  .more {
+  img {
     border-radius: 12px;
   }
 
   .more {
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    background: var(--button);
-    color: var(--ink);
-    font-weight: 600;
-    transition: background 0.2s;
+    display: block;
+    margin-inline-start: 4px;
+    color: var(--mark);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-underline-offset: 4px;
+  }
+
+  /* The font draws the plus lower than the middle of the number. */
+  .more span {
+    position: relative;
+    bottom: 0.09em;
   }
 
   @media (hover: hover) {
     .more:hover {
-      background: var(--button-hover);
+      text-decoration: underline 2px;
     }
   }
 </style>

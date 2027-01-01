@@ -16,11 +16,10 @@
   "team": "Komanda",
   "hero": {
     "worksIn": "Veikia su",
-    "picture": "Silence meniu, atidarytas Nustatymų skiltyje"
+    "picture": "Silence meniu"
   },
   "script": {
     "loader": "Loaderis",
-    "picture": "Silence loaderis, laukiantis rakto",
     "open": "Prisijunk prie vieno iš palaikomų žaidimų",
     "run": "Paleisk tai savo executoriuje",
     "key": "Raktą gausi mūsų {link} serveryje",
@@ -65,7 +64,11 @@
     "code": "Žiūrėti kodą",
     "changelog": "Pakeitimai",
     "version": "Versija",
-    "all": "Visi žaidimai"
+    "outdated": "Pasenęs",
+    "all": "Visi žaidimai",
+    "search": "Ieškoti",
+    "none": "Žaidimas nerastas",
+    "request": "Pasiūlyti žaidimą"
   },
   "executors": {
     "title": "Executoriai",
@@ -85,11 +88,23 @@
     "pageAbout": "Atvirojo kodo Silence projektai, skirti Roblox: {projects}",
     "intro": "Ką dar kuriame be skriptų, viskas atvirojo kodo",
     "code": "Atidaryti GitHub",
-    "all": "Visi projektai"
+    "all": "Visi projektai",
+    "none": "Projektų nerasta"
   },
   "missing": {
     "title": "Puslapis nerastas",
     "text": "Šio puslapio nėra arba jis perkeltas",
     "home": "Į pradžios puslapį"
+  },
+  "questions": {
+    "title": "Klausimai",
+    "what": "Ką moka Silence {game} skriptas?",
+    "whatAnswer": "{summary}. Svarbiausios funkcijos: {features}.",
+    "free": "Ar {game} skriptas nemokamas?",
+    "freeAnswer": "Taip, jis nieko nekainuoja. Jis yra atvirojo kodo, todėl kiekvienas gali perskaityti kodą GitHub platformoje.",
+    "key": "Ar {game} skriptui reikia rakto?",
+    "keyAnswer": "Taip. Raktą nemokamai gausi mūsų {link} serveryje.",
+    "phone": "Ar skriptas veikia telefone?",
+    "phoneAnswer": "Taip. Meniu telpa ir mažuose ekranuose. Tau reikia savo įrenginiui tinkamo executoriaus, o pasirinkimą rasi čia: {executors}."
   }
 }

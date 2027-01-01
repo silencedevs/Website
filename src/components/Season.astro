@@ -1,0 +1,22 @@
+---
+// Finds the logo of the day before anything is drawn, with the same dates as SEASONS in SilenceUI. Every SeasonalLogo then takes it.
+// Holidays that move carry a year and need new dates every year.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import seasons from '../../data/seasons.json';
+import { LOGO_SIZE } from '../lib/logo';
+
+const logos = import.meta.glob<ImageMetadata>('../assets/logos/*.png', { eager: true, import: 'default' });
+const list = await Promise.all(seasons.map(async ({ logo, from, to }) => {
+  const { src } = await getImage({ src: logos[`../assets/logos/${logo}.png`]!, width: LOGO_SIZE, height: LOGO_SIZE });
+  return [from, to, src];
+}));
+const script = `{
+  const now = new Date();
+  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, '0')).join('-');
+  window.seasonalLogo = ${JSON.stringify(list)}.find(([from, to]) => today.slice(-from.length) >= from && today.slice(-to.length) <= to)?.[2];
+  if (window.seasonalLogo) Object.assign(document.querySelector('link[rel="icon"]'), { type: 'image/webp', href: window.seasonalLogo });
+}`;
+---
+
+<script is:inline set:html={script} />

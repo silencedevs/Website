@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import PageTitle from '../PageTitle.astro';
+import CardList from '../CardList.astro';
 import PictureCard from '../PictureCard.astro';
 import Screenshot from '../Screenshot.astro';
 import { getTexts } from '../../i18n';
@@ -31,38 +31,24 @@ const page = {
 ---
 
 <Base language={language} page={page}>
-  <div class="wrap top">
-    <PageTitle title={texts.projects}>{texts.library.intro}</PageTitle>
-    <div class="cards">
-      {
-        projects.map((project) => (
-          <PictureCard name={project.name} text={word(project.summary)} href={pagePath(language, project.page)}>
-            <div class="window">
-              {project.slug === 'silenceui' ? (
-                <Screenshot name="window" language={language} alt="" widths={[640, 960]} sizes="(max-width: 720px) 84vw, 480px" />
-              ) : (
-                <Image src={project.picture} alt="" widths={[400, 717]} sizes="(max-width: 720px) 88vw, 530px" />
-              )}
-            </div>
-          </PictureCard>
-        ))
-      }
-    </div>
-  </div>
+  <CardList language={language} title={texts.projects} intro={texts.library.intro} none={texts.library.none}>
+    {
+      projects.map((project) => (
+        <PictureCard name={project.name} text={word(project.summary)} href={pagePath(language, project.page)}>
+          <div class="window">
+            {project.slug === 'silenceui' ? (
+              <Screenshot name="silenceui/window" language={language} alt="" widths={[640, 960]} sizes="(max-width: 720px) 84vw, 480px" />
+            ) : (
+              <Image src={project.picture} alt="" widths={[400, 717]} sizes="(max-width: 720px) 88vw, 530px" />
+            )}
+          </div>
+        </PictureCard>
+      ))
+    }
+  </CardList>
 </Base>
 
 <style>
-  .top {
-    padding: 84px 0 96px;
-  }
-
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
-    margin-top: 52px;
-  }
-
   .window {
     display: grid;
     place-items: center;
@@ -75,16 +61,5 @@ const page = {
     height: auto;
     max-height: 90%;
     filter: drop-shadow(0 12px 22px var(--shadow));
-  }
-
-  @media (max-width: 720px) {
-    .top {
-      padding: 52px 0 72px;
-    }
-
-    .cards {
-      grid-template-columns: minmax(0, 1fr);
-      margin-top: 40px;
-    }
   }
 </style>

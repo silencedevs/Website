@@ -33,8 +33,7 @@ for (const url of ['https://silencedevs.github.io/Website/', 'https://silencedev
       assert.equal(files.length, SINGLE_PAGES + 2 + languages.length * (games.length + projects.length + 4) + languages.length + games.length + projects.length + 4);
       const home = await readFile(resolve(out, 'index.html'), 'utf8');
       assert.match(home, /<title>Silence Scripts · /);
-      const homeKeywords = home.match(/<meta name="keywords" content="([^"]+)"/)[1].split(', ');
-      for (const phrase of ['silence script', 'silence scripts', 'silent script', 'silent scripts', 'silence scrip', 'silence skript', 'silense script', 'silence script muscle legends', 'muscle legend script', 'tap simulator reborn script', 'steal an egg script']) assert.ok(homeKeywords.includes(phrase), `Missing search phrase: ${phrase}`);
+      assert.ok(!home.includes('name="keywords"'));
       assert.ok(home.includes('"alternateName":["Silence Script"'));
       for (const file of files) assert.match((await readFile(file, 'utf8')).match(/<title>([^<]+)/)[1], /^Silence Scripts · | · Silence Scripts$/, file);
       assert.doesNotMatch(home, /privately maintained hobby project|private hobby project/);
@@ -50,20 +49,21 @@ for (const url of ['https://silencedevs.github.io/Website/', 'https://silencedev
         assert.ok(detail.includes('max-image-preview:large'));
         assert.ok(detail.includes(`<meta property="og:title" content="${game.name} Script">`), game.name);
       }
-      assert.equal(games.length, 4);
+      assert.equal(games.length, 10);
       const reborn = await readFile(resolve(out, "games/72858262610964/index.html"), "utf8");
       assert.match(reborn, /Tap Simulator Reborn/);
-      for (const feature of ["Auto Tap", "Auto Enchant", "Anti Lag", "Total Coins"]) assert.ok(reborn.includes(feature), `Missing Reborn feature: ${feature}`);
-      assert.match(reborn, /Scripts\/TapSimulatorReborn\/Main\.luau/);
+      for (const feature of ["Auto Tap", "Auto Enchant", "Smart Anti Lag", "Auto Colosseum"]) assert.ok(reborn.includes(feature), `Missing Reborn feature: ${feature}`);
+      assert.match(reborn, /Scripts\/TapSimulatorReborn\/TapSimulatorReborn\.luau/);
       for (const id of ['loader', 'projects', 'team']) assert.ok(home.includes(`<section class="section" id="${id}"`), id);
       assert.ok(plain(home).includes(site.loader));
       for (const code of languages) {
-        const page = await readFile(resolve(out, code, 'home/index.html'), 'utf8');
+        const page = await readFile(resolve(out, code === 'en' ? '' : `${code}/home`, 'index.html'), 'utf8');
         const texts = JSON.parse(await readFile(new URL(`../src/i18n/${code}.json`, import.meta.url), 'utf8'));
         assert.ok(page.includes(`<html lang="${code}"`));
         assert.ok(plain(page).includes(texts.footer.independent), code);
-        const folder = `${code}/`;
-        assert.ok(page.includes(`<link rel="canonical" href="${new URL(`${folder}home/`, site.url).href}"`), code);
+        const folder = code === 'en' ? '' : `${code}/`;
+        const start = code === 'en' ? '' : `${folder}home/`;
+        assert.ok(page.includes(`<link rel="canonical" href="${new URL(start, site.url).href}"`), code);
         for (const [address, title] of [['games/', texts.games.title], ['projects/', texts.projects], ['executors/', texts.executors.title]]) {
           const subpage = await readFile(resolve(out, folder, address, 'index.html'), 'utf8');
           assert.ok(subpage.includes(`<html lang="${code}"`));
@@ -73,13 +73,13 @@ for (const url of ['https://silencedevs.github.io/Website/', 'https://silencedev
           assert.ok(page.includes(`href="${base}${folder}${address}"`), `${code} links to ${address}`);
         }
       }
-      const gamesIndex = await readFile(resolve(out, 'en/games/index.html'), 'utf8');
+      const gamesIndex = await readFile(resolve(out, 'games/index.html'), 'utf8');
       for (const game of games) assert.ok(gamesIndex.includes(`games/${game.gameId}/`), game.name);
-      const projectsIndex = await readFile(resolve(out, 'en/projects/index.html'), 'utf8');
+      const projectsIndex = await readFile(resolve(out, 'projects/index.html'), 'utf8');
       for (const project of projects) assert.ok(projectsIndex.includes(`projects/${project.slug}/`), project.name);
-      const executorsPage = await readFile(resolve(out, 'en/executors/index.html'), 'utf8');
+      const executorsPage = await readFile(resolve(out, 'executors/index.html'), 'utf8');
       for (const { executors } of JSON.parse(await readFile(new URL('../data/executors.json', import.meta.url), 'utf8'))) for (const executor of executors) assert.ok(executorsPage.includes(`href="${executor.url}"`), executor.name);
-      assert.ok(home.includes(`href="${base}en/projects/"`), 'The header leads to the projects page');
+      assert.ok(home.includes(`href="${base}projects/"`), 'The header leads to the projects page');
       for (const game of games) assert.match(await readFile(resolve(out, `games/${game.gameId}/index.html`), 'utf8'), /id="loader"/);
       for (const file of files) {
         assert.doesNotMatch((await readFile(file, 'utf8')).replace(/<script[^>]*>[\s\S]*?<\/script>|<pre[\s\S]*?<\/pre>/g, ''), /\{(link|count|game|games|summary|features|projects|systems|executors)\}|&lt;\/?\d&gt;/, file);
@@ -114,20 +114,24 @@ for (const url of ['https://silencedevs.github.io/Website/', 'https://silencedev
         const described = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((schema) => JSON.parse(schema[1])).find((entry) => entry['@type'] === 'WebPage');
         if (!html.includes('content="noindex"')) assert.equal(described?.primaryImageOfPage.url, social, file);
       }
-      const moved = { '': 'en/home/', 'en/': 'en/home/', 'de/': 'de/home/', 'home/': 'en/home/', 'games/': 'en/games/', 'games/3623096087/': 'en/games/3623096087/', 'projects/': 'en/projects/', 'executors/': 'en/executors/' };
+      const moved = { 'home/': '', 'en/': '', 'de/': 'de/home/', 'en/home/': '', 'en/games/': 'games/', 'en/games/3623096087/': 'games/3623096087/', 'en/projects/': 'projects/', 'en/executors/': 'executors/' };
       for (const [from, to] of Object.entries(moved)) {
         const old = await readFile(resolve(out, from, 'index.html'), 'utf8');
         assert.ok(old.includes(`content="0; url=${base}${to}"`), `${from} leads to ${to}`);
         assert.ok(old.includes(`<link rel="canonical" href="${new URL(to, site.url).href}"`), from);
-        assert.ok(!(await readFile(resolve(out, to, 'index.html'), 'utf8')).includes('location.replace'), `${to} stays`);
+        const page = await readFile(resolve(out, to, 'index.html'), 'utf8');
+        assert.ok(!page.includes('http-equiv="refresh"'), `${to} stays`);
+        // Only visitors who want another language leave the English pages.
+        assert.equal(page.includes("if (language !== 'en') location.replace"), !to.startsWith('de/'), to);
+        assert.ok(!old.includes("if (language !== 'en')"), from);
       }
       const pictures = new Set();
-      for (const address of ['home/', 'games/', 'projects/', 'executors/', ...games.map((game) => `games/${game.gameId}/`), ...projects.map((project) => `projects/${project.slug}/`)]) pictures.add((await readFile(resolve(out, 'en', address, 'index.html'), 'utf8')).match(/property="og:image" content="([^"]+)"/)[1]);
+      for (const address of ['', 'games/', 'projects/', 'executors/', ...games.map((game) => `games/${game.gameId}/`), ...projects.map((project) => `projects/${project.slug}/`)]) pictures.add((await readFile(resolve(out, address, 'index.html'), 'utf8')).match(/property="og:image" content="([^"]+)"/)[1]);
       assert.equal(pictures.size, 4 + games.length + projects.length, 'Every page has its own preview picture');
       const sitemap = await readFile(resolve(out, 'sitemap.xml'), 'utf8');
       assert.equal((sitemap.match(/<loc>/g) || []).length, languages.length * (games.length + projects.length + 4));
       assert.ok(sitemap.includes(site.url));
-      assert.ok(sitemap.includes(new URL("en/games/72858262610964/", site.url).href));
+      assert.ok(sitemap.includes(`<loc>${new URL("games/72858262610964/", site.url).href}</loc>`));
       assert.ok((await readFile(resolve(out, "robots.txt"), "utf8")).includes(`Sitemap: ${site.url}sitemap.xml`));
       assert.ok((await stat(resolve(out, 'index.html'))).isFile());
       assert.ok((await stat(resolve(out, '.nojekyll'))).isFile());

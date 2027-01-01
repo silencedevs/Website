@@ -16,11 +16,10 @@
   "team": "Holdet",
   "hero": {
     "worksIn": "Virker med",
-    "picture": "Silence-menuen åben på fanen Indstillinger"
+    "picture": "Silence-menuen"
   },
   "script": {
     "loader": "Loaderen",
-    "picture": "Silence-loaderen, der venter på en nøgle",
     "open": "Join et af de spil, vi understøtter",
     "run": "Kør det her i din executor",
     "key": "Hent nøglen på vores {link}",
@@ -65,7 +64,11 @@
     "code": "Se koden",
     "changelog": "Changelog",
     "version": "Version",
-    "all": "Alle spil"
+    "outdated": "Forældet",
+    "all": "Alle spil",
+    "search": "Søg",
+    "none": "Intet spil fundet",
+    "request": "Ønsk et spil"
   },
   "executors": {
     "title": "Executors",
@@ -85,11 +88,23 @@
     "pageAbout": "Open source Roblox-projekter fra Silence: {projects}",
     "intro": "Det, vi laver ud over vores scripts, alt sammen open source",
     "code": "Se på GitHub",
-    "all": "Alle projekter"
+    "all": "Alle projekter",
+    "none": "Intet projekt fundet"
   },
   "missing": {
     "title": "Siden blev ikke fundet",
     "text": "Siden findes ikke, eller den er flyttet",
     "home": "Gå til forsiden"
+  },
+  "questions": {
+    "title": "Spørgsmål",
+    "what": "Hvad kan Silence-scriptet til {game}?",
+    "whatAnswer": "{summary}. De vigtigste funktioner er {features}.",
+    "free": "Er {game}-scriptet gratis?",
+    "freeAnswer": "Ja, det koster ikke noget. Det er open source, så alle kan læse koden på GitHub.",
+    "key": "Skal man bruge en nøgle til {game}-scriptet?",
+    "keyAnswer": "Ja. Du får nøglen gratis på vores {link}.",
+    "phone": "Virker scriptet på mobilen?",
+    "phoneAnswer": "Ja. Menuen passer også til små skærme. Du skal bruge en executor til din enhed, og du finder et udvalg under {executors}."
   }
 }

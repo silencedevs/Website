@@ -1,0 +1,157 @@
+---
+import PageTitle from './PageTitle.astro';
+import Search from './Search.astro';
+import { getTexts } from '../i18n';
+
+interface Props {
+  language: string;
+  title: string;
+  intro: string;
+  none: string;
+}
+
+const { language, title, intro, none } = Astro.props;
+const texts = getTexts(language);
+---
+
+<div class="wrap top">
+  <div class="head">
+    <PageTitle title={title}>{intro}</PageTitle>
+    <Search label={texts.games.search} close={texts.languageHint.close} />
+  </div>
+  <div class="cards"><slot /></div>
+  <div class="none" role="status" hidden>
+    <p>{none}</p>
+    <slot name="none" />
+  </div>
+</div>
+
+<script>
+  const head = document.querySelector<HTMLElement>('.head')!;
+  const update = () => {
+    head.classList.toggle('stuck', head.getBoundingClientRect().top <= parseFloat(getComputedStyle(head).top));
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  new ResizeObserver(() => head.parentElement!.style.setProperty('--head', `${head.offsetHeight}px`)).observe(head);
+  update();
+  // The results start at the top, also when somebody searches further down.
+  head.addEventListener('input', () => {
+    if (head.classList.contains('stuck')) scrollTo({ top: 0, behavior: 'instant' });
+  });
+</script>
+
+<style>
+  .top {
+    --space: 32px;
+    --end: 96px;
+    --room: max(0px, 100svh - var(--header-height) - var(--head, 100svh) - var(--end));
+    padding: 52px 0 var(--end);
+  }
+
+  /* Stays below the header while the cards scroll away beneath it. The room below lets it leave together with the last card, once the footer appears. */
+  .head {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 2;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: var(--room);
+    padding-block: var(--space);
+  }
+
+  /* The same picture as behind the page, so that only the cards seem to move. Reaches behind the header, which would show them blurred. */
+  .head::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--header-height) * -1) calc(50% - 50vw) -20px;
+    z-index: -1;
+    background: url('../assets/background.webp') center / cover no-repeat fixed;
+    mask: linear-gradient(#000 calc(100% - 28px), transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .stuck::before {
+    opacity: 1;
+  }
+
+  /* iPhones cannot keep a picture in place, so it starts at the top of the window here. */
+  @media (hover: none) {
+    .head::before {
+      background: url('../assets/background.webp') top center / auto 100lvh no-repeat;
+    }
+  }
+
+  @media (hover: none) and (min-aspect-ratio: 1920 / 1080) {
+    .head::before {
+      background-size: 100% auto;
+    }
+  }
+
+  @media (max-height: 560px) {
+    .top {
+      --room: 0px;
+    }
+
+    .head {
+      position: relative;
+      top: 0;
+    }
+
+    .head::before {
+      content: none;
+    }
+  }
+
+  .cards > :global([hidden]) {
+    display: none;
+  }
+
+  .none:not([hidden]) {
+    display: grid;
+    justify-items: center;
+    gap: 22px;
+    padding: 72px 0;
+    font-size: 21px;
+    font-weight: 600;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: calc(20px - var(--room));
+  }
+
+  .cards > :global(*) {
+    scroll-margin-top: 260px;
+  }
+
+  @media (max-width: 720px) {
+    .top {
+      --space: 20px;
+      --end: 72px;
+      padding-top: 32px;
+    }
+
+    .head :global(game-search) {
+      top: var(--space);
+    }
+
+    .head :global(h1) {
+      padding-inline-end: 68px;
+      transition: opacity 0.2s;
+    }
+
+    .head:has(:global(.opened)) :global(h1) {
+      opacity: 0;
+    }
+
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -4,10 +4,31 @@
 const speculation = JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] });
 ---
 
+{/* Has to be known before the page is shown for the first time, so it does not wait for the other styles. */}
+<style is:inline>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+
+  /* A link to a part of another page arrives right there, without scrolling down from the top. */
+  .arriving {
+    scroll-behavior: auto !important;
+  }
+</style>
+{/* Without its content, the new page would have nothing that could slide in. */}
+<link rel="expect" href="#main" blocking="render" />
 <script is:inline type="speculationrules" set:html={speculation} />
 <script is:inline>
   {
     const root = document.documentElement;
+    if (location.hash) {
+      const arrive = () => root.classList.remove('arriving');
+      root.classList.add('arriving');
+      addEventListener('load', () => setTimeout(arrive, 100), { once: true });
+      ['pointerdown', 'keydown'].forEach((name) => addEventListener(name, arrive, { once: true, capture: true }));
+    }
     // The order of the tabs in the header. A single game or project comes right after its tab.
     const tabs = ['home', 'games', 'projects', 'executors'];
     const place = () => {
@@ -34,19 +55,21 @@ const speculation = JSON.stringify({ prefetch: [{ where: { href_matches: '/*' },
       const from = JSON.parse(sessionStorage.getItem('turn') ?? 'null') ?? { place: place(), scroll: 0 };
       const direction = Math.sign(place() - from.place) * (root.dir === 'rtl' ? -1 : 1);
       root.style.setProperty('--turn', direction);
+      // The page already moves in, so nothing on it has to appear on its own.
+      root.classList.add('turned');
       viewTransition.ready.then(() => root.style.setProperty('--left-at', `${scrollY - from.scroll}px`)).catch(() => {});
       turn(viewTransition);
+      // The moving pictures of the page catch every click. It ends the animation and goes to what lies below.
+      addEventListener('click', ({ target, clientX, clientY }) => {
+        if (target !== root || !root.classList.contains('turning')) return;
+        viewTransition.skipTransition();
+        viewTransition.finished.finally(() => document.elementFromPoint(clientX, clientY)?.closest('a, button, label')?.click());
+      });
     });
   }
 </script>
 
 <style is:global>
-  @media (prefers-reduced-motion: no-preference) {
-    @view-transition {
-      navigation: auto;
-    }
-  }
-
   .turning main {
     view-transition-name: page;
   }

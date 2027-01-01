@@ -1,0 +1,183 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+  close: string;
+}
+
+const { label, close } = Astro.props;
+---
+
+<game-search>
+  <button class="open" type="button" aria-label={label} aria-expanded="false"><Icon name="search" /></button>
+  <input type="search" placeholder={label} aria-label={label} enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" />
+  <button class="close" type="button" aria-label={close}><Icon name="close" /></button>
+</game-search>
+
+<script>
+  import { search } from '../lib/search';
+
+  const field = document.querySelector<HTMLElement>('game-search')!;
+  const input = field.querySelector('input')!;
+  const opener = field.querySelector<HTMLButtonElement>('.open')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('.cards > .card')];
+  const none = document.querySelector<HTMLElement>('.none')!;
+  const entries = cards.map((card) => ({ name: card.querySelector('h2')!.textContent, features: card.querySelector('p')!.textContent }));
+
+  const filter = () => {
+    const found = new Set(search(input.value, entries));
+    cards.forEach((card, index) => { card.hidden = !found.has(index); });
+    none.hidden = found.size > 0;
+    field.classList.toggle('filled', input.value !== '');
+  };
+
+  const setOpen = (open: boolean) => {
+    field.classList.toggle('opened', open);
+    opener.setAttribute('aria-expanded', String(open));
+  };
+
+  const clear = () => {
+    input.value = '';
+    filter();
+  };
+
+  input.addEventListener('input', filter);
+  input.addEventListener('focus', () => setOpen(true));
+  input.addEventListener('blur', () => { if (!input.value) setOpen(false); });
+  input.addEventListener('keydown', ({ key }) => {
+    if (key === 'Enter') input.blur();
+    if (key !== 'Escape') return;
+    clear();
+    input.blur();
+  });
+  // Without this, pressing a button would take the focus away and close the field first.
+  field.addEventListener('pointerdown', (event) => { if (event.target !== input) event.preventDefault(); });
+  opener.addEventListener('click', () => {
+    setOpen(true);
+    input.focus();
+  });
+  field.querySelector('.close')!.addEventListener('click', () => {
+    clear();
+    input.blur();
+    setOpen(false);
+  });
+  // The browser keeps the text when somebody comes back to this page.
+  addEventListener('pageshow', () => {
+    filter();
+    setOpen(input.value !== '');
+  });
+</script>
+
+<style>
+  game-search {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: 300px;
+    height: 52px;
+    border-radius: 26px;
+    background: var(--panel);
+    box-shadow: inset 0 0 0 1px var(--edge);
+    color: var(--soft);
+    transition: box-shadow 0.2s;
+  }
+
+  game-search:focus-within {
+    box-shadow: inset 0 0 0 1px var(--soft);
+  }
+
+  button {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    font-size: 18px;
+    cursor: pointer;
+    transition: color 0.2s, opacity 0.2s, visibility 0.2s;
+  }
+
+  @media (hover: hover) {
+    button:hover {
+      color: var(--ink);
+    }
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 17px;
+    appearance: none;
+  }
+
+  input::placeholder {
+    color: var(--soft);
+    opacity: 1;
+  }
+
+  input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .close {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .filled .close {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  @media (max-width: 720px) {
+    game-search {
+      position: absolute;
+      inset-inline-end: 0;
+      top: 0;
+      width: 52px;
+      overflow: hidden;
+      transition: width 0.45s var(--settle), box-shadow 0.2s;
+    }
+
+    input {
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .opened {
+      width: 100%;
+    }
+
+    .opened input,
+    .opened .close {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  @media (scripting: none) {
+    game-search {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    game-search {
+      transition: none;
+    }
+  }
+</style>

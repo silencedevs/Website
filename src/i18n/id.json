@@ -16,11 +16,10 @@
   "team": "Tim",
   "hero": {
     "worksIn": "Bisa dipakai di",
-    "picture": "Menu Silence yang terbuka di tab Preferensi"
+    "picture": "Menu Silence"
   },
   "script": {
     "loader": "Loader-nya",
-    "picture": "Loader Silence sedang menunggu key",
     "open": "Masuk ke salah satu game yang didukung",
     "run": "Jalankan ini di executor kamu",
     "key": "Ambil key-nya di {link} kami",
@@ -65,7 +64,11 @@
     "code": "Lihat kodenya",
     "changelog": "Catatan perubahan",
     "version": "Versi",
-    "all": "Semua game"
+    "outdated": "Usang",
+    "all": "Semua game",
+    "search": "Cari",
+    "none": "Game tidak ditemukan",
+    "request": "Minta game"
   },
   "executors": {
     "title": "Executor",
@@ -85,11 +88,23 @@
     "pageAbout": "Proyek Roblox open source dari Silence: {projects}",
     "intro": "Yang kami buat selain script, semuanya open source",
     "code": "Lihat di GitHub",
-    "all": "Semua proyek"
+    "all": "Semua proyek",
+    "none": "Proyek tidak ditemukan"
   },
   "missing": {
     "title": "Halaman tidak ditemukan",
     "text": "Halaman ini tidak ada, atau sudah dipindahkan",
     "home": "Ke halaman utama"
+  },
+  "questions": {
+    "title": "Pertanyaan umum",
+    "what": "Script {game} dari Silence bisa apa saja?",
+    "whatAnswer": "{summary}. Fitur utamanya adalah {features}.",
+    "free": "Apakah script {game} gratis?",
+    "freeAnswer": "Ya, gratis tanpa biaya apa pun. Script-nya open source, jadi siapa saja bisa melihat kodenya di GitHub.",
+    "key": "Apakah script {game} butuh key?",
+    "keyAnswer": "Ya. Kamu bisa ambil key-nya gratis di {link} kami.",
+    "phone": "Apakah bisa dipakai di HP?",
+    "phoneAnswer": "Bisa. Menunya juga pas di layar kecil. Kamu butuh executor yang cocok untuk perangkatmu, dan pilihannya bisa dilihat di halaman {executors}."
   }
 }

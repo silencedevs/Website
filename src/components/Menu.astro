@@ -1,76 +1,112 @@
 ---
-// The menu of the script as a working picture: the sidebar slides, and the window buttons close, minimise and maximise.
+// A menu as a working picture: the sidebar slides, and the window buttons close, minimise and maximise.
+// Its pictures lie in assets/shots/<name>. The script hub has no sidebar and brings its own page instead.
 // On touch devices it is only a picture, because its buttons would be too small for fingers.
 // All lengths are the menu's own points. A window is 860 x 580 of them, and --u is the size of one on the page.
 import close from '../assets/icons/window-close.png';
 import expand from '../assets/icons/window-expand.png';
 import minimise from '../assets/icons/window-minimize.png';
 import shrink from '../assets/icons/window-shrink.png';
-import logo from '../assets/logo.png';
 import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
+import Glass from './Glass.astro';
 import Screenshot from './Screenshot.astro';
+import SeasonalLogo from './SeasonalLogo.astro';
 import Secret from './Secret.astro';
-import Tilt from './Tilt.astro';
 import { links } from '../lib/links';
 
 interface Props {
   language: string;
+  name?: string;
+  /** The small line below "Silence". */
+  title: string;
   alt: string;
-  /** Does not lean towards the mouse, for when something lies in front of the menu. */
-  still?: boolean;
 }
 
-const { language, alt, still = false } = Astro.props;
-const Frame = still ? 'div' : Tilt;
-const size = { widths: [640, 960, 1774], sizes: '(max-width: 940px) 100vw, 675px', eager: true };
-const titles = ['beside-sidebar', 'beside-button'];
+const { language, name, title, alt } = Astro.props;
+const whole = !name;
+const page = `${name}/page`;
+const size = { widths: [640, 960, 1774], sizes: '(max-width: 940px) 100vw, 675px', eager: true, quality: 90 };
+const titles = whole ? ['beside-bubble'] : ['beside-sidebar', 'beside-button'];
 const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
 ---
 
-<menu-window dir="ltr">
+{/* The photographed menus are only there from left to right. */}
+<menu-window dir={whole ? undefined : 'ltr'}>
   <div class="frame">
-    <Frame>
-      <div class="window">
-        <div class="surface"></div>
-        {/* The page was photographed without the sidebar. Cut into parts, it can make room for it. */}
-        <Screenshot class="page controls-side" name="page" language={language} alt={alt} {...size} />
-        <Screenshot class="page label-side" name="page" language={language} alt="" {...size} />
-        <Screenshot class="page title" name="page" language={language} alt="" {...size} />
-        <div class="stage">
-          <Screenshot class="sidebar" name="sidebar" language={language} alt="" widths={[280, 577]} sizes="(max-width: 940px) 33vw, 220px" eager />
-        </div>
-        <div class="header" aria-hidden="true">
-          {titles.map((place) => (
-            <div class:list={['name', place]}>
-              <Image src={logo} alt="" width={96} height={96} loading="eager" />
-              <b>Silence</b>
-              <span>Muscle Legends V5.0.0</span>
-            </div>
-          ))}
-          <span class="round glass" data-menu="sidebar">
+    <div class:list={['window', { whole }]}>
+      <div class="surface"></div>
+      {whole ? <div role="img" aria-label={alt}><slot /></div> : (
+        <>
+          {/* The page was photographed without the sidebar. Cut into parts, it can make room for it. */}
+          <Screenshot class="page controls-side" name={page} language={language} alt={alt} {...size} />
+          <Screenshot class="page label-side" name={page} language={language} alt="" {...size} />
+          <Screenshot class="page title" name={page} language={language} alt="" {...size} />
+          <div class="stage">
+            <Screenshot class="sidebar" name={`${name}/sidebar`} language={language} alt="" widths={[280, 577]} sizes="(max-width: 940px) 33vw, 220px" eager />
+          </div>
+        </>
+      )}
+      <div class="header" aria-hidden="true">
+        {titles.map((place) => (
+          <div class:list={['name', place]}>
+            <SeasonalLogo />
+            <b>Silence</b>
+            <span>{title}</span>
+          </div>
+        ))}
+        {!whole && (
+          <Glass as="span" class="round" data-menu="sidebar">
             <svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /></svg>
-          </span>
-          <span class="bubble glass">
-            <span class="dot close" data-menu="close"><i style={glyph(close)}></i></span>
-            <span class="dot minimise" data-menu="minimise"><i style={glyph(minimise)}></i></span>
-            <span class="dot maximise" data-menu="maximise"><i class="grow" style={glyph(expand)}></i><i class="shrink" style={glyph(shrink)}></i></span>
-          </span>
-        </div>
-        <Secret area={[88.3, 1.8, 4.6, 6.8]} href={links.discord} />
-        <Secret area={[93.5, 1.8, 4.6, 6.8]} href={links.repository} />
-        <span class="icon" data-menu="restore" aria-hidden="true"><Image src={logo} alt="" width={176} height={176} loading="eager" /></span>
+          </Glass>
+        )}
+        <Glass still as="span" class="bubble">
+          <span class="dot close" data-menu="close"><i style={glyph(close)}></i></span>
+          <span class="dot minimise" data-menu="minimise"><i style={glyph(minimise)}></i></span>
+          <span class="dot maximise" data-menu="maximise"><i class="grow" style={glyph(expand)}></i><i class="shrink" style={glyph(shrink)}></i></span>
+        </Glass>
       </div>
-    </Frame>
+      {!whole && <Secret area={[88.3, 1.8, 4.6, 6.8]} href={links.discord} />}
+      {!whole && <Secret area={[93.5, 1.8, 4.6, 6.8]} href={links.repository} />}
+      <span class="app" aria-hidden="true"><SeasonalLogo draggable="false" /></span>
+    </div>
   </div>
 </menu-window>
 
 <script>
+  import { Spring, follow } from '../lib/spring';
+
   const RETURN_AFTER = 4000;
+  const CLOSE_FOR = 300;
   const COLLAPSE_AFTER = 4000;
+  const [WIDTH, HEIGHT] = [860, 580];
+  const RADIUS = 32;
+  const SHADOW = 90;
+  /** The size of the app icon, as a share of the height of the menu. */
+  const ICON = 0.12;
+  /** How far the icon stays away from what lies in front of the menu. */
+  const GAP = 14;
+
+  interface Spot { x: number; y: number }
+  interface Box extends Spot { width: number }
+
+  const mix = (from: number, to: number, share: number) => from + (to - from) * share;
+  const clamp = (value: number, low = 0, high = 1) => Math.min(Math.max(value, low), high);
 
   class MenuWindow extends HTMLElement {
     collapse = 0;
+    frame = this.querySelector<HTMLElement>('.frame')!;
+    window = this.querySelector<HTMLElement>('.window')!;
+    icon = this.querySelector<HTMLElement>('.app')!;
+    /** Where the icon lies, as a share of the menu. */
+    spot: Spot = { x: 0.5, y: 0.08 };
+    from: Box = { x: 0, y: 0, width: 0 };
+    to: Box = { x: 0, y: 0, width: 0 };
+    drawn = 0;
+    // The numbers of SilenceUI. The size runs ahead of the position, which gives a soft arc.
+    grow = new Spring(1, 0.45, 0.9, () => this.draw());
+    size = new Spring(0, 0.42, 0.86, () => this.draw());
+    move = new Spring(0, 0.5, 0.84, () => this.draw());
+    press = new Spring(1, 0.3, 0.6, () => this.draw());
 
     connectedCallback() {
       const bubble = this.querySelector<HTMLElement>('.bubble')!;
@@ -83,18 +119,30 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
         if ((target as Element).closest('.bubble') && !this.classList.contains('expanded')) this.expand(true, COLLAPSE_AFTER);
         else if (action === 'sidebar') this.classList.toggle('wide');
         else if (action === 'close') this.close();
-        else if (action === 'minimise') this.classList.add('minimised');
-        else if (action === 'restore') this.classList.remove('minimised');
+        else if (action === 'minimise') this.minimise(true);
         else if (action === 'maximise') this.maximise(!this.classList.contains('maximised'));
       });
-      addEventListener('resize', () => this.maximise(false));
+      this.icon.addEventListener('pointerdown', (event) => this.drag(event));
+      addEventListener('resize', () => {
+        this.maximise(false, true);
+        // In a narrow window the menu is only a picture, so nobody could open it again.
+        if (this.classList.contains('minimised') && matchMedia('(max-width: 640px)').matches) this.minimise(false);
+        this.spot = this.beside(this.spot);
+        this.draw();
+      });
       addEventListener('keydown', ({ key }) => key === 'Escape' && this.maximise(false));
       // A click beside the large menu only makes it small again, except in the header, which stays usable.
+      let pressed: Element | null = null;
+      document.addEventListener('pointerdown', ({ target }) => { pressed = target as Element; }, true);
       document.addEventListener('click', (event) => {
-        const target = event.target as Element;
-        if (!this.classList.contains('maximised') || target.closest('.window, header')) return;
-        event.preventDefault();
-        event.stopPropagation();
+        const isHidden = ['minimised', 'closed'].some((name) => this.classList.contains(name));
+        // Glass that was pulled out of the menu and let go there is no click beside it.
+        if (!this.classList.contains('maximised') || isHidden || [event.target as Element, pressed].some((place) => place?.closest('.window, header'))) return;
+        const isInView = this.window.getBoundingClientRect().bottom > document.querySelector('header')!.getBoundingClientRect().bottom;
+        if (isInView) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
         this.maximise(false);
       }, true);
     }
@@ -108,56 +156,139 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
     close() {
       this.classList.add('closed');
       this.expand(false);
-      setTimeout(() => {
-        this.maximise(false);
-        this.classList.remove('closed');
-      }, RETURN_AFTER);
+      setTimeout(() => this.maximise(false, true), CLOSE_FOR);
+      setTimeout(() => this.classList.remove('closed'), RETURN_AFTER);
+    }
+
+    /** The place of the menu right now, also while it grows. */
+    get box(): Box {
+      const { from, to, grow: { value } } = this;
+      return { x: mix(from.x, to.x, value), y: mix(from.y, to.y, value), width: mix(from.width, to.width, value) };
+    }
+
+    draw() {
+      const { frame, window, icon, size, move, press } = this;
+      const resized = this.classList.contains('maximised') || this.classList.contains('resizing');
+      if (!resized) this.from = this.to = { x: 0, y: 0, width: this.clientWidth };
+      const box = this.box;
+      const shrink = resized ? box.width / this.drawn : 1;
+      frame.style.translate = resized ? `${box.x}px ${box.y}px` : '';
+      frame.style.scale = resized ? String(shrink) : '';
+
+      const shrunk = size.value !== 0 || move.value !== 0 || size.moving || move.moving;
+      this.classList.toggle('morphing', shrunk);
+      if (!shrunk) {
+        ['translate', 'scale', 'clip-path'].forEach((name) => window.style.removeProperty(name));
+        icon.style.opacity = '';
+        return;
+      }
+      // Shrinking by a constant ratio looks even to the eye. A linear change would rush at the end.
+      const unit = box.width / WIDTH;
+      const [width, height, side] = [box.width, HEIGHT * unit, this.clientHeight * ICON];
+      const zoom = (side / height) ** size.value;
+      const hidden = (width - (width * (side / width) ** size.value) / zoom) / 2;
+      const spread = SHADOW * unit * (1 - clamp(size.value * 3));
+      const radius = mix(RADIUS * unit, side * 0.25, clamp(size.value)) / zoom;
+      const x = (this.spot.x * this.clientWidth - box.x - width / 2) * move.value;
+      const y = (this.spot.y * this.clientHeight - box.y - height / 2) * move.value;
+      const fade = clamp((size.value - 0.35) / 0.4);
+      window.style.translate = `${x / shrink}px ${y / shrink}px`;
+      window.style.scale = String(zoom * press.value);
+      window.style.clipPath = `inset(${-spread / shrink}px ${(hidden - spread) / shrink}px round ${radius / shrink}px)`;
+      icon.style.opacity = String(fade * fade * (3 - 2 * fade));
+    }
+
+    /** Like swiping an app home on an iPad: the window shrinks into the square icon of the app. */
+    minimise(minimised: boolean) {
+      this.expand(false);
+      this.classList.toggle('minimised', minimised);
+      this.classList.remove('settled');
+      const done = () => {
+        if (!this.size.moving && !this.move.moving) this.classList.toggle('settled', minimised);
+      };
+      const target = minimised ? 1 : 0;
+      this.size.to(target, minimised ? 0.42 : 0.45, minimised ? 0.86 : 0.9, done);
+      this.move.to(target, minimised ? 0.5 : 0.42, minimised ? 0.84 : 0.92, done);
+    }
+
+    /** Keeps the icon beside the element in front of the menu. It slides along the side it came from. */
+    beside(spot: Spot): Spot {
+      const block = this.parentElement?.querySelector<HTMLElement>('[data-before-menu]');
+      if (!block) return spot;
+      const reach = (ICON * this.clientHeight) / 2 + GAP;
+      const right = (block.offsetLeft + block.offsetWidth + reach) / this.clientWidth;
+      const top = (block.offsetTop - reach) / this.clientHeight;
+      if (spot.x >= right || spot.y <= top) return spot;
+      return this.spot.y > top + 0.001 ? { ...spot, x: right } : { ...spot, y: top };
+    }
+
+    /** The icon can be moved around where the menu lies. Without moving it, the menu opens again. */
+    drag(event: PointerEvent) {
+      if (event.button || !this.classList.contains('minimised')) return;
+      event.preventDefault();
+      const start = { ...this.spot };
+      const side = { x: (ICON * this.clientHeight) / this.clientWidth / 2, y: ICON / 2 };
+      let moved = false;
+      this.press.to(0.9, 0.2, 0.8);
+      follow(event, (x, y) => {
+        moved ||= Math.hypot(x, y) > 6;
+        if (!moved) return;
+        this.spot = this.beside({
+          x: clamp(start.x + x / this.clientWidth, side.x, 1 - side.x),
+          y: clamp(start.y + y / this.clientHeight, side.y, 1 - side.y),
+        });
+        this.draw();
+      }, () => {
+        this.press.to(1, 0.35, 0.6);
+        if (!moved) this.minimise(false);
+      });
     }
 
     // All lengths follow the width of the frame. Without this, every part would glide to its new place on its own.
-    layOut(frame: HTMLElement, width: string) {
+    layOut(width: number) {
+      this.drawn = width;
       this.classList.add('instant');
-      frame.style.width = width;
-      frame.getBoundingClientRect();
+      this.frame.style.width = width ? `${width}px` : '';
+      this.frame.getBoundingClientRect();
       this.classList.remove('instant');
     }
 
     // Fills the space below the header. The large menu is laid out in its real size, so that everything stays sharp.
-    maximise(maximised: boolean) {
-      if (maximised === this.classList.contains('maximised')) return;
-      const frame = this.querySelector<HTMLElement>('.frame')!;
+    maximise(maximised: boolean, instant = false) {
+      if (maximised === this.classList.contains('maximised') && !(instant && this.classList.contains('resizing'))) return;
       const { left, top, width, height } = this.getBoundingClientRect();
-      const now = frame.getBoundingClientRect();
-      const from = { translate: `${now.left - left}px ${now.top - top}px`, width: now.width };
-      const to = { translate: '0px 0px', width };
+      const from = this.classList.contains('maximised') || this.classList.contains('resizing') ? this.box : { x: 0, y: 0, width };
+      const to = { x: 0, y: 0, width };
 
       if (maximised) {
         const header = document.querySelector('header')!.getBoundingClientRect().bottom;
         const [roomX, roomY] = [document.documentElement.clientWidth, innerHeight - header];
         const margin = Math.min(48, roomX * 0.04);
         to.width = Math.round(Math.max(width, Math.min(roomX - margin, ((roomY - margin) * width) / height)));
-        to.translate = `${Math.round(roomX / 2 - left - to.width / 2)}px ${Math.round(header + (roomY - (to.width * height) / width) / 2 - top)}px`;
+        to.x = Math.round(roomX / 2 - left - to.width / 2);
+        to.y = Math.round(header + (roomY - (to.width * height) / width) / 2 - top);
       }
 
       this.classList.toggle('maximised', maximised);
-      const drawn = Math.max(from.width, to.width);
-      this.layOut(frame, `${drawn}px`);
-      frame.getAnimations().forEach((animation) => animation.cancel());
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const animation = frame.animate(
-        [from, to].map(({ translate, width: size }) => ({ translate, scale: String(size / drawn) })),
-        { duration: reduced ? 0 : 600, easing: getComputedStyle(this).getPropertyValue('--settle') },
-      );
-      frame.style.translate = maximised ? to.translate : '';
       this.classList.add('resizing');
-      animation.onfinish = () => {
+      [this.from, this.to] = [from, to];
+      this.layOut(Math.max(from.width, to.width));
+      this.grow.snap(0);
+      const done = () => {
         this.classList.remove('resizing');
-        if (!maximised) return this.layOut(frame, '');
+        if (!maximised) {
+          this.layOut(0);
+          return this.draw();
+        }
         // Loading the large pictures any earlier would make the animation stutter.
-        this.querySelectorAll<HTMLImageElement | HTMLSourceElement>('.page, .sidebar, picture:has(.page, .sidebar) source').forEach((image) => {
+        this.querySelectorAll<HTMLImageElement | HTMLSourceElement>('img.page, .sidebar, picture:has(.page, .sidebar) source').forEach((image) => {
           image.sizes = `${Math.round(to.width * (image.closest('.stage') ? 0.33 : 1))}px`;
         });
+        this.querySelectorAll<HTMLImageElement>('.tile [srcset]').forEach((image) => { image.sizes = `${Math.round(to.width * 0.31)}px`; });
       };
+      if (!instant) return this.grow.to(1, 0.45, 0.9, done);
+      this.grow.snap(1);
+      done();
     }
   }
 
@@ -166,12 +297,18 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
 
 <style>
   menu-window {
+    /* Turns sideways movement around where the page is read from right to left. */
+    --side: 1;
     display: block;
     position: relative;
     aspect-ratio: 860 / 580;
     cursor: default;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  menu-window:dir(rtl) {
+    --side: -1;
   }
 
   [data-menu],
@@ -190,35 +327,39 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
     container-type: inline-size;
     width: 100%;
     transform-origin: 0 0;
+    /* Stays as large as the menu was, also while that is only an icon. */
+    pointer-events: none;
   }
 
   .instant :global(*) {
     transition: none !important;
   }
 
-  .maximised :global(.card) {
-    transform: none;
-    will-change: auto;
-  }
-
   .window {
     --u: calc(100cqw / 860);
+    --surface: var(--menu-window);
     position: relative;
     aspect-ratio: 860 / 580;
+    pointer-events: auto;
     color: var(--menu-label);
     clip-path: inset(calc(-90 * var(--u)) round calc(32 * var(--u)));
-    transition: scale 0.6s var(--settle), translate 0.6s var(--settle), clip-path 0.6s var(--settle), visibility 0s;
+    transition: scale 0.5s var(--spring);
   }
 
-  .window > :not(.icon) {
-    transition: visibility 0s;
+  .whole {
+    --surface: var(--ui-window);
+  }
+
+  .morphing .window {
+    transition: none;
+    will-change: translate, scale;
   }
 
   .surface {
     position: absolute;
     inset: 0;
     border-radius: calc(33 * var(--u));
-    background: var(--menu-window);
+    background: var(--surface);
     /* Has to end before the window is cut off. */
     box-shadow: 0 calc(14 * var(--u)) calc(50 * var(--u)) rgb(0 0 0 / 0.4);
   }
@@ -275,7 +416,7 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
   .name {
     position: absolute;
     top: calc(15 * var(--u));
-    left: calc(84 * var(--u));
+    inset-inline-start: calc(84 * var(--u));
     display: grid;
     grid-template-columns: calc(32 * var(--u)) auto;
     column-gap: calc(8 * var(--u));
@@ -312,11 +453,15 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
   }
 
   .beside-button {
-    left: calc(130 * var(--u));
+    inset-inline-start: calc(130 * var(--u));
+  }
+
+  .beside-bubble {
+    inset-inline-start: calc(75 * var(--u));
   }
 
   .expanded .name {
-    translate: calc(42 * var(--u));
+    translate: calc(var(--side) * 42 * var(--u));
   }
 
   .expanded .beside-button {
@@ -334,33 +479,13 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
     transition-delay: 0s, 0.14s;
   }
 
-  .glass {
-    position: absolute;
-    border-radius: 999px;
-    background: var(--menu-glass);
-    box-shadow: 0 calc(4 * var(--u)) calc(14 * var(--u)) rgb(0 0 0 / 0.12);
-  }
-
-  .glass::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: max(1px, calc(1.2 * var(--u)));
-    background: var(--menu-rim);
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    pointer-events: none;
-  }
-
   .round {
     top: calc(12 * var(--u));
     left: calc(80 * var(--u));
-    display: grid;
-    place-items: center;
     width: calc(38 * var(--u));
     height: calc(38 * var(--u));
     translate: calc(224 * var(--u));
-    transition: translate 0.6s var(--settle), scale 0.35s var(--bounce);
+    transition: translate 0.6s var(--settle);
   }
 
   .wide .round {
@@ -369,11 +494,7 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
 
   .wide.expanded .round {
     translate: calc(38 * var(--u));
-    transition: translate 0.4s var(--bounce), scale 0.35s var(--bounce);
-  }
-
-  .round:active {
-    scale: 1.14;
+    transition: translate 0.4s var(--bounce);
   }
 
   .round svg {
@@ -387,11 +508,11 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
 
   .bubble {
     top: calc(31 * var(--u));
-    left: calc(22 * var(--u));
+    inset-inline-start: calc(22 * var(--u));
     width: calc(41 * var(--u));
     height: calc(22 * var(--u));
     translate: 0 -50%;
-    transition: width 0.4s var(--bounce), height 0.4s var(--bounce), top 0.4s var(--bounce), left 0.4s var(--bounce);
+    transition: width 0.4s var(--bounce), height 0.4s var(--bounce), top 0.4s var(--bounce), inset-inline-start 0.4s var(--bounce);
   }
 
   /* Also reacts a little around the bubble. */
@@ -403,7 +524,7 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
   }
 
   .expanded .bubble {
-    left: calc(14 * var(--u));
+    inset-inline-start: calc(14 * var(--u));
     width: calc(92 * var(--u));
     height: calc(36 * var(--u));
   }
@@ -416,13 +537,13 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
     width: var(--size);
     height: var(--size);
     border-radius: 50%;
-    translate: calc(var(--place) * 10 * var(--u));
+    translate: calc(var(--side) * var(--place) * 10 * var(--u));
     scale: 0.3;
     transition: translate 0.4s var(--bounce), scale 0.4s var(--bounce), box-shadow 0.3s;
   }
 
   .expanded .dot {
-    translate: calc(var(--place) * 28 * var(--u));
+    translate: calc(var(--side) * var(--place) * 28 * var(--u));
     scale: 1;
     box-shadow: 0 calc(5 * var(--u)) calc(12 * var(--u)) color-mix(in srgb, var(--colour) 30%, transparent);
   }
@@ -491,42 +612,43 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
     display: block;
   }
 
-  .icon {
+  .app {
     position: absolute;
     inset: 0 calc(140 * var(--u));
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.22s 0.05s, visibility 0s 0.3s;
+    cursor: grab;
   }
 
-  .icon img {
+  .app:active {
+    cursor: grabbing;
+  }
+
+  .app img {
     display: block;
     width: 100%;
     height: 100%;
   }
 
-  /* Like swiping an app home on an iPad: the window shrinks into the square icon of the app. */
-  .minimised .window {
-    --icon: 0.12;
-    scale: var(--icon);
-    translate: 0 -42%;
-    clip-path: inset(0 calc(140 * var(--u)) round calc(145 * var(--u)));
-    transition-timing-function: var(--bounce);
-  }
-
-  .minimised .window > :not(.icon) {
-    visibility: hidden;
-    transition-delay: 0.4s;
-  }
-
-  .minimised .icon {
-    opacity: 1;
+  .morphing .app {
     visibility: visible;
-    transition: opacity 0.22s 0.08s, visibility 0s;
   }
 
-  .minimised .window:active {
-    scale: calc(var(--icon) * 1.14);
+  .morphing .window > :not(.app) {
+    pointer-events: none;
+  }
+
+  .settled .window > :not(.app) {
+    visibility: hidden;
+  }
+
+  .settled,
+  .settled .window {
+    pointer-events: none;
+  }
+
+  .settled .app {
+    pointer-events: auto;
   }
 
   .closed .window {
@@ -536,7 +658,9 @@ const glyph = ({ src }: ImageMetadata) => `--picture: url(${src})`;
   }
 
   @media (hover: none), (max-width: 640px) {
-    menu-window {
+    menu-window,
+    .window,
+    .settled .app {
       pointer-events: none;
     }
   }

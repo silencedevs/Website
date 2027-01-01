@@ -4,22 +4,24 @@ import { getImage } from 'astro:assets';
 import { DEFAULT_LANGUAGE } from '../i18n';
 
 interface Props {
-  name: 'window' | 'page' | 'sidebar' | 'loader';
+  /** The path below assets/shots, without language and theme. */
+  name: string;
   language: string;
   alt: string;
   widths: number[];
   sizes: string;
   eager?: boolean;
+  quality?: number;
   class?: string;
 }
 
-const { name, language, alt, widths, sizes, eager = false, class: className } = Astro.props;
-const files = import.meta.glob<ImageMetadata>('../assets/shots/*.webp', { eager: true, import: 'default' });
+const { name, language, alt, widths, sizes, eager = false, quality = 90, class: className } = Astro.props;
+const files = import.meta.glob<ImageMetadata>('../assets/shots/**/*.webp', { eager: true, import: 'default' });
 const find = (code: string, theme: string) => files[`../assets/shots/${name}-${code}-${theme}.webp`];
 
 const [dark, light] = await Promise.all(
   ['dark', 'light'].map((theme) =>
-    getImage({ src: find(language, theme) ?? find(DEFAULT_LANGUAGE, theme), widths, sizes, format: 'webp', quality: 90 }),
+    getImage({ src: find(language, theme) ?? find(DEFAULT_LANGUAGE, theme), widths, sizes, format: 'webp', quality }),
   ),
 );
 const { width, height } = dark.attributes;

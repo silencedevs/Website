@@ -16,11 +16,10 @@
   "team": "Team",
   "hero": {
     "worksIn": "Werkt met",
-    "picture": "Het Silence-menu, geopend op het tabblad Voorkeuren"
+    "picture": "Het Silence-menu"
   },
   "script": {
     "loader": "De loader",
-    "picture": "De Silence-loader die op een key wacht",
     "open": "Join een van onze ondersteunde games",
     "run": "Voer dit uit in je executor",
     "key": "Haal de key op in onze {link}",
@@ -65,7 +64,11 @@
     "code": "Bekijk de code",
     "changelog": "Changelog",
     "version": "Versie",
-    "all": "Alle games"
+    "outdated": "Verouderd",
+    "all": "Alle games",
+    "search": "Zoeken",
+    "none": "Geen game gevonden",
+    "request": "Game aanvragen"
   },
   "executors": {
     "title": "Executors",
@@ -85,11 +88,23 @@
     "pageAbout": "Open-source Roblox-projecten van Silence: {projects}",
     "intro": "Wat we naast onze scripts nog meer maken, allemaal open source",
     "code": "Bekijk op GitHub",
-    "all": "Alle projecten"
+    "all": "Alle projecten",
+    "none": "Geen project gevonden"
   },
   "missing": {
     "title": "Pagina niet gevonden",
     "text": "Deze pagina bestaat niet of is verplaatst",
     "home": "Naar de startpagina"
+  },
+  "questions": {
+    "title": "Vragen",
+    "what": "Wat kan het Silence-script voor {game}?",
+    "whatAnswer": "{summary}. De belangrijkste functies zijn {features}.",
+    "free": "Is het {game}-script gratis?",
+    "freeAnswer": "Ja, het kost niets. Het is open source, dus iedereen kan de code op GitHub lezen.",
+    "key": "Heb je een key nodig voor het {game}-script?",
+    "keyAnswer": "Ja. Je haalt de key gratis op in onze {link}.",
+    "phone": "Werkt het script ook op je telefoon?",
+    "phoneAnswer": "Ja. Het menu past ook op kleine schermen. Je hebt wel een executor voor je apparaat nodig. Een selectie vind je bij {executors}."
   }
 }

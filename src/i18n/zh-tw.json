@@ -16,11 +16,10 @@
   "team": "團隊",
   "hero": {
     "worksIn": "支援的遊戲",
-    "picture": "Silence 選單，目前開在「偏好設定」分頁"
+    "picture": "Silence 選單"
   },
   "script": {
     "loader": "載入器",
-    "picture": "等待輸入金鑰的 Silence 載入器",
     "open": "進入任一個支援的遊戲",
     "run": "在你的執行器裡跑這段程式碼",
     "key": "到我們的 {link} 領金鑰",
@@ -65,7 +64,11 @@
     "code": "查看程式碼",
     "changelog": "更新紀錄",
     "version": "版本",
-    "all": "所有遊戲"
+    "outdated": "已過時",
+    "all": "所有遊戲",
+    "search": "搜尋",
+    "none": "找不到遊戲",
+    "request": "許願遊戲"
   },
   "executors": {
     "title": "執行器",
@@ -85,11 +88,23 @@
     "pageAbout": "Silence 的開源 Roblox 專案：{projects}",
     "intro": "除了腳本，我們還做了這些，全部開源",
     "code": "在 GitHub 上查看",
-    "all": "所有專案"
+    "all": "所有專案",
+    "none": "找不到專案"
   },
   "missing": {
     "title": "找不到頁面",
     "text": "這個頁面不存在，或是已經搬家了",
     "home": "回到首頁"
+  },
+  "questions": {
+    "title": "常見問題",
+    "what": "Silence 的 {game} 腳本能做什麼？",
+    "whatAnswer": "{summary}。最主要的功能有：{features}。",
+    "free": "{game} 腳本是免費的嗎？",
+    "freeAnswer": "是的，完全免費。腳本是開源的，任何人都能在 GitHub 上查看程式碼。",
+    "key": "{game} 腳本需要金鑰嗎？",
+    "keyAnswer": "需要。你可以到我們的 {link} 免費領取金鑰。",
+    "phone": "手機上能用嗎？",
+    "phoneAnswer": "可以，選單在小螢幕上也能正常顯示。你需要一個適合自己裝置的執行器，可以到{executors}頁面挑選。"
   }
 }

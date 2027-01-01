@@ -2,9 +2,7 @@
 import CopyCode from './CopyCode.astro';
 import HandNote from './HandNote.astro';
 import Icon from './Icon.astro';
-import Screenshot from './Screenshot.astro';
-import Secret from './Secret.astro';
-import Tilt from './Tilt.astro';
+import Loader from './Loader.astro';
 import { getTexts } from '../i18n';
 import { linkProps, links, loadstring } from '../lib/links';
 
@@ -19,17 +17,10 @@ const [beforeLink, afterLink] = script.key.split('{link}');
 
 <section class="section" id="loader">
   <div class="wrap columns">
-    <loader-picture class="picture">
-      <Tilt>
-        <Screenshot name="loader" language={language} alt={script.picture} widths={[420, 840]} sizes="420px" />
-        <Secret area={[64.6, 3.6, 8.8, 7.7]} data-switch-theme />
-        <Secret area={[75.7, 3.6, 8.8, 7.7]} href={links.repository} />
-        <Secret area={[86.8, 3.6, 8.8, 7.7]} data-close />
-        <Secret area={[6.2, 64.7, 87.6, 11.5]} data-copy-code />
-        <Secret area={[6.2, 78.6, 87.6, 11.5]} href={links.discord} />
-      </Tilt>
+    <div class="picture">
+      <Loader language={language} />
       <div class="note"><HandNote text={script.loader} /></div>
-    </loader-picture>
+    </div>
     <div>
       <h2>{getScript}</h2>
       <ol>
@@ -42,22 +33,6 @@ const [beforeLink, afterLink] = script.key.split('{link}');
   </div>
 </section>
 
-<script>
-  const RETURN_AFTER = 4000;
-
-  // The close button in the picture works like the real one, but the loader comes back after a while.
-  class LoaderPicture extends HTMLElement {
-    connectedCallback() {
-      this.querySelector('[data-close]')!.addEventListener('click', () => {
-        this.classList.add('closed');
-        setTimeout(() => this.classList.remove('closed'), RETURN_AFTER);
-      });
-    }
-  }
-
-  customElements.define('loader-picture', LoaderPicture);
-</script>
-
 <style>
   .columns {
     display: grid;
@@ -67,7 +42,6 @@ const [beforeLink, afterLink] = script.key.split('{link}');
   }
 
   .picture {
-    display: block;
     position: relative;
     container-type: inline-size;
     width: min(420px, 100%);
@@ -79,23 +53,6 @@ const [beforeLink, afterLink] = script.key.split('{link}');
     inset-inline-start: 52.4%;
     bottom: calc(100% - 1.17em);
     font-size: min(30px, 7.14cqw);
-  }
-
-  .picture :global(tilt-card) {
-    transition: scale 0.5s var(--spring), visibility 0.5s;
-  }
-
-  .closed :global(tilt-card) {
-    visibility: hidden;
-    scale: 0;
-    transition: scale 0.28s cubic-bezier(0.3, 0, 0.1, 1), visibility 0.28s;
-  }
-
-  .picture :global(.card > picture img) {
-    display: block;
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 34px 50px var(--shadow));
   }
 
   ol {

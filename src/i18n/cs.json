@@ -16,11 +16,10 @@
   "team": "Tým",
   "hero": {
     "worksIn": "Funguje v",
-    "picture": "Menu Silence otevřené na záložce Nastavení"
+    "picture": "Menu Silence"
   },
   "script": {
     "loader": "Loader",
-    "picture": "Loader Silence čekající na klíč",
     "open": "Připoj se do jedné z podporovaných her",
     "run": "Spusť tohle ve svém executoru",
     "key": "Klíč získáš na našem serveru {link}",
@@ -65,7 +64,11 @@
     "code": "Zobrazit kód",
     "changelog": "Seznam změn",
     "version": "Verze",
-    "all": "Všechny hry"
+    "outdated": "Zastaralé",
+    "all": "Všechny hry",
+    "search": "Hledat",
+    "none": "Žádná hra nenalezena",
+    "request": "Navrhnout hru"
   },
   "executors": {
     "title": "Executory",
@@ -85,11 +88,23 @@
     "pageAbout": "Open source projekty pro Roblox od Silence: {projects}",
     "intro": "Co tvoříme kromě skriptů, všechno s otevřeným kódem",
     "code": "Zobrazit na GitHubu",
-    "all": "Všechny projekty"
+    "all": "Všechny projekty",
+    "none": "Žádný projekt nenalezen"
   },
   "missing": {
     "title": "Stránka nenalezena",
     "text": "Tahle stránka neexistuje nebo se přesunula",
     "home": "Zpět na úvodní stránku"
+  },
+  "questions": {
+    "title": "Otázky",
+    "what": "Co umí skript Silence pro {game}?",
+    "whatAnswer": "{summary}. Nejdůležitější funkce jsou {features}.",
+    "free": "Je skript pro {game} zdarma?",
+    "freeAnswer": "Ano, nic nestojí. Je open source, takže si kód může na GitHubu přečíst každý.",
+    "key": "Je ke skriptu pro {game} potřeba klíč?",
+    "keyAnswer": "Ano. Klíč získáš zdarma na našem serveru {link}.",
+    "phone": "Funguje skript na mobilu?",
+    "phoneAnswer": "Ano. Menu se vejde i na malé obrazovky. Potřebuješ executor pro své zařízení a výběr najdeš tady: {executors}."
   }
 }

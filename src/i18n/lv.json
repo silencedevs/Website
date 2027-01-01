@@ -16,11 +16,10 @@
   "team": "Komanda",
   "hero": {
     "worksIn": "Darbojas ar",
-    "picture": "Silence izvēlne ar atvērtu cilni Iestatījumi"
+    "picture": "Silence izvēlne"
   },
   "script": {
     "loader": "Loaderis",
-    "picture": "Silence loaderis gaida atslēgu",
     "open": "Ienāc kādā no atbalstītajām spēlēm",
     "run": "Palaid šo savā executorā",
     "key": "Paņem atslēgu mūsu {link} serverī",
@@ -65,7 +64,11 @@
     "code": "Skatīt kodu",
     "changelog": "Izmaiņas",
     "version": "Versija",
-    "all": "Visas spēles"
+    "outdated": "Novecojis",
+    "all": "Visas spēles",
+    "search": "Meklēt",
+    "none": "Spēle nav atrasta",
+    "request": "Ieteikt spēli"
   },
   "executors": {
     "title": "Executori",
@@ -85,11 +88,23 @@
     "pageAbout": "Silence atvērtā koda Roblox projekti: {projects}",
     "intro": "Ko vēl veidojam līdztekus skriptiem, viss ar atvērto kodu",
     "code": "Skatīt GitHub",
-    "all": "Visi projekti"
+    "all": "Visi projekti",
+    "none": "Neviens projekts nav atrasts"
   },
   "missing": {
     "title": "Lapa nav atrasta",
     "text": "Šādas lapas nav, vai arī tā ir pārvietota",
     "home": "Uz sākumlapu"
+  },
+  "questions": {
+    "title": "Jautājumi",
+    "what": "Ko prot Silence {game} skripts?",
+    "whatAnswer": "{summary}. Svarīgākās funkcijas: {features}.",
+    "free": "Vai {game} skripts ir bez maksas?",
+    "freeAnswer": "Jā, tas neko nemaksā. Tam ir atvērtais kods, tāpēc ikviens to var izlasīt GitHub vietnē.",
+    "key": "Vai {game} skriptam vajag atslēgu?",
+    "keyAnswer": "Jā. Atslēgu bez maksas dabūsi mūsu {link} serverī.",
+    "phone": "Vai skripts darbojas telefonā?",
+    "phoneAnswer": "Jā. Izvēlne ietilpst arī mazos ekrānos. Tev vajag savai ierīcei piemērotu executoru, un dažādus variantus atradīsi šeit: {executors}."
   }
 }

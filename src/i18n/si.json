@@ -16,11 +16,10 @@
   "team": "කණ්ඩායම",
   "hero": {
     "worksIn": "වැඩ කරන games",
-    "picture": "මනාප tab එක විවෘත කර ඇති Silence මෙනුව"
+    "picture": "Silence මෙනුව"
   },
   "script": {
     "loader": "Loader එක",
-    "picture": "යතුරක් ඇතුළත් කරන තුරු බලා සිටින Silence loader එක",
     "open": "අපි support කරන game එකකට join වෙන්න",
     "run": "මේක ඔයාගේ executor එකේ run කරන්න",
     "key": "අපේ {link} එකෙන් යතුර ගන්න",
@@ -65,7 +64,11 @@
     "code": "Code එක බලන්න",
     "changelog": "වෙනස්කම් ලැයිස්තුව",
     "version": "Version",
-    "all": "ඔක්කොම games"
+    "outdated": "යල් පැනපු",
+    "all": "ඔක්කොම games",
+    "search": "සොයන්න",
+    "none": "ගේම් එකක් හමු නොවීය",
+    "request": "ගේම් එකක් ඉල්ලන්න"
   },
   "executors": {
     "title": "Executors",
@@ -85,11 +88,23 @@
     "pageAbout": "Silence හි open source Roblox ව්‍යාපෘති: {projects}",
     "intro": "Scripts වලට අමතරව අපි හදන දේවල්, ඔක්කොම open source",
     "code": "GitHub එකේ බලන්න",
-    "all": "ඔක්කොම ව්‍යාපෘති"
+    "all": "ඔක්කොම ව්‍යාපෘති",
+    "none": "ව්‍යාපෘතියක් හමු නොවීය"
   },
   "missing": {
     "title": "පිටුව හමු නොවුණා",
     "text": "මේ පිටුව නැහැ, නැත්නම් වෙන තැනකට ගිහින්",
     "home": "මුල් පිටුවට යන්න"
+  },
+  "questions": {
+    "title": "ප්‍රශ්න",
+    "what": "Silence එකේ {game} script එකෙන් මොනවද කරන්න පුළුවන්?",
+    "whatAnswer": "{summary}. වැදගත්ම විශේෂාංග: {features}.",
+    "free": "{game} script එක free ද?",
+    "freeAnswer": "ඔව්, සල්ලි යන්නේ නැහැ. මේක open source නිසා ඕනෑම කෙනෙකුට GitHub එකේ code එක බලන්න පුළුවන්.",
+    "key": "{game} script එකට key එකක් ඕනෙද?",
+    "keyAnswer": "ඔව්. අපේ {link} එකෙන් key එක නොමිලේ ගන්න පුළුවන්.",
+    "phone": "Script එක phone එකේ වැඩ කරනවද?",
+    "phoneAnswer": "ඔව්. Menu එක පොඩි screens වලටත් ගැළපෙනවා. ඔයාගේ device එකට executor එකක් ඕනේ, කිහිපයක් මෙතනින් බලන්න: {executors}."
   }
 }

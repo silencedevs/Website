@@ -1,0 +1,8 @@
+---
+// The logo of the day, see Season.astro. It is exchanged right where it stands, so the normal one never shows up first.
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { LOGO_SIZE } from '../lib/logo';
+---
+
+<Image src={logo} alt="" width={LOGO_SIZE} height={LOGO_SIZE} loading="eager" {...Astro.props} /><script is:inline>if (window.seasonalLogo) document.currentScript.previousElementSibling.src = window.seasonalLogo;</script>

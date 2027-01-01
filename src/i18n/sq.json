@@ -16,11 +16,10 @@
   "team": "Ekipi",
   "hero": {
     "worksIn": "Punon në",
-    "picture": "Menyja e Silence, e hapur te skeda Cilësimet"
+    "picture": "Menyja e Silence"
   },
   "script": {
     "loader": "Loader-i",
-    "picture": "Loader-i i Silence duke pritur çelësin",
     "open": "Hyr në një nga lojërat që mbështesim",
     "run": "Ekzekutoje këtë në executor-in tënd",
     "key": "Merr çelësin nga serveri ynë në {link}",
@@ -65,7 +64,11 @@
     "code": "Shiko kodin",
     "changelog": "Lista e ndryshimeve",
     "version": "Versioni",
-    "all": "Të gjitha lojërat"
+    "outdated": "I vjetruar",
+    "all": "Të gjitha lojërat",
+    "search": "Kërko",
+    "none": "Nuk u gjet asnjë lojë",
+    "request": "Kërko një lojë"
   },
   "executors": {
     "title": "Executor-ët",
@@ -85,11 +88,23 @@
     "pageAbout": "Projekte Roblox me kod të hapur nga Silence: {projects}",
     "intro": "Çfarë ndërtojmë përveç skripteve, gjithçka me kod të hapur",
     "code": "Shiko në GitHub",
-    "all": "Të gjitha projektet"
+    "all": "Të gjitha projektet",
+    "none": "Nuk u gjet asnjë projekt"
   },
   "missing": {
     "title": "Faqja nuk u gjet",
     "text": "Kjo faqe nuk ekziston ose është zhvendosur",
     "home": "Shko te faqja kryesore"
+  },
+  "questions": {
+    "title": "Pyetje",
+    "what": "Çfarë mund të bëjë skripti i Silence për {game}?",
+    "whatAnswer": "{summary}. Funksionet më të rëndësishme janë: {features}.",
+    "free": "A është falas skripti për {game}?",
+    "freeAnswer": "Po, nuk kushton asgjë. Është me kod të hapur, ndaj kushdo mund ta lexojë kodin në GitHub.",
+    "key": "A duhet çelës për skriptin e {game}?",
+    "keyAnswer": "Po. Çelësin e merr falas nga serveri ynë në {link}.",
+    "phone": "A funksionon në telefon?",
+    "phoneAnswer": "Po. Menyja përshtatet edhe me ekranet e vogla. Të duhet një executor për pajisjen tënde, dhe te faqja {executors} gjen disa për të zgjedhur."
   }
 }

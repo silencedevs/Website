@@ -16,11 +16,10 @@
   "team": "팀",
   "hero": {
     "worksIn": "지원 게임",
-    "picture": "표시 설정 탭이 열린 Silence 메뉴"
+    "picture": "Silence 메뉴"
   },
   "script": {
     "loader": "로더",
-    "picture": "키 입력을 기다리는 Silence 로더",
     "open": "지원하는 게임 중 하나에 접속하세요",
     "run": "익스큐터에서 이 코드를 실행하세요",
     "key": "{link}에서 키를 받으세요",
@@ -65,7 +64,11 @@
     "code": "코드 보기",
     "changelog": "업데이트 내역",
     "version": "버전",
-    "all": "전체 게임"
+    "outdated": "구버전",
+    "all": "전체 게임",
+    "search": "검색",
+    "none": "게임을 찾을 수 없음",
+    "request": "게임 요청하기"
   },
   "executors": {
     "title": "익스큐터",
@@ -85,11 +88,23 @@
     "pageAbout": "Silence의 오픈 소스 Roblox 프로젝트: {projects}",
     "intro": "스크립트 말고도 만드는 것들이에요. 전부 오픈 소스예요",
     "code": "GitHub에서 보기",
-    "all": "전체 프로젝트"
+    "all": "전체 프로젝트",
+    "none": "프로젝트를 찾을 수 없습니다"
   },
   "missing": {
     "title": "페이지를 찾을 수 없어요",
     "text": "존재하지 않거나 다른 곳으로 옮겨진 페이지예요",
     "home": "홈으로 가기"
+  },
+  "questions": {
+    "title": "자주 묻는 질문",
+    "what": "Silence의 {game} 스크립트로 뭘 할 수 있나요?",
+    "whatAnswer": "{summary}. 주요 기능으로는 {features} 등이 있어요.",
+    "free": "{game} 스크립트는 무료인가요?",
+    "freeAnswer": "네, 완전 무료예요. 오픈 소스라서 누구나 GitHub에서 코드를 볼 수 있어요.",
+    "key": "{game} 스크립트에 키가 필요한가요?",
+    "keyAnswer": "네, 필요해요. 키는 {link}에서 무료로 받을 수 있어요.",
+    "phone": "휴대폰에서도 되나요?",
+    "phoneAnswer": "네, 돼요. 메뉴가 작은 화면에도 잘 맞아요. 기기에 맞는 익스큐터가 필요하니 {executors} 페이지에서 골라 보세요."
   }
 }

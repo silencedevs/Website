@@ -16,11 +16,10 @@
   "team": "Csapat",
   "hero": {
     "worksIn": "Ezekben megy:",
-    "picture": "A Silence menüje a Beállítások fülön"
+    "picture": "A Silence menüje"
   },
   "script": {
     "loader": "A loader",
-    "picture": "A Silence loader, ahogy a kulcsra vár",
     "open": "Lépj be az egyik támogatott játékba",
     "run": "Futtasd ezt az executorodban",
     "key": "A kulcsot a {link}-szerverünkön találod",
@@ -65,7 +64,11 @@
     "code": "Kód megtekintése",
     "changelog": "Változások",
     "version": "Verzió",
-    "all": "Összes játék"
+    "outdated": "Elavult",
+    "all": "Összes játék",
+    "search": "Keresés",
+    "none": "Nincs ilyen játék",
+    "request": "Játék kérése"
   },
   "executors": {
     "title": "Executorok",
@@ -85,11 +88,23 @@
     "pageAbout": "A Silence nyílt forráskódú Roblox projektjei: {projects}",
     "intro": "Amit a scripteken kívül készítünk, mind nyílt forráskódú",
     "code": "Megnyitás GitHubon",
-    "all": "Összes projekt"
+    "all": "Összes projekt",
+    "none": "Nincs találat a projektek között"
   },
   "missing": {
     "title": "Az oldal nem található",
     "text": "Ez az oldal nem létezik, vagy áthelyeztük",
     "home": "Vissza a kezdőlapra"
+  },
+  "questions": {
+    "title": "Kérdések",
+    "what": "Mit tud a Silence {game} scriptje?",
+    "whatAnswer": "{summary}. A legfontosabb funkciók: {features}.",
+    "free": "Ingyenes a Silence {game} scriptje?",
+    "freeAnswer": "Igen, semmibe sem kerül. Nyílt forráskódú, így bárki elolvashatja a kódot a GitHubon.",
+    "key": "Kell kulcs a Silence {game} scriptjéhez?",
+    "keyAnswer": "Igen. A kulcsot ingyen megkapod a {link}-szerverünkön.",
+    "phone": "Működik telefonon?",
+    "phoneAnswer": "Igen. A menü kis képernyőkön is elfér. Szükséged van egy executorra az eszközödhöz, az {executors} oldalon találsz is néhányat."
   }
 }

@@ -1,5 +1,6 @@
 ---
 import Button from './Button.astro';
+import Icon from './Icon.astro';
 import { highlight } from '../lib/highlight';
 
 interface Props {
@@ -14,6 +15,7 @@ const { code, copy, copied } = Astro.props;
 <copy-code data-copied={copied}>
   <code>{highlight(code).map(({ text, kind }) => <span class={kind}>{text.split(/(?<=\w\/)/).map((part, index) => <>{index > 0 && <wbr />}{part}</>)}</span>)}</code>
   <div class="action" hidden aria-live="polite"><Button icon="copy" primary>{copy}</Button></div>
+  <template><Icon name="check" /></template>
 </copy-code>
 
 <script>
@@ -27,13 +29,22 @@ const { code, copy, copied } = Astro.props;
 
       action.hidden = false;
       const button = action.querySelector('button')!;
-      document.querySelectorAll('[data-copy-code]').forEach((secret) => secret.addEventListener('click', () => button.click()));
+      const icon = button.querySelector('svg')!;
+      const icons = document.createElement('i');
+      icon.replaceWith(icons);
+      icons.append(icon, this.querySelector('template')!.content);
+      icons.querySelector('svg + svg path')!.setAttribute('pathLength', '1');
       button.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(code.textContent!);
           label.textContent = this.dataset.copied!;
+          button.classList.remove('again');
+          button.classList.add('done');
           clearTimeout(timer);
-          timer = window.setTimeout(() => (label.textContent = text), 2000);
+          timer = window.setTimeout(() => {
+            label.textContent = text;
+            button.classList.replace('done', 'again');
+          }, 2000);
         } catch {
           getSelection()?.selectAllChildren(code);
         }
@@ -89,5 +100,65 @@ const { code, copy, copied } = Astro.props;
 
   .action:not([hidden]) {
     display: grid;
+  }
+
+  .action :global(i) {
+    display: grid;
+  }
+
+  .action :global(i > svg) {
+    grid-area: 1 / 1;
+  }
+
+  .action :global(svg + svg) {
+    stroke-width: 2.6;
+    stroke-dasharray: 1;
+    opacity: 0;
+  }
+
+  /* Animations instead of transitions, which phones switch off. */
+  .action :global(.done svg:first-child) {
+    animation: shrink 0.2s ease-in forwards;
+  }
+
+  .action :global(.done svg + svg) {
+    opacity: 1;
+    animation: pop 0.5s var(--spring) 0.12s backwards;
+  }
+
+  .action :global(.done svg + svg path) {
+    animation: draw 0.35s ease-out 0.16s backwards;
+  }
+
+  .action :global(.again svg:first-child) {
+    animation: pop 0.4s var(--spring) backwards;
+  }
+
+  @keyframes shrink {
+    to {
+      scale: 0.4;
+      opacity: 0;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      scale: 0.4;
+      opacity: 0;
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .action :global(svg),
+    .action :global(path) {
+      animation-duration: 1ms !important;
+      animation-delay: 0s !important;
+    }
   }
 </style>

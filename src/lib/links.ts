@@ -1,4 +1,5 @@
 import site from '../../data/site.json';
+import { DEFAULT_LANGUAGE } from '../i18n';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
@@ -26,7 +27,8 @@ export function pagePath(language: string, target: string) {
 
 /** The same address without the folder that the whole website is in. */
 export function pageAddress(language: string, target: string) {
-  return `${language}/${target}`;
+  if (language !== DEFAULT_LANGUAGE) return `${language}/${target}`;
+  return target === HOME ? '' : target;
 }
 
 export function homePath(language: string) {

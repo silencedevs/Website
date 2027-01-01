@@ -1,0 +1,59 @@
+---
+// What people ask search engines about a script, answered in plain sentences.
+import { getTexts } from '../../i18n';
+import type { Game } from '../../lib/games';
+import { linkProps } from '../../lib/links';
+import { getQuestions } from '../../lib/questions';
+
+interface Props {
+  language: string;
+  game: Game;
+}
+
+const { language, game } = Astro.props;
+const { title } = getTexts(language).questions;
+---
+
+<section class="section">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <div class="list">
+      {
+        getQuestions(language, game).map(({ question, answer }) => (
+          <div>
+            <h3>{question}</h3>
+            <p>{answer.map(({ text, href }) => (href ? <a class="text-link" {...linkProps(href)}>{text}</a> : text))}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 56px;
+    margin-top: 40px;
+  }
+
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  p {
+    margin-top: 10px;
+    color: var(--soft);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 640px) {
+    .list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 30px;
+    }
+  }
+</style>

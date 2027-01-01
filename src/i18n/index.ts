@@ -9,9 +9,9 @@ const texts = Object.fromEntries(Object.entries(files).map(([path, content]) => 
 
 export const languages = Object.keys(texts);
 
-/** Every language has its own folder of pages. */
+/** Every language has its own folder of pages, only English lies directly below the address of the website. */
 export function languagePaths() {
-  return languages.map((lang) => ({ params: { lang } }));
+  return languages.map((lang) => ({ params: { lang: lang === DEFAULT_LANGUAGE ? undefined : lang } }));
 }
 
 export function getTexts(language: string): Texts {

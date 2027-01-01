@@ -16,11 +16,10 @@
   "team": "チーム",
   "hero": {
     "worksIn": "対応ゲーム",
-    "picture": "「表示設定」タブを開いたSilenceのメニュー"
+    "picture": "Silenceのメニュー"
   },
   "script": {
     "loader": "ローダー",
-    "picture": "キーの入力を待つSilenceのローダー",
     "open": "対応しているゲームに参加しよう",
     "run": "これをエグゼキューターで実行",
     "key": "キーは{link}でゲット",
@@ -65,7 +64,11 @@
     "code": "コードを見る",
     "changelog": "更新履歴",
     "version": "バージョン",
-    "all": "すべてのゲーム"
+    "outdated": "更新停止",
+    "all": "すべてのゲーム",
+    "search": "検索",
+    "none": "ゲームが見つかりません",
+    "request": "ゲームをリクエスト"
   },
   "executors": {
     "title": "エグゼキューター",
@@ -85,11 +88,23 @@
     "pageAbout": "SilenceのオープンソースRobloxプロジェクト：{projects}",
     "intro": "スクリプト以外に作っているもの。すべてオープンソースです",
     "code": "GitHubで見る",
-    "all": "すべてのプロジェクト"
+    "all": "すべてのプロジェクト",
+    "none": "プロジェクトが見つかりません"
   },
   "missing": {
     "title": "ページが見つかりません",
     "text": "このページは存在しないか、移動されました",
     "home": "トップページへ"
+  },
+  "questions": {
+    "title": "よくある質問",
+    "what": "Silenceの{game}スクリプトでは何ができますか？",
+    "whatAnswer": "{summary}。主な機能は{features}です。",
+    "free": "{game}のスクリプトは無料ですか？",
+    "freeAnswer": "はい、無料です。オープンソースなので、誰でもGitHubでコードを見られます。",
+    "key": "{game}のスクリプトにキーは必要ですか？",
+    "keyAnswer": "はい。キーは{link}で無料で入手できます。",
+    "phone": "スマホでも使えますか？",
+    "phoneAnswer": "はい。メニューは小さい画面にも収まります。お使いのデバイスに対応したエグゼキューターが必要です。いくつかこちらで紹介しています：{executors}。"
   }
 }

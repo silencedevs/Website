@@ -1,7 +1,6 @@
 ---
 // An invite to our server that looks like the one in a Discord chat. The numbers are live.
-import { Image } from 'astro:assets';
-import logo from '../assets/logo.png';
+import SeasonalLogo from './SeasonalLogo.astro';
 import site from '../../data/site.json';
 import { getTexts } from '../i18n';
 import { linkProps, links } from '../lib/links';
@@ -24,7 +23,7 @@ const code = links.discord.split('/').pop();
 
 <discord-invite data-code={code}>
   <div class="banner"></div>
-  <Image class="logo" src={logo} alt="" width={160} height={160} loading="eager" />
+  <SeasonalLogo class="logo" />
   <div class="text">
     <div class="name">
       <b>{SITE_NAME}</b>

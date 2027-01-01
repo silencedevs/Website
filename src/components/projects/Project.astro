@@ -5,7 +5,6 @@ import Button from '../Button.astro';
 import Markdown from '../Markdown.astro';
 import Menu from '../Menu.astro';
 import PageTitle from '../PageTitle.astro';
-import Tilt from '../Tilt.astro';
 import { getTexts } from '../../i18n';
 import { getWords } from '../../i18n/words';
 import { pageAddress, pagePath } from '../../lib/links';
@@ -45,9 +44,9 @@ const page = {
     </div>
     {
       project.slug === MENU_PROJECT ? (
-        <Menu language={language} alt={texts.hero.picture} />
+        <Menu language={language} name="silenceui" title="SilenceUI" alt={`${texts.hero.picture}: ${project.name}`} />
       ) : (
-        <Tilt><Image class="cover" src={project.picture} alt="" widths={[400, 768]} sizes="(max-width: 940px) 100vw, 675px" /></Tilt>
+        <Image class="cover" src={project.picture} alt="" widths={[400, 768]} sizes="(max-width: 940px) 100vw, 675px" />
       )
     }
   </div>

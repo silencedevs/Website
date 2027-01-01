@@ -16,11 +16,10 @@
   "team": "Team",
   "hero": {
     "worksIn": "Gumagana sa",
-    "picture": "Ang Silence menu na nakabukas sa tab na Mga Preference"
+    "picture": "Ang Silence menu"
   },
   "script": {
     "loader": "Ang loader",
-    "picture": "Ang Silence loader na naghihintay ng key",
     "open": "Sumali sa isa sa mga supported na game",
     "run": "I-run ito sa executor mo",
     "key": "Kunin ang key sa {link} namin",
@@ -65,7 +64,11 @@
     "code": "Tingnan ang code",
     "changelog": "Changelog",
     "version": "Version",
-    "all": "Lahat ng game"
+    "outdated": "Luma na",
+    "all": "Lahat ng game",
+    "search": "Maghanap",
+    "none": "Walang nahanap na laro",
+    "request": "Mag-request ng laro"
   },
   "executors": {
     "title": "Mga executor",
@@ -85,11 +88,23 @@
     "pageAbout": "Mga open source na Roblox project ng Silence: {projects}",
     "intro": "Iba pa naming ginagawa bukod sa scripts, lahat open source",
     "code": "Tingnan sa GitHub",
-    "all": "Lahat ng project"
+    "all": "Lahat ng project",
+    "none": "Walang nahanap na proyekto"
   },
   "missing": {
     "title": "Hindi nahanap ang page",
     "text": "Walang ganitong page, o inilipat na ito",
     "home": "Pumunta sa start page"
+  },
+  "questions": {
+    "title": "Mga tanong",
+    "what": "Ano ang kayang gawin ng Silence script para sa {game}?",
+    "whatAnswer": "{summary}. Ang mga pangunahing feature ay {features}.",
+    "free": "Libre ba ang script para sa {game}?",
+    "freeAnswer": "Oo, wala kang babayaran. Open source ito, kaya puwedeng tingnan ng kahit sino ang code sa GitHub.",
+    "key": "Kailangan ba ng key ang script para sa {game}?",
+    "keyAnswer": "Oo. Makukuha mo ang key nang libre sa {link} namin.",
+    "phone": "Gumagana ba ito sa phone?",
+    "phoneAnswer": "Oo. Kasya rin ang menu sa maliliit na screen. Kailangan mo ng executor para sa device mo, at makakapili ka sa page na {executors}."
   }
 }

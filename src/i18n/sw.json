@@ -16,11 +16,10 @@
   "team": "Timu",
   "hero": {
     "worksIn": "Inafanya kazi kwenye",
-    "picture": "Menyu ya Silence ikiwa wazi kwenye kichupo cha Mapendeleo"
+    "picture": "Menyu ya Silence"
   },
   "script": {
     "loader": "Loader",
-    "picture": "Loader ya Silence ikisubiri key",
     "open": "Ingia kwenye game yoyote tunayoisapoti",
     "run": "Run hii kwenye executor yako",
     "key": "Chukua key kwenye {link} yetu",
@@ -65,7 +64,11 @@
     "code": "Tazama code",
     "changelog": "Orodha ya mabadiliko",
     "version": "Toleo",
-    "all": "Game zote"
+    "outdated": "Imepitwa",
+    "all": "Game zote",
+    "search": "Tafuta",
+    "none": "Hakuna game iliyopatikana",
+    "request": "Omba game"
   },
   "executors": {
     "title": "Executors",
@@ -85,11 +88,23 @@
     "pageAbout": "Miradi ya Roblox ya open source kutoka Silence: {projects}",
     "intro": "Vitu tunavyotengeneza mbali na script zetu, vyote ni open source",
     "code": "Tazama kwenye GitHub",
-    "all": "Miradi yote"
+    "all": "Miradi yote",
+    "none": "Hakuna mradi uliopatikana"
   },
   "missing": {
     "title": "Ukurasa haujapatikana",
     "text": "Ukurasa huu haupo, au umehamishwa",
     "home": "Nenda ukurasa wa mwanzo"
+  },
+  "questions": {
+    "title": "Maswali",
+    "what": "Script ya {game} kutoka Silence inaweza kufanya nini?",
+    "whatAnswer": "{summary}. Vipengele vyake vikuu ni {features}.",
+    "free": "Je, script ya {game} ni ya bure?",
+    "freeAnswer": "Ndiyo, hulipi chochote. Ni open source, kwa hiyo mtu yeyote anaweza kusoma code kwenye GitHub.",
+    "key": "Je, script ya {game} inahitaji key?",
+    "keyAnswer": "Ndiyo. Unapata key bure kwenye {link} yetu.",
+    "phone": "Je, inafanya kazi kwenye simu?",
+    "phoneAnswer": "Ndiyo. Menyu inatosha vizuri hata kwenye skrini ndogo. Unahitaji executor inayofaa kifaa chako, na unaweza kuchagua moja kwenye ukurasa wa {executors}."
   }
 }

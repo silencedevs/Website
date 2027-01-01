@@ -16,11 +16,10 @@
   "team": "团队",
   "hero": {
     "worksIn": "支持的游戏",
-    "picture": "Silence 菜单，当前为“偏好设置”标签页"
+    "picture": "Silence 菜单"
   },
   "script": {
     "loader": "加载器",
-    "picture": "等待输入密钥的 Silence 加载器",
     "open": "进入任意一个支持的游戏",
     "run": "在你的执行器里运行这段代码",
     "key": "到我们的 {link} 领取密钥",
@@ -65,7 +64,11 @@
     "code": "查看代码",
     "changelog": "更新日志",
     "version": "版本",
-    "all": "全部游戏"
+    "outdated": "已过时",
+    "all": "全部游戏",
+    "search": "搜索",
+    "none": "未找到游戏",
+    "request": "请求添加游戏"
   },
   "executors": {
     "title": "执行器",
@@ -85,11 +88,23 @@
     "pageAbout": "Silence 的开源 Roblox 项目：{projects}",
     "intro": "脚本之外我们还做的东西，全部开源",
     "code": "在 GitHub 查看",
-    "all": "全部项目"
+    "all": "全部项目",
+    "none": "未找到项目"
   },
   "missing": {
     "title": "页面不存在",
     "text": "这个页面不存在，或者已经搬走了",
     "home": "回到首页"
+  },
+  "questions": {
+    "title": "常见问题",
+    "what": "Silence 的 {game} 脚本能做什么？",
+    "whatAnswer": "{summary}。最主要的功能有：{features}。",
+    "free": "{game} 脚本是免费的吗？",
+    "freeAnswer": "是的，完全免费。脚本是开源的，任何人都可以在 GitHub 上查看代码。",
+    "key": "{game} 脚本需要密钥吗？",
+    "keyAnswer": "需要。你可以到我们的 {link} 免费领取密钥。",
+    "phone": "手机上能用吗？",
+    "phoneAnswer": "能用，菜单在小屏幕上也能正常显示。你需要一个适合自己设备的执行器，可以到{executors}页面挑选。"
   }
 }

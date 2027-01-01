@@ -1,11 +1,6 @@
-import { BRAND_NAMES, SITE_NAME, brandKeywords, gameKeywords, keywordContent } from './seo-words.mjs';
-import { games } from './games';
+import type { Game } from './games';
+import { BRAND_NAMES, SITE_NAME } from './seo-words.mjs';
 import { HOME, links, pageAddress } from './links';
-
-export const keywords: string = keywordContent([
-  ...brandKeywords(),
-  ...games.flatMap((game) => [`${game.name} script`, ...gameKeywords(game.name, game.features).slice(0, 40)]),
-]);
 
 /** Tells search engines where a page is: the start page, then every page above it, then the page itself. */
 export function breadcrumbs(site: URL, language: string, ...pages: { name: string; path: string }[]) {
@@ -30,8 +25,32 @@ export function itemList(site: URL, name: string, items: { name: string; path: s
   };
 }
 
-export function gameKeywordContent(name: string, features: string[]): string {
-  return keywordContent([`Silence ${name} script`, ...gameKeywords(name, features), ...brandKeywords().slice(0, 40), ...features]);
+/** The script of one game, which is something else than the game itself. */
+export function gameScript(site: URL, language: string, game: Game, description: string, features: string[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: `Silence ${game.name} Script`,
+    description,
+    url: new URL(pageAddress(language, game.page), site).href,
+    inLanguage: language,
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'Windows, Android, iOS',
+    featureList: features,
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+    sameAs: game.code,
+    about: { '@type': 'VideoGame', name: game.name, url: game.roblox },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: site.href },
+  };
+}
+
+export function questions(list: { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: list.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
+  };
 }
 
 /** Describes one page and names the picture that search engines should show next to it. */

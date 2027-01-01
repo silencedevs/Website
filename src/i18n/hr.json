@@ -16,11 +16,10 @@
   "team": "Ekipa",
   "hero": {
     "worksIn": "Radi u",
-    "picture": "Silence izbornik otvoren na kartici Postavke"
+    "picture": "Silence izbornik"
   },
   "script": {
     "loader": "Loader",
-    "picture": "Silence loader koji čeka ključ",
     "open": "Uđi u jednu od podržanih igara",
     "run": "Pokreni ovo u svom executoru",
     "key": "Ključ uzmi na našem {link} serveru",
@@ -65,7 +64,11 @@
     "code": "Pogledaj kod",
     "changelog": "Popis promjena",
     "version": "Verzija",
-    "all": "Sve igre"
+    "outdated": "Zastarjelo",
+    "all": "Sve igre",
+    "search": "Traži",
+    "none": "Nijedna igra nije pronađena",
+    "request": "Predloži igru"
   },
   "executors": {
     "title": "Executori",
@@ -85,11 +88,23 @@
     "pageAbout": "Roblox projekti otvorenog koda koje radi Silence: {projects}",
     "intro": "Što još radimo uz skripte. Sve je otvorenog koda",
     "code": "Pogledaj na GitHubu",
-    "all": "Svi projekti"
+    "all": "Svi projekti",
+    "none": "Nijedan projekt nije pronađen"
   },
   "missing": {
     "title": "Stranica nije pronađena",
     "text": "Ova stranica ne postoji ili je premještena",
     "home": "Idi na početnu stranicu"
+  },
+  "questions": {
+    "title": "Pitanja",
+    "what": "Što sve može Silence skripta za {game}?",
+    "whatAnswer": "{summary}. Najvažnije funkcije su: {features}.",
+    "free": "Je li skripta za {game} besplatna?",
+    "freeAnswer": "Da, ne košta ništa. Otvorenog je koda, pa svatko može pročitati kod na GitHubu.",
+    "key": "Treba li ključ za {game} skriptu?",
+    "keyAnswer": "Da. Ključ dobivaš besplatno na našem {link} serveru.",
+    "phone": "Radi li na mobitelu?",
+    "phoneAnswer": "Da. Izbornik stane i na male zaslone. Treba ti executor za tvoj uređaj, a na stranici {executors} možeš pronaći nekoliko njih."
   }
 }

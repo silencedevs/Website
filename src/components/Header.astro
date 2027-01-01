@@ -26,7 +26,7 @@ const sections: ComponentProps<typeof MobileMenu>['links'] = [
   { label: texts.projects, href: pagePath(language, 'projects/'), icon: 'projects' },
   { label: texts.executors.title, href: pagePath(language, 'executors/'), icon: 'play' },
 ];
-const isCurrent = (href: string) => !isHome && Astro.url.pathname.startsWith(href);
+const isCurrent = (href: string) => Boolean(page) && pagePath(language, page!).startsWith(href);
 const social: typeof sections = [
   { label: 'GitHub', href: links.organization, icon: 'github', isSocial: true },
   { label: 'Discord', href: links.discord, icon: 'discord', isSocial: true },

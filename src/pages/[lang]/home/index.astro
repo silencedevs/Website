@@ -2,7 +2,8 @@
 import Home from '../../../components/home/Home.astro';
 import { languagePaths } from '../../../i18n';
 
-export const getStaticPaths = languagePaths;
+// English starts at the address of the website itself.
+export const getStaticPaths = () => languagePaths().filter(({ params }) => params.lang);
 ---
 
 <Home language={Astro.params.lang} />
