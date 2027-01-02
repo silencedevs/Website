@@ -22,6 +22,7 @@ const page = {
   path: 'games/',
   title: texts.games.page,
   description: texts.games.pageAbout.replace('{games}', games.map((game) => game.name).join(', ')),
+  summary: texts.games.preview,
   picture: preview('games', texts.games.page),
   schema: [
     breadcrumbs(Astro.site!, language, { name: texts.games.title, path: pageAddress(language, 'games/') }),
@@ -31,11 +32,11 @@ const page = {
 ---
 
 <Base language={language} page={page}>
-  <CardList language={language} title={`${texts.games.title} (${games.length})`} intro={texts.games.intro} none={texts.games.none}>
+  <CardList language={language} title={`${texts.games.title} (${games.length})`} intro={texts.games.intro} none={texts.games.none} small>
     {
       games.map((game) => (
-        <PictureCard name={game.name} text={game.features.map(word).join(', ')} href={pagePath(language, game.page)}>
-          <img {...game.picture} sizes="(max-width: 640px) 92vw, 400px" alt="" width="768" height="432" />
+        <PictureCard name={game.name} text={game.features.map(word).join(', ')} href={pagePath(language, game.page)} small>
+          <img {...game.picture} sizes="(max-width: 960px) 46vw, 370px" alt="" width="768" height="432" />
           {game.isOutdated && <Outdated label={texts.games.outdated} />}
           <img slot="icon" src={game.icon} alt="" width="64" height="64" />
         </PictureCard>

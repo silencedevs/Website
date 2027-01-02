@@ -3,12 +3,13 @@ interface Props {
   name: string;
   text: string;
   href: string;
+  small?: boolean;
 }
 
-const { name, text, href } = Astro.props;
+const { name, text, href, small } = Astro.props;
 ---
 
-<a class="card" href={href}>
+<a class:list={['card', { small }]} href={href}>
   <div class="picture"><slot /></div>
   <div class="text">
     <slot name="icon" />
@@ -72,5 +73,53 @@ const { name, text, href } = Astro.props;
   p {
     margin-top: 6px;
     color: var(--soft);
+  }
+
+  .small {
+    border-radius: 26px;
+  }
+
+  .small .text {
+    gap: 14px;
+    padding: 16px 18px 20px;
+  }
+
+  .small .text > :global(img) {
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
+  }
+
+  .small h2 {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .small p {
+    margin-top: 4px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  @media (max-width: 720px) {
+    .small {
+      border-radius: 20px;
+    }
+
+    .small .text {
+      padding: 11px 13px 14px;
+    }
+
+    .small .text > :global(img) {
+      display: none;
+    }
+
+    .small h2 {
+      font-size: 16px;
+    }
+
+    .small p {
+      font-size: 13px;
+    }
   }
 </style>

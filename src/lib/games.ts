@@ -14,6 +14,7 @@ const picture = (id: number, name: string) => path(`assets/games/${id}-${name}.w
 const roblox = cache as Record<string, RobloxEntry>;
 const documents = import.meta.glob<MarkdownInstance<object>>('../../data/games/*.md', { eager: true });
 
+/** Outdated games come last. */
 export const games = (list as GameEntry[]).map(({ gameId, status, displayName, summary, features, source, benchmark }) => {
   const { name, creator, url, image } = roblox[gameId];
   return {
@@ -35,6 +36,6 @@ export const games = (list as GameEntry[]).map(({ gameId, status, displayName, s
     changelog: `${links.repository}/commits/main/${source}`,
     script: `${links.repository.replace('github.com', 'raw.githubusercontent.com')}/main/${source}`,
   };
-});
+}).sort((a, b) => Number(a.isOutdated) - Number(b.isOutdated));
 
 export type Game = (typeof games)[number];

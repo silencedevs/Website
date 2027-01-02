@@ -16,8 +16,7 @@ interface Props {
 const { language } = Astro.props;
 const { games: texts } = getTexts(language);
 const words = getInterface(language);
-const list = [...games].sort((a, b) => Number(a.isOutdated) - Number(b.isOutdated));
-const [playing] = list;
+const [playing] = games;
 ---
 
 <script-hub>
@@ -33,7 +32,7 @@ const [playing] = list;
   </div>
   <div class="side shelf">
     <div class="list" tabindex="-1">
-      {list.map((game) => (
+      {games.map((game) => (
         <a class="tile" href={pagePath(language, game.page)} tabindex="-1" draggable="false">
           <span class="cover">
             <img {...game.picture} sizes="(max-width: 940px) 30vw, 210px" alt="" draggable="false" loading="lazy" />

@@ -8,9 +8,10 @@ interface Props {
   title: string;
   intro: string;
   none: string;
+  small?: boolean;
 }
 
-const { language, title, intro, none } = Astro.props;
+const { language, title, intro, none, small } = Astro.props;
 const texts = getTexts(language);
 ---
 
@@ -19,7 +20,7 @@ const texts = getTexts(language);
     <PageTitle title={title}>{intro}</PageTitle>
     <Search label={texts.games.search} close={texts.languageHint.close} />
   </div>
-  <div class="cards"><slot /></div>
+  <div class:list={['cards', { small }]}><slot /></div>
   <div class="none" role="status" hidden>
     <p>{none}</p>
     <slot name="none" />
@@ -27,17 +28,50 @@ const texts = getTexts(language);
 </div>
 
 <script>
+  const SPACE = 16;
+  const TITLE = 36;
+
   const head = document.querySelector<HTMLElement>('.head')!;
+  const top = head.parentElement!;
+  const title = head.querySelector('h1')!;
+  const field = head.querySelector<HTMLElement>('game-search')!;
+  let distance = 0;
+  let edge = 0;
+  let space = 0;
+
+  const scrolled = () => edge - space - top.getBoundingClientRect().top;
+
   const update = () => {
-    head.classList.toggle('stuck', head.getBoundingClientRect().top <= parseFloat(getComputedStyle(head).top));
+    head.classList.toggle('stuck', head.getBoundingClientRect().top <= edge);
+    head.style.setProperty('--small', String(distance > 0 ? Math.min(1, Math.max(0, scrolled() / distance)) : 0));
   };
+
+  // The head keeps its room in the page and only looks smaller, so that the cards never jump.
+  const measure = () => {
+    const style = getComputedStyle(head);
+    const { paddingTop } = getComputedStyle(top);
+    edge = parseFloat(style.top);
+    space = parseFloat(paddingTop);
+    distance = style.position === 'sticky' ? head.offsetHeight - field.offsetHeight - 2 * SPACE : 0;
+    top.classList.toggle('short', top.offsetHeight < 1.5 * innerHeight);
+    top.style.setProperty('--head', `${head.offsetHeight}px`);
+    head.style.setProperty('--distance', `${distance}px`);
+    head.style.setProperty('--field', `${SPACE - field.offsetTop}px`);
+    head.style.setProperty('--title', `${SPACE + field.offsetHeight / 2 - title.offsetTop - title.offsetHeight / 2}px`);
+    head.style.setProperty('--scale', String(Math.min(TITLE / parseFloat(getComputedStyle(title).fontSize), field.offsetHeight / title.offsetHeight)));
+    update();
+  };
+
   addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
-  new ResizeObserver(() => head.parentElement!.style.setProperty('--head', `${head.offsetHeight}px`)).observe(head);
-  update();
-  // The results start at the top, also when somebody searches further down.
+  addEventListener('resize', measure);
+  const observer = new ResizeObserver(measure);
+  observer.observe(head);
+  observer.observe(top);
+  measure();
+  // The results start right below the small head, also when somebody searches further down.
   head.addEventListener('input', () => {
-    if (head.classList.contains('stuck')) scrollTo({ top: 0, behavior: 'instant' });
+    const over = scrolled() - distance;
+    if (over > 0) scrollBy({ top: -over, behavior: 'instant' });
   });
 </script>
 
@@ -47,6 +81,11 @@ const texts = getTexts(language);
     --end: 96px;
     --room: max(0px, 100svh - var(--header-height) - var(--head, 100svh) - var(--end));
     padding: 52px 0 var(--end);
+  }
+
+  /* With only a few cards the footer is there from the start, so the head stays until the cards are gone. */
+  .short {
+    --room: 0px;
   }
 
   /* Stays below the header while the cards scroll away beneath it. The room below lets it leave together with the last card, once the footer appears. */
@@ -60,13 +99,36 @@ const texts = getTexts(language);
     gap: 32px;
     margin-bottom: var(--room);
     padding-block: var(--space);
+    pointer-events: none;
+  }
+
+  .head :global(:is(h1, game-search)) {
+    pointer-events: auto;
+  }
+
+  .head :global(h1) {
+    transform: translateY(calc(var(--small, 0) * var(--title, 0px))) scale(calc(1 - var(--small, 0) * (1 - var(--scale, 1))));
+    transform-origin: left;
+  }
+
+  .head :global(h1:dir(rtl)) {
+    transform-origin: right;
+  }
+
+  .head :global(p) {
+    opacity: calc(1 - var(--small, 0) * 2.5);
+    transform: translateY(calc(var(--small, 0) * var(--distance, 0px) * -1));
+  }
+
+  .head :global(game-search) {
+    transform: translateY(calc(var(--small, 0) * var(--field, 0px)));
   }
 
   /* The same picture as behind the page, so that only the cards seem to move. Reaches behind the header, which would show them blurred. */
   .head::before {
     content: '';
     position: absolute;
-    inset: calc(var(--header-height) * -1) calc(50% - 50vw) -20px;
+    inset: calc(var(--header-height) * -1) calc(50% - 50vw) calc(var(--small, 0) * var(--distance, 0px) - 20px);
     z-index: -1;
     background: url('../assets/background.webp') center / cover no-repeat fixed;
     mask: linear-gradient(#000 calc(100% - 28px), transparent);
@@ -126,6 +188,17 @@ const texts = getTexts(language);
     margin-top: calc(20px - var(--room));
   }
 
+  .small {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  @media (max-width: 960px) {
+    .small {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   .cards > :global(*) {
     scroll-margin-top: 260px;
   }
@@ -150,8 +223,12 @@ const texts = getTexts(language);
       opacity: 0;
     }
 
-    .cards {
+    .cards:not(.small) {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .small {
+      gap: 12px;
     }
   }
 </style>
