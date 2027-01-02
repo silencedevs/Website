@@ -88,6 +88,8 @@
 html {
   /* Shows up when somebody pulls the page past its end, so it continues the footer. */
   background: var(--footer);
+  /* The browser would hold on to the picture behind the page, and jump down when the footer joins. */
+  overflow-anchor: none;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;

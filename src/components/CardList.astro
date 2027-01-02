@@ -55,7 +55,7 @@ const texts = getTexts(language);
     distance = style.position === 'sticky' ? head.offsetHeight - field.offsetHeight - 2 * SPACE : 0;
     top.classList.toggle('short', top.offsetHeight < 1.5 * innerHeight);
     top.style.setProperty('--head', `${head.offsetHeight}px`);
-    head.style.setProperty('--distance', `${distance}px`);
+    top.style.setProperty('--distance', `${distance}px`);
     head.style.setProperty('--field', `${SPACE - field.offsetTop}px`);
     head.style.setProperty('--title', `${SPACE + field.offsetHeight / 2 - title.offsetTop - title.offsetHeight / 2}px`);
     head.style.setProperty('--scale', String(Math.min(TITLE / parseFloat(getComputedStyle(title).fontSize), field.offsetHeight / title.offsetHeight)));
@@ -77,10 +77,13 @@ const texts = getTexts(language);
 
 <style>
   .top {
+    --start: 52px;
     --space: 32px;
     --end: 96px;
     --room: max(0px, 100svh - var(--header-height) - var(--head, 100svh) - var(--end));
-    padding: 52px 0 var(--end);
+    /* Tall enough for the head to become small, also with a single card. */
+    min-height: calc(100lvh - var(--header-height) + var(--start) + var(--distance, 0px));
+    padding: var(--start) 0 var(--end);
   }
 
   /* With only a few cards the footer is there from the start, so the head stays until the cards are gone. */
@@ -205,9 +208,9 @@ const texts = getTexts(language);
 
   @media (max-width: 720px) {
     .top {
+      --start: 32px;
       --space: 20px;
       --end: 72px;
-      padding-top: 32px;
     }
 
     .head :global(game-search) {

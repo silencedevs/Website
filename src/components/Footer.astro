@@ -48,7 +48,58 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 
+<script>
+  const PAUSE = 150;
+  const AWAY = 60;
+
+  const footer = document.querySelector('footer')!;
+  const shown = () => scrollY + innerHeight;
+  let isTouched = false;
+  let timer = 0;
+
+  // The page ends before the footer, which only joins once somebody has stopped there. So it takes a second scroll to get to it.
+  const update = () => {
+    clearTimeout(timer);
+    if (isTouched) return;
+    if (footer.classList.contains('closed')) {
+      timer = window.setTimeout(() => {
+        if (shown() >= document.documentElement.scrollHeight - 2) footer.classList.remove('closed');
+      }, PAUSE);
+    } else if (shown() < footer.offsetTop - AWAY) {
+      footer.classList.add('closed');
+    }
+  };
+
+  footer.classList.add('closed');
+  for (const name of ['scroll', 'resize', 'keydown', 'pageshow']) addEventListener(name, update, { passive: true });
+  // Touchpads keep sending tiny steps for a while after the fingers are gone.
+  addEventListener('wheel', ({ deltaY, deltaMode }) => { if (deltaMode || Math.abs(deltaY) > 4) update(); }, { passive: true });
+  addEventListener('touchstart', () => { isTouched = true; update(); }, { passive: true });
+  for (const name of ['touchend', 'touchcancel']) {
+    addEventListener(name, (event) => {
+      isTouched = (event as TouchEvent).touches.length > 0;
+      update();
+    }, { passive: true });
+  }
+  footer.addEventListener('focusin', ({ target }) => {
+    if (!footer.classList.contains('closed')) return;
+    footer.classList.remove('closed');
+    (target as HTMLElement).scrollIntoView({ block: 'nearest' });
+  });
+  new ResizeObserver(update).observe(document.querySelector('main')!);
+  update();
+</script>
+
 <style>
+  @media screen {
+    footer.closed {
+      height: 0;
+      padding: 0;
+      border: 0;
+      overflow: clip;
+    }
+  }
+
   footer {
     padding: 56px 0 40px;
     border-top: 1px solid var(--edge);
