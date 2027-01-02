@@ -2,7 +2,7 @@
 // Tells visitors above the header, in their own language, that the page also exists in it.
 import { DEFAULT_LANGUAGE, getTexts, languages } from '../i18n';
 import { HOME, path } from '../lib/links';
-import { visitorLanguage } from '../lib/visitor-language.mjs';
+import { timeZones, visitorLanguage } from '../lib/visitor-language.mjs';
 
 interface Props {
   language: string;
@@ -11,10 +11,12 @@ interface Props {
 
 const { language, page = HOME } = Astro.props;
 const texts = Object.fromEntries(languages.map((code) => [code, Object.values(getTexts(code).languageHint)]));
-const settings = JSON.stringify({ texts, language, page, home: HOME, base: path(), fallback: DEFAULT_LANGUAGE }).replaceAll('<', '\\u003c');
+// On the English pages, a browser that only asks for English may still belong to somebody who speaks something else.
+const zones = language === DEFAULT_LANGUAGE ? timeZones : undefined;
+const settings = JSON.stringify({ texts, zones, language, page, home: HOME, base: path(), fallback: DEFAULT_LANGUAGE }).replaceAll('<', '\\u003c');
 const script = `{
-  const { texts, language, page, home, base, fallback } = ${settings};
-  const wanted = (${visitorLanguage})(Object.keys(texts), fallback);
+  const { texts, zones, language, page, home, base, fallback } = ${settings};
+  const wanted = (${visitorLanguage})(Object.keys(texts), fallback, zones);
   const load = (key) => { try { return localStorage.getItem(key); } catch {} };
   const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
   const hint = document.querySelector('.language-hint');
