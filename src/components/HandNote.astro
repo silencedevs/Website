@@ -1,5 +1,5 @@
 ---
-// A handwritten note with an arrow. Inside an element with the class "closed", the text turns into a sad face.
+// A handwritten note with an arrow. After an element with the class "closed", the text turns into a sad face.
 interface Props {
   text: string;
 }
@@ -61,18 +61,18 @@ interface Props {
   }
 
   .sad,
-  :global(.closed) .text span:not(.sad) {
+  :global(.closed ~ *) .text span:not(.sad) {
     opacity: 0;
     scale: 0.6;
   }
 
-  :global(.closed) .sad {
+  :global(.closed ~ *) .sad {
     opacity: 1;
     scale: 1;
   }
 
   /* Without the picture behind it, the tip needs the colour of the rest. */
-  :global(.closed) .inside {
+  :global(.closed ~ *) .inside {
     stop-color: var(--ink);
   }
 

@@ -31,7 +31,7 @@ const page = {
 ---
 
 <Base language={language} page={page}>
-  <CardList language={language} title={texts.games.title} intro={texts.games.intro} none={texts.games.none}>
+  <CardList language={language} title={`${texts.games.title} (${games.length})`} intro={texts.games.intro} none={texts.games.none}>
     {
       games.map((game) => (
         <PictureCard name={game.name} text={game.features.map(word).join(', ')} href={pagePath(language, game.page)}>

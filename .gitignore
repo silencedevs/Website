@@ -11,4 +11,6 @@ dist/
 .impeccable/
 .taste-skill/
 .astro/
+.wrangler/
 data/operator.json
+public/support/review/

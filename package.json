@@ -12,7 +12,8 @@
     "refresh:games": "node tools/refresh-games.mjs",
     "check": "tsc --noEmit && node --check tools/build.mjs && node --check tools/refresh-games.mjs && node tools/site.test.mjs",
     "check:launch": "node tools/launch-check.mjs",
-    "preview": "node tools/serve.mjs"
+    "preview": "node tools/serve.mjs",
+    "deploy": "npm run build && npx wrangler deploy"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.0",

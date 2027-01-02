@@ -98,5 +98,35 @@
     "icon": "assets/games/110001648522881-icon.png",
     "imageSource": "https://tr.rbxcdn.com/180DAY-7913e93f1d3c01a2acd89ce15e4cb7bf/768/432/Image/Png/noFilter",
     "retrievedAt": "2027-01-01T19:27:37.085Z"
+  },
+  "91379343125946": {
+    "name": "+1 Animal Rampage",
+    "universeId": 10781131971,
+    "creator": "/toast.",
+    "url": "https://www.roblox.com/games/91379343125946",
+    "image": "assets/games/91379343125946-cover.png",
+    "icon": "assets/games/91379343125946-icon.png",
+    "imageSource": "https://tr.rbxcdn.com/180DAY-0229bb090dba5aa064ee0aa63524e9cd/768/432/Image/Png/noFilter",
+    "retrievedAt": "2027-01-02T00:20:48.558Z"
+  },
+  "103535523451445": {
+    "name": "Knife For Animals",
+    "universeId": 10781798986,
+    "creator": "Nitro Games Studio",
+    "url": "https://www.roblox.com/games/103535523451445",
+    "image": "assets/games/103535523451445-cover.png",
+    "icon": "assets/games/103535523451445-icon.png",
+    "imageSource": "https://tr.rbxcdn.com/180DAY-21e915a909e722693e82d156df845980/768/432/Image/Png/noFilter",
+    "retrievedAt": "2027-01-02T00:20:49.051Z"
+  },
+  "98454842475541": {
+    "name": "Throw Powers for Superheroes",
+    "universeId": 10784453814,
+    "creator": "Munkori",
+    "url": "https://www.roblox.com/games/98454842475541",
+    "image": "assets/games/98454842475541-cover.png",
+    "icon": "assets/games/98454842475541-icon.png",
+    "imageSource": "https://tr.rbxcdn.com/180DAY-89574e42aefa6f6657fb861b3e870aaa/768/432/Image/Png/noFilter",
+    "retrievedAt": "2027-01-02T00:20:49.534Z"
   }
 }

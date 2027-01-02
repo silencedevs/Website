@@ -15,7 +15,6 @@ const script = `{
   const now = new Date();
   const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, '0')).join('-');
   window.seasonalLogo = ${JSON.stringify(list)}.find(([from, to]) => today.slice(-from.length) >= from && today.slice(-to.length) <= to)?.[2];
-  if (window.seasonalLogo) Object.assign(document.querySelector('link[rel="icon"]'), { type: 'image/webp', href: window.seasonalLogo });
 }`;
 ---
 

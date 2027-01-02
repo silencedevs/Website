@@ -24,15 +24,20 @@ const attributes = { ...(Tag === 'button' && { type: 'button' }), ...(Tag === 'a
   import { Spring, follow } from '../lib/spring';
 
   const PRESS = { growth: 16, most: 0.36, reach: 280, shift: 0.24, stretch: 0.165, sideways: 1.6 };
+  // A quick swipe over the glass scrolls the page, after this many milliseconds the finger holds the glass.
+  const HOLD = 100;
   const pulled = (distance: number) => Math.sign(distance) * (1 - Math.exp(-Math.abs(distance)));
 
   function elastic(glass: HTMLElement) {
     const light = glass.querySelector<HTMLElement>('.lens i')!;
     let [width, height, unit, slim, sideways, growth, sideX, sideY] = [1, 1, 1, 1, 1, 0, 1, 1];
     let held = false;
+    let since = 0;
 
     const measure = () => {
       [width, height] = [glass.offsetWidth, glass.offsetHeight];
+      // Pulled, a circle becomes a clean oval. With fixed corners it would become a pill.
+      glass.classList.toggle('circle', Math.abs(width - height) < 1);
       unit = parseFloat(getComputedStyle(light).width) || 1;
       const long = Math.max(width, height);
       slim = (Math.min(width, height) / long) ** 0.4;
@@ -49,7 +54,6 @@ const attributes = { ...(Tag === 'button' && { type: 'button' }), ...(Tag === 'a
       glass.style.setProperty('--zoom', String(zoom));
       glass.style.setProperty('--wide', String(stretch));
       glass.style.setProperty('--high', String(1 / stretch));
-      glass.style.setProperty('--shape', `${zoom * stretch} ${zoom / stretch}`);
     };
 
     const press = new Spring(0, 0.2, 0.7, draw, 0.004);
@@ -69,9 +73,17 @@ const attributes = { ...(Tag === 'button' && { type: 'button' }), ...(Tag === 'a
 
     // Otherwise the browser would pull selected text out of a field.
     glass.addEventListener('dragstart', (event) => event.preventDefault());
+    glass.addEventListener('touchmove', (event) => {
+      if (held && event.cancelable && event.timeStamp - since > HOLD) event.preventDefault();
+    }, { passive: false });
+    // A long press on a link would open its menu and take the glass away.
+    glass.addEventListener('contextmenu', (event) => {
+      if (glass.matches('a') && (event as PointerEvent).pointerType === 'touch') event.preventDefault();
+    });
     glass.addEventListener('pointerdown', (event) => {
       if (held || event.button || event.ctrlKey) return;
       held = true;
+      since = event.timeStamp;
       measure();
       aim(event);
       press.to(1, 0.2, 0.7);
@@ -109,6 +121,11 @@ const attributes = { ...(Tag === 'button' && { type: 'button' }), ...(Tag === 'a
     user-select: none;
     touch-action: pan-y;
     -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+
+  .circle {
+    border-radius: 50%;
   }
 
   .moving {
@@ -117,12 +134,9 @@ const attributes = { ...(Tag === 'button' && { type: 'button' }), ...(Tag === 'a
 
   .lens {
     position: absolute;
-    inset: 0;
     border-radius: inherit;
     background: var(--ui-glass);
     box-shadow: 0 calc(7 * var(--u)) calc(24 * var(--u)) rgb(0 0 0 / 0.1);
-    translate: var(--move, 0);
-    scale: var(--shape, 1);
   }
 
   /* The light edge lies inside, the dark one outside. */
@@ -152,17 +166,21 @@ const attributes = { ...(Tag === 'button' && { type: 'button' }), ...(Tag === 'a
     height: 0;
   }
 
-  /* Gets as wide as the glass without stretching its text, so that everything keeps its distance to the edge. */
+  /* Both get another size instead of being stretched, so that the corners stay round and texts keep their shape. */
+  .lens,
+  .inside {
+    inset: calc((1 - var(--high, 1)) * 50%) calc((1 - var(--wide, 1)) * 50%);
+    translate: var(--move, 0);
+    scale: var(--zoom, 1);
+  }
+
   .inside {
     position: absolute;
-    inset: calc((1 - var(--high, 1)) * 50%) calc((1 - var(--wide, 1)) * 50%);
     display: flex;
     align-items: center;
     justify-content: center;
     gap: calc(9 * var(--u));
     border-radius: inherit;
-    translate: var(--move, 0);
-    scale: var(--zoom, 1);
   }
 
   .inside::before {

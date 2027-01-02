@@ -133,5 +133,47 @@
     ],
     "source": "Scripts/SpearAndHatch/SpearAndHatch.luau",
     "displayName": "Spear and Hatch"
+  },
+  {
+    "gameId": 91379343125946,
+    "status": "available",
+    "top": true,
+    "version": "1.0.0",
+    "summary": "Smashes the town, evolves through every animal and rebirths on its own",
+    "features": [
+      "Full Auto",
+      "Auto Smash",
+      "Auto Evolve"
+    ],
+    "source": "Scripts/AnimalRampage/AnimalRampage.luau",
+    "displayName": "+1 Animal Rampage"
+  },
+  {
+    "gameId": 103535523451445,
+    "status": "available",
+    "top": true,
+    "version": "1.0.0",
+    "summary": "Throws knives, trains your range and collects the rarest animals on its own",
+    "features": [
+      "Full Auto",
+      "Auto Throw",
+      "Auto Train"
+    ],
+    "source": "Scripts/KnifeForAnimals/KnifeForAnimals.luau",
+    "displayName": "Knife For Animals"
+  },
+  {
+    "gameId": 98454842475541,
+    "status": "available",
+    "top": true,
+    "version": "1.0.0",
+    "summary": "Throws powers, trains and collects the rarest heroes on its own",
+    "features": [
+      "Full Auto",
+      "Auto Throw",
+      "Auto Fuse"
+    ],
+    "source": "Scripts/ThrowPowers/ThrowPowers.luau",
+    "displayName": "Throw Powers for Superheroes"
   }
 ]
