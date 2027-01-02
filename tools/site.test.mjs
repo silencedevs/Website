@@ -49,7 +49,7 @@ for (const url of ['https://silencedevs.github.io/Website/', 'https://silencedev
         assert.ok(detail.includes('max-image-preview:large'));
         assert.ok(detail.includes(`<meta property="og:title" content="${game.name} Script">`), game.name);
       }
-      assert.equal(games.length, 13);
+      assert.equal(games.length, 16);
       const reborn = await readFile(resolve(out, "games/72858262610964/index.html"), "utf8");
       assert.match(reborn, /Tap Simulator Reborn/);
       for (const feature of ["Auto Tap", "Auto Enchant", "Smart Anti Lag", "Auto Colosseum"]) assert.ok(reborn.includes(feature), `Missing Reborn feature: ${feature}`);

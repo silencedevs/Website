@@ -3,7 +3,7 @@
     "gameId": 3623096087,
     "status": "available",
     "top": true,
-    "version": "5.2.1",
+    "version": "5.2.3",
     "summary": "Train, rebirth and fight bosses on autopilot, even while you are away",
     "features": [
       "Fast Rebirth",
@@ -175,5 +175,47 @@
     ],
     "source": "Scripts/ThrowPowers/ThrowPowers.luau",
     "displayName": "Throw Powers for Superheroes"
+  },
+  {
+    "gameId": 85665362410523,
+    "status": "available",
+    "top": true,
+    "version": "1.0.0",
+    "summary": "Rolls rare troops, builds the strongest army and marches on its own",
+    "features": [
+      "Full Auto",
+      "Auto March",
+      "Auto Fuse"
+    ],
+    "source": "Scripts/BuildAnArmy/BuildAnArmy.luau",
+    "displayName": "Build an Army!"
+  },
+  {
+    "gameId": 94235612133021,
+    "status": "available",
+    "top": true,
+    "version": "1.0.0",
+    "summary": "Rolls anime cards, displays the best ones and upgrades your luck on its own",
+    "features": [
+      "Full Auto",
+      "Auto Roll",
+      "Auto Upgrade Cards"
+    ],
+    "source": "Scripts/RollAnimeCards/RollAnimeCards.luau",
+    "displayName": "Roll Anime Cards!"
+  },
+  {
+    "gameId": 74606984682652,
+    "status": "available",
+    "top": true,
+    "version": "1.0.0",
+    "summary": "Races the egg, trains and hatches the rarest animals on its own",
+    "features": [
+      "Full Auto",
+      "Auto Race",
+      "Auto Train"
+    ],
+    "source": "Scripts/RaceAnEgg/RaceAnEgg.luau",
+    "displayName": "Race An Egg"
   }
 ]
